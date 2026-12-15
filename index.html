@@ -541,7 +541,7 @@
       padding: 20px 24px;
     }
 
-    /* Insights Section (2025 Review & 2026 Strategy Upgrades) */
+    /* Insights Section (All 10 Original Wix Articles + Greyhounds W.A. Sponsor) */
     .insights-section {
       background: var(--bg-light);
       color: var(--text-dark);
@@ -573,7 +573,7 @@
     }
 
     .insights-featured h3 {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 900;
       color: var(--text-dark);
       margin-bottom: 12px;
@@ -613,48 +613,109 @@
       line-height: 1.55;
     }
 
-    details.insight-expand {
-      background: #f3e8ff;
-      border: 1px solid rgba(124, 58, 237, 0.25);
-      border-radius: 14px;
-      padding: 16px 22px;
-    }
-
-    details.insight-expand summary {
-      list-style: none;
-      cursor: pointer;
-      font-weight: 800;
-      font-size: 0.96rem;
-      color: #4c1d95;
+    .archive-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      margin: 34px 0 18px;
     }
 
-    details.insight-expand summary::-webkit-details-marker {
-      display: none;
+    .archive-header h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-dark);
     }
 
-    details.insight-expand summary::after {
-      content: 'Read Full Breakdown +';
-      font-size: 0.84rem;
-      background: var(--accent-purple);
-      color: #ffffff;
-      padding: 6px 14px;
+    .archive-header span {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      background: #ede9fe;
+      padding: 5px 12px;
       border-radius: 999px;
     }
 
-    details.insight-expand[open] summary::after {
-      content: 'Close Breakdown';
+    .insights-archive-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    details.article-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 18px 22px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    details.article-item[open] {
+      border-color: rgba(124, 58, 237, 0.4);
+      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.08);
+    }
+
+    details.article-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    details.article-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .article-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .article-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .article-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .article-toggle {
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #f3e8ff;
+      color: #4c1d95;
+      padding: 6px 14px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    details.article-item[open] .article-toggle {
+      background: var(--accent-purple);
+      color: #ffffff;
     }
 
     .insight-body {
       margin-top: 16px;
       padding-top: 16px;
-      border-top: 1px solid rgba(124, 58, 237, 0.18);
+      border-top: 1px solid rgba(124, 58, 237, 0.14);
       display: grid;
       gap: 12px;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
+      color: var(--text-muted-dark);
+      line-height: 1.65;
+    }
+
+    .insight-body strong {
       color: var(--text-dark);
     }
 
@@ -1018,6 +1079,11 @@
       .history-grid {
         grid-template-columns: 1fr;
       }
+
+      details.article-item summary {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
@@ -1062,12 +1128,12 @@
           <div class="stat-lbl">Overall Verified POT</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val">1,000+</div>
+          <div class="stat-val">976+</div>
           <div class="stat-lbl">Tracked Selections</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val green">Since 2022</div>
-          <div class="stat-lbl">Profitable Track Record</div>
+          <div class="stat-val green">33%</div>
+          <div class="stat-lbl">Historical Strike Rate</div>
         </div>
         <div class="stat-box">
           <div class="stat-val">3 Tracks</div>
@@ -1099,7 +1165,7 @@
             <strong>Profit Or The Next Month Is Free</strong>
             <span>Applies to new members across your first 3 months of subscription.</span>
           </div>
-          <a href="#insights" class="btn-primary">Read Our 2026 Strategy Insights</a>
+          <a href="#insights" class="btn-primary">Read All 10 Insights Articles</a>
         </div>
       </div>
 
@@ -1120,9 +1186,9 @@
         </div>
         <div class="feature-card">
           <div class="feature-icon">03</div>
-          <h3>Disciplined Market Execution</h3>
+          <h3>Minimum Bet Law Protection</h3>
           <p>
-            Clear staking guidance and minimum price thresholds across corporate bookmakers and Betfair Starting Price markets ensure long term consistency without chasing losses.
+            Because we focus predominantly on WA Win markets, Australian bookmakers must accept your bets to lose $750 (Metro) and $500 (Non Metro) even on promo banned or restricted accounts.
           </p>
         </div>
       </div>
@@ -1134,7 +1200,7 @@
     <div class="container">
       <div class="section-header">
         <h2>Verified History of Results</h2>
-        <p>Every selection is recorded transparently so members can verify long term performance across seasons.</p>
+        <p>Every selection is recorded transparently at Best Odds, 3rd Best Odds, and Betfair Starting Price (BSP).</p>
       </div>
 
       <div class="history-grid">
@@ -1145,13 +1211,13 @@
         </div>
         <div class="year-card">
           <div class="year-label">2023 &amp; 2024 Seasons</div>
-          <div class="year-profit">Consistent Growth</div>
+          <div class="year-profit">+7.41% POT (2023)</div>
           <div class="year-detail">Sustained positive Profit on Turnover across Cannington, Mandurah, and Northam.</div>
         </div>
         <div class="year-card">
-          <div class="year-label">2025 Full Year</div>
-          <div class="year-profit">Finished in Green</div>
-          <div class="year-detail">Closed 2025 profitable with refined selection filters and stricter price thresholds.</div>
+          <div class="year-label">2022 to End of 2025</div>
+          <div class="year-profit">976 Bets Logged</div>
+          <div class="year-detail">33% overall strike rate across four consecutive profitable years.</div>
         </div>
         <div class="year-card highlight">
           <div class="year-label">2026 Upgraded Strategy</div>
@@ -1229,7 +1295,7 @@
       <div class="tracker-cta">
         <div>
           <strong style="display: block; font-size: 1.05rem; margin-bottom: 2px;">Independent Bankroll &amp; Bet Ledger Verification</strong>
-          <span style="font-size: 0.9rem; color: var(--text-muted-light);">Inspect the complete, independently logged history on Bet Analytix.</span>
+          <span style="font-size: 0.9rem; color: var(--text-muted-light);">Inspect the complete 2026 live logged history on Bet Analytix.</span>
         </div>
         <a href="https://app.bet-analytix.com/bankroll/1753219" target="_blank" rel="noopener noreferrer" class="btn-primary">
           Open Bet Analytix Ledger &rarr;
@@ -1238,53 +1304,226 @@
     </div>
   </section>
 
-  <!-- Insights Section (2025 Season Review & 2026 Strategy Upgrades + Greyhounds W.A. Sponsor) -->
+  <!-- Insights Section (All 10 Articles from Original Wix Website + Greyhounds W.A. Sponsor) -->
   <section id="insights" class="insights-section">
     <div class="container">
       <div class="section-header" style="color: var(--text-dark);">
-        <h2>Racing Insights &amp; Strategy Notes</h2>
-        <p style="color: var(--text-muted-dark);">Transparent post season analysis, WA track findings, and how we refine our edge each year.</p>
+        <h2>Insights &amp; Service Updates</h2>
+        <p style="color: var(--text-muted-dark);">Every seasonal audit, variance guide, and strategy update published since 2022.</p>
       </div>
 
       <div class="insights-featured">
-        <div class="insights-meta">Featured Report &bull; 2025 Review &amp; 2026 Upgrades</div>
-        <h3>How Our 2025 Form Review Unlocked Stronger 2026 Returns</h3>
+        <div class="insights-meta">Featured Report &bull; Published 27/01/26</div>
+        <h3>2025 Performance Review and Strategic Upgrades for 2026</h3>
         <p>
-          Following four consecutive profitable years since launching in February 2022, we conducted a comprehensive audit across more than 1,000 tracked WA selections. Pinpointing where our highest returns were generated led to three structural upgrades for 2026.
+          Following four consecutive profitable years and 976 tracked selections (33% strike rate) through the end of 2025, we audited every bet by market type, race number, and box draw to isolate where our strongest edge lies for 2026.
         </p>
 
         <div class="insights-cards">
           <div class="insight-pill-card">
             <h4>1. Straight Win Focus</h4>
             <p>
-              Shifted emphasis to straight Win markets where runner ratings and replay edges create clear price overlays, eliminating low yield Place bets.
+              Focusing predominantly on straight Win markets where runner ratings and replay edges create clear price overlays and qualify under WA Minimum Bet Law protections.
             </p>
           </div>
           <div class="insight-pill-card">
             <h4>2. Graded Races (Races 5 to 12)</h4>
             <p>
-              Concentrated selections on established graded races (Races 5 to 12) where dogs have deep replay history, cutting out volatile early novice and maiden events.
+              Concentrating selections on established graded races (Races 5 to 12) where dogs have deep replay history, eliminating volatile early novice and maiden events.
             </p>
           </div>
           <div class="insight-pill-card">
             <h4>3. Box Draw &amp; Track Tendencies</h4>
             <p>
-              Capitalized on high performing draws (such as Boxes 1 and 6) while applying stricter replay filters to runners drawn in tricky squeeze or wide boxes (Boxes 2, 7, and 8).
+              Capitalizing on high performing draws (such as Boxes 1 and 6) while applying stricter replay filters to runners drawn in tricky squeeze or wide boxes (Boxes 2, 7, and 8).
             </p>
           </div>
         </div>
+      </div>
 
-        <details class="insight-expand">
-          <summary>2025 Season Audit &amp; 2026 Strategy Breakdown</summary>
+      <div class="archive-header">
+        <h3>Complete Insights Archive (2022 to 2026)</h3>
+        <span>10 Published Updates</span>
+      </div>
+
+      <div class="insights-archive-list">
+        <!-- Article 1 -->
+        <details class="article-item" open>
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">27/01/26 &bull; Seasonal Audit</span>
+              <span class="article-title">2025 Performance Review and Strategic Upgrades for 2026</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
           <div class="insight-body">
             <p>
-              <strong>Why Race Selection Matters in WA:</strong> Early card races (Races 1 to 4) frequently feature lightly raced runners with unpredictable box manners and limited video history. By focusing on Races 5 through 12, every selection is backed by multiple video replays showing how the greyhound handles early pace pressure and bend running at Cannington, Mandurah, and Northam.
+              <strong>Four Consecutive Profitable Years:</strong> Closing out 2025 brought our verified sample since February 2022 to 976 selections at a 33% strike rate, finishing every calendar year in profit across Cannington, Mandurah, and Northam.
             </p>
             <p>
-              <strong>Box Draw &amp; Traffic Patterns:</strong> Reviewing hundreds of WA race replays highlighted clear patterns in how specific running styles perform from inner versus outer draws. Dogs with proven rail sense from Box 1 and clean early speed from Box 6 consistently outperformed market expectations, while wide runners in middle draws required stricter price thresholds before qualifying as official selections.
+              <strong>Three Structural Upgrades for 2026:</strong> By segmenting historical returns, we identified three clear refinements for 2026: focusing exclusively on Win markets rather than low yield Place bets, targeting Races 5 through 12 where runners have established video replay profiles, and leaning into stronger box draw angles (particularly Boxes 1 and 6) while tightening filters on Boxes 2, 7, and 8.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 2 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">05/04/25 &bull; Bankroll &amp; Variance</span>
+              <span class="article-title">March 2025 results and information on variance and bank management</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Navigating Short Term Variance:</strong> Variance is an unavoidable part of greyhound wagering, even with a proven long term edge. How you manage losing cycles and protect your betting bank determines long term profitability.
             </p>
             <p>
-              <strong>Result:</strong> Those refinements carried straight into the 2026 season, lifting 2026 Profit on Turnover to +56% and strengthening our overall multi year track record of 11% POT across 1,000+ selections.
+              <strong>Proportional 1% Unit Staking:</strong> Keep your unit size set at 1% of your dedicated betting bank. If your bank increases by 10%, adjust your unit size up to reflect 1% of the new total; if your bank decreases by 10% during a downswing, scale your unit size down proportionally so you stay in the game and ride out variance comfortably.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 3 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">21/01/25 &bull; Performance Update</span>
+              <span class="article-title">Great Start to 2025</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Strong Opening Month Across WA Tracks:</strong> Following three consecutive profitable years from 2022 through 2024, the 2025 season opened with immediate momentum across Cannington and Mandurah meetings.
+            </p>
+            <p>
+              <strong>Disciplined Price Selection:</strong> Continuing to pass on under priced favourites and wait for genuine overlays confirmed by race replay video study allowed members to capture strong early year returns across both corporate bookmakers and Betfair Starting Price.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 4 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">11/09/23 &bull; Market Strategy</span>
+              <span class="article-title">Update on Lay Bets</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Evaluating Betfair Lay Markets vs Back Markets:</strong> While laying over bet runners on Betfair offers unique opportunities when video analysis spots a vulnerable favourite, liquidity constraints and liability exposure require strict selection criteria.
+            </p>
+            <p>
+              <strong>Accessibility for All Members:</strong> Focusing primarily on straight Win back bets ensures every subscriber can get set easily under the Western Australian Minimum Bet Law ($750 metro / $500 non metro) without needing large exchange balances.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 5 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">20/07/23 &bull; Mid Year Review</span>
+              <span class="article-title">Mid July Service Update</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>2023 Mid Year Progress:</strong> Halfway through the 2023 season, the service maintained positive Profit on Turnover across Best Odds (+7.41% full year POT), 3rd Best Odds, and Betfair Starting Price.
+            </p>
+            <p>
+              <strong>Winter Track Conditions in WA:</strong> Seasonal weather shifts across Perth and regional WA impact early speed advantages and rail bias, making ongoing replay observation essential to adjusting runner ratings week to week.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 6 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">Educational Guide &bull; Mindset &amp; Cycles</span>
+              <span class="article-title">Winning Expectations</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Accepting Winning and Losing Cycles:</strong> Successful wagering requires the persistence to work through inevitable losing runs and the discipline to keep big winning streaks in perspective.
+            </p>
+            <p>
+              <strong>Understanding Profit on Turnover (POT):</strong> Rather than chasing overnight windfalls, treat greyhound wagering like an investment portfolio. Turning over a disciplined bank across hundreds of positive expected value selections compounds steady returns over the course of a full year.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 7 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">04/01/23 &bull; Annual Review</span>
+              <span class="article-title">2022 Summary and Service Update</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>First Full Year in Profit:</strong> Launched in February 2022 following the introduction of the Western Australian Minimum Bet Law in November 2021, Invest In The Chase completed its inaugural year comfortably in profit.
+            </p>
+            <p>
+              <strong>Full Transparency Commitment:</strong> Every single selection was logged publicly with Best Odds, 3rd Best Odds, and Betfair Starting Price results so prospective members could verify the genuine edge behind our WA form and video analysis.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 8 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">01/09/22 &bull; Monthly Update</span>
+              <span class="article-title">August Service Update</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Building Sample Size Across WA Tracks:</strong> Through August 2022, consistent application of sectional timing metrics and video replay checks across Cannington, Mandurah, and Northam continued to deliver positive returns following July's variance period.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 9 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">12/07/22 &bull; Wagering Education</span>
+              <span class="article-title">Service Update on Variance in Betting</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Why Variance Happens at ~33% Strike Rate:</strong> At an average strike rate around 33%, losing runs of 6 to 10 consecutive bets are mathematically normal over a large sample. Sticking to unit staking and trusting the underlying price overlay ensures you capture the rebound when winners land.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 10 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">01/06/22 &bull; Early Season Update</span>
+              <span class="article-title">May Service Update</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Early Momentum Since February 2022 Launch:</strong> Our first four months of official member selections demonstrated how combining nearly a decade of personal WA greyhound experience with Minimum Bet Law execution creates a repeatable edge for everyday punters.
             </p>
           </div>
         </details>
@@ -1326,8 +1565,8 @@
         <ul class="checklist">
           <li><span class="check-dot">&#10003;</span><span>Rated WA greyhound selections delivered prior to race jump</span></li>
           <li><span class="check-dot">&#10003;</span><span>Full coverage across Cannington, Mandurah, and Northam</span></li>
-          <li><span class="check-dot">&#10003;</span><span>Clear staking guidance and minimum price thresholds</span></li>
-          <li><span class="check-dot">&#10003;</span><span>New member guarantee across your first 3 months</span></li>
+          <li><span class="check-dot">&#10003;</span><span>Protected by WA Minimum Bet Law ($750 Metro / $500 Non Metro)</span></li>
+          <li><span class="check-dot">&#10003;</span><span>Positive return or your next month free across your first 3 months</span></li>
         </ul>
 
         <!-- Replace the # below with your Stripe Payment Link URL once active -->
@@ -1344,35 +1583,35 @@
     <div class="container">
       <div class="section-header" style="color: var(--text-dark); margin-bottom: 32px;">
         <h2>Frequently Asked Questions</h2>
-        <p style="color: var(--text-muted-dark);">Quick answers on how selections, staking, and memberships work.</p>
+        <p style="color: var(--text-muted-dark);">Quick answers on how selections, Minimum Bet Law, and memberships work.</p>
       </div>
 
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>How are selections researched and chosen?</summary>
           <p>
-            Selections are built from over 10 years of studying Western Australian greyhound form, combining a proprietary sectional timing database with detailed race replay video analysis of each runner's box manners, track preferences, and in-running tendencies.
+            Selections are built from over 10 years of studying Western Australian greyhound form, combining a proprietary sectional timing database with detailed race replay video analysis of each runner's box manners, track preferences, and in running tendencies.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary>Which tracks and race types do you cover?</summary>
+          <summary>What is the WA Minimum Bet Law and how does it help restricted accounts?</summary>
           <p>
-            We specialize exclusively in Western Australian greyhound racing across Cannington, Mandurah, and Northam, focusing on graded races where runner profiles and market prices offer clear value overlays.
+            Introduced on 19 November 2021, the WA Minimum Bet Law requires all Australian bookmakers to accept Win bets on WA greyhound markets (after 9:00am WST for day meetings or 2:00pm WST for twilight/night meetings) up to a liability of $750 for Metropolitan races and $500 for Non Metropolitan races, even if your account is promo banned or stake limited.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary>When are tips sent out and what staking is used?</summary>
+          <summary>How can I verify that your track record is 100% transparent?</summary>
           <p>
-            Tips are sent ahead of WA race meetings with clear unit staking and minimum acceptable odds so you can back them across corporate bookmakers or Betfair Starting Price without chasing short prices.
+            Every single bet since our February 2022 launch (976+ selections) is logged publicly with results shown at Best Odds, 3rd Best Odds, and Betfair Starting Price, alongside our live Bet Analytix bankroll ledger.
           </p>
         </details>
 
         <details class="faq-item">
           <summary>How does the "Profit Or The Next Month Is Free" guarantee work?</summary>
           <p>
-            For new members across your first 3 months, if our official recorded selections finish in a net loss for your subscription month, you receive the following month completely free.
+            For new members across your first 3 months, if our official recorded selections finish in a net loss for any subscription month, you receive the following month completely free.
           </p>
         </details>
 
@@ -1453,9 +1692,9 @@
       </div>
 
       <p class="disclaimer">
-        <strong>18+ Only &amp; Responsible Wagering:</strong> Invest In The Chase provides statistical racing information and analytical opinions only. Past performance is not a reliable indicator of future results. Never wager more than you can afford to lose. For free and confidential support in Australia, call 1800 858 858 or visit gamblinghelponline.org.au.
+        <strong>18+ Only &amp; Responsible Wagering:</strong> Invest In The Chase Pty Ltd (ABN: 47 657 347 852) provides statistical racing information and analytical opinions only and is not a bookmaking or wagering site. Past performance is not a reliable indicator of future results. Never wager more than you can afford to lose. For free and confidential support in Australia, call 1800 858 858 or visit gamblinghelponline.org.au.
         <br /><br />
-        &copy; 2026 Invest In The Chase. All rights reserved.
+        &copy; 2026 Invest In The Chase Pty Ltd. All rights reserved.
       </p>
     </div>
   </footer>
