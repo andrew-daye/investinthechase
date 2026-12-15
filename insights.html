@@ -1,1 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insights &amp; Service Updates | Invest In The Chase</title>
+  <meta name="description" content="Seasonal audits, variance and bankroll management guides, and WA greyhound racing strategy updates from Invest In The Chase." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0e091d;
+      --bg-dark-elevated: #17102e;
+      --bg-card-dark: #211740;
+      --bg-light: #f6f3ff;
+      --bg-white: #ffffff;
+      --accent-purple: #7c3aed;
+      --accent-violet: #a855f7;
+      --accent-glow: rgba(124, 58, 237, 0.35);
+      --text-light: #f8fafc;
+      --text-muted-light: #cbd5e1;
+      --text-dark: #110c24;
+      --text-muted-dark: #475569;
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --border-light: rgba(124, 58, 237, 0.18);
+      --success-green: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 9, 29, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand-logo img {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted-light);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-violet));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(168, 85, 247, 0.5);
+    }
+
+    /* Page Hero */
+    .page-hero {
+      padding: 64px 0 60px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.2), transparent 40%),
+        linear-gradient(180deg, #0e091d 0%, #17102e 100%);
+      text-align: center;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 800px;
+      margin: 0 auto 14px;
+    }
+
+    .page-hero h1 span {
+      background: linear-gradient(90deg, #c084fc, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted-light);
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    /* Insights Content Section */
+    .insights-section {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      padding: 72px 0 84px;
+    }
+
+    .insights-featured {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 18px 44px rgba(15, 10, 30, 0.06);
+      margin-bottom: 36px;
+    }
+
+    .insights-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ede9fe;
+      color: var(--accent-purple);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .insights-featured h2 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .insights-featured > p {
+      color: var(--text-muted-dark);
+      font-size: 1.02rem;
+      max-width: 860px;
+      margin-bottom: 26px;
+    }
+
+    .insights-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .insight-pill-card {
+      background: #faf8ff;
+      border: 1px solid rgba(124, 58, 237, 0.16);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .insight-pill-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #4c1d95;
+      margin-bottom: 8px;
+    }
+
+    .insight-pill-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted-dark);
+      line-height: 1.55;
+    }
+
+    .archive-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .archive-header h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .archive-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .archive-badge {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      background: #ede9fe;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .expand-all-btn {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent-purple);
+      border: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .insights-archive-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    details.article-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px 24px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    details.article-item[open] {
+      border-color: rgba(124, 58, 237, 0.4);
+      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.08);
+    }
+
+    details.article-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    details.article-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .article-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .article-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .article-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .article-toggle {
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #f3e8ff;
+      color: #4c1d95;
+      padding: 6px 14px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    details.article-item[open] .article-toggle {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .insight-body {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(124, 58, 237, 0.14);
+      display: grid;
+      gap: 12px;
+      font-size: 0.96rem;
+      color: var(--text-muted-dark);
+      line-height: 1.65;
+    }
+
+    .insight-body strong {
+      color: var(--text-dark);
+    }
+
+    /* Official Greyhounds W.A. Race Sponsor Spotlight */
+    .sponsor-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 32px 38px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 12px 35px rgba(15, 10, 30, 0.05);
+    }
+
+    .sponsor-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .sponsor-box h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .sponsor-box p {
+      color: var(--text-muted-dark);
+      max-width: 680px;
+      font-size: 0.97rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #090613;
+      border-top: 1px solid var(--border-dark);
+      padding: 44px 0 34px;
+      color: #94a3b8;
+      font-size: 0.86rem;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border-dark);
+      margin-bottom: 22px;
+    }
+
+    .footer-logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-logo img {
+      height: 58px;
+      width: auto;
+    }
+
+    .footer-wa-pill {
+      background: #ffffff;
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+
+    .footer-wa-pill img {
+      height: 40px;
+      width: auto;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 14px;
+    }
+
+    .footer-socials a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e2e8f0;
+      transition: background 0.2s ease;
+    }
+
+    .footer-socials a:hover {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .footer-socials svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .disclaimer {
+      line-height: 1.65;
+      color: #64748b;
+    }
+
+    .disclaimer strong {
+      color: #94a3b8;
+    }
+
+    @media (max-width: 900px) {
+      .insights-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .insights-cards {
+        grid-template-columns: 1fr;
+      }
+
+      details.article-item summary {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Invest In The Chase Home">
+        <img src="Invest In The Chase.png" alt="Invest In The Chase Logo" />
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#service">The Service</a>
+        <a href="index.html#results">Results</a>
+        <a href="insights.html" class="active">Insights</a>
+        <a href="index.html#membership">Membership</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <a href="index.html#membership" class="btn-primary">Join Membership</a>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="pill-badge">WA Greyhound Racing Analysis &amp; Updates</div>
+      <h1>Insights &amp; <span>Service Updates</span></h1>
+      <p>
+        Every seasonal performance audit, bankroll and variance guide, and strategy update published since launching in February 2022.
+      </p>
+    </div>
+  </section>
+
+  <!-- Insights Content -->
+  <section class="insights-section">
+    <div class="container">
+      <div class="insights-featured">
+        <div class="insights-meta">Featured Report &bull; Published 27/01/26</div>
+        <h2>2025 Performance Review and Strategic Upgrades for 2026</h2>
+        <p>
+          Following four consecutive profitable years and 976 tracked selections (33% strike rate) through the end of 2025, we audited every bet by market type, race number, and box draw to isolate where our strongest edge lies for 2026.
+        </p>
+
+        <div class="insights-cards">
+          <div class="insight-pill-card">
+            <h3>1. Straight Win Focus</h3>
+            <p>
+              Focusing predominantly on straight Win markets where runner ratings and replay edges create clear price overlays and qualify under WA Minimum Bet Law protections.
+            </p>
+          </div>
+          <div class="insight-pill-card">
+            <h3>2. Graded Races (Races 5 to 12)</h3>
+            <p>
+              Concentrating selections on established graded races (Races 5 to 12) where dogs have deep replay history, eliminating volatile early novice and maiden events.
+            </p>
+          </div>
+          <div class="insight-pill-card">
+            <h3>3. Box Draw &amp; Track Tendencies</h3>
+            <p>
+              Capitalizing on high performing draws (such as Boxes 1 and 6) while applying stricter replay filters to runners drawn in tricky squeeze or wide boxes (Boxes 2, 7, and 8).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="archive-header">
+        <h2>Complete Insights Archive (2022 to 2026)</h2>
+        <div class="archive-actions">
+          <span class="archive-badge">10 Published Articles</span>
+          <button type="button" class="expand-all-btn" id="toggleAllArticles">Expand All</button>
+        </div>
+      </div>
+
+      <div class="insights-archive-list" id="articlesList">
+        <!-- Article 1 -->
+        <details class="article-item" open>
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">27/01/26 &bull; Seasonal Audit</span>
+              <span class="article-title">2025 Performance Review and Strategic Upgrades for 2026</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Four Consecutive Profitable Years:</strong> Closing out 2025 brought our verified sample since February 2022 to 976 selections at a 33% strike rate, finishing every calendar year in profit across Cannington, Mandurah, and Northam.
+            </p>
+            <p>
+              <strong>Three Structural Upgrades for 2026:</strong> By segmenting historical returns, we identified three clear refinements for 2026: focusing exclusively on Win markets rather than low yield Place bets, targeting Races 5 through 12 where runners have established video replay profiles, and leaning into stronger box draw angles (particularly Boxes 1 and 6) while tightening filters on Boxes 2, 7, and 8.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 2 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">05/04/25 &bull; Bankroll &amp; Variance</span>
+              <span class="article-title">March 2025 results and information on variance and bank management</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Navigating Short Term Variance:</strong> Variance is an unavoidable part of greyhound wagering, even with a proven long term edge. How you manage losing cycles and protect your betting bank determines long term profitability.
+            </p>
+            <p>
+              <strong>Proportional 1% Unit Staking:</strong> Keep your unit size set at 1% of your dedicated betting bank. If your bank increases by 10%, adjust your unit size up to reflect 1% of the new total; if your bank decreases by 10% during a downswing, scale your unit size down proportionally so you stay in the game and ride out variance comfortably.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 3 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">21/01/25 &bull; Performance Update</span>
+              <span class="article-title">Great Start to 2025</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Strong Opening Month Across WA Tracks:</strong> Following three consecutive profitable years from 2022 through 2024, the 2025 season opened with immediate momentum across Cannington and Mandurah meetings.
+            </p>
+            <p>
+              <strong>Disciplined Price Selection:</strong> Continuing to pass on under priced favourites and wait for genuine overlays confirmed by race replay video study allowed members to capture strong early year returns across both corporate bookmakers and Betfair Starting Price.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 4 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">11/09/23 &bull; Market Strategy</span>
+              <span class="article-title">Update on Lay Bets</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Evaluating Betfair Lay Markets vs Back Markets:</strong> While laying over bet runners on Betfair offers unique opportunities when video analysis spots a vulnerable favourite, liquidity constraints and liability exposure require strict selection criteria.
+            </p>
+            <p>
+              <strong>Accessibility for All Members:</strong> Focusing primarily on straight Win back bets ensures every subscriber can get set easily under the Western Australian Minimum Bet Law ($750 metro / $500 non metro) without needing large exchange balances.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 5 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">20/07/23 &bull; Mid Year Review</span>
+              <span class="article-title">Mid July Service Update</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>2023 Mid Year Progress:</strong> Halfway through the 2023 season, the service maintained positive Profit on Turnover across Best Odds (+7.41% full year POT), 3rd Best Odds, and Betfair Starting Price.
+            </p>
+            <p>
+              <strong>Winter Track Conditions in WA:</strong> Seasonal weather shifts across Perth and regional WA impact early speed advantages and rail bias, making ongoing replay observation essential to adjusting runner ratings week to week.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 6 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">Educational Guide &bull; Mindset &amp; Cycles</span>
+              <span class="article-title">Winning Expectations</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Accepting Winning and Losing Cycles:</strong> Successful wagering requires the persistence to work through inevitable losing runs and the discipline to keep big winning streaks in perspective.
+            </p>
+            <p>
+              <strong>Understanding Profit on Turnover (POT):</strong> Rather than chasing overnight windfalls, treat greyhound wagering like an investment portfolio. Turning over a disciplined bank across hundreds of positive expected value selections compounds steady returns over the course of a full year.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 7 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">04/01/23 &bull; Annual Review</span>
+              <span class="article-title">2022 Summary and Service Update</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>First Full Year in Profit:</strong> Launched in February 2022 following the introduction of the Western Australian Minimum Bet Law in November 2021, Invest In The Chase completed its inaugural year comfortably in profit.
+            </p>
+            <p>
+              <strong>Full Transparency Commitment:</strong> Every single selection was logged publicly with Best Odds, 3rd Best Odds, and Betfair Starting Price results so prospective members could verify the genuine edge behind our WA form and video analysis.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 8 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">01/09/22 &bull; Monthly Update</span>
+              <span class="article-title">August Service Update</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Building Sample Size Across WA Tracks:</strong> Through August 2022, consistent application of sectional timing metrics and video replay checks across Cannington, Mandurah, and Northam continued to deliver positive returns following July's variance period.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 9 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">12/07/22 &bull; Wagering Education</span>
+              <span class="article-title">Service Update on Variance in Betting</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Why Variance Happens at ~33% Strike Rate:</strong> At an average strike rate around 33%, losing runs of 6 to 10 consecutive bets are mathematically normal over a large sample. Sticking to unit staking and trusting the underlying price overlay ensures you capture the rebound when winners land.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 10 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">01/06/22 &bull; Early Season Update</span>
+              <span class="article-title">May Service Update</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Early Momentum Since February 2022 Launch:</strong> Our first four months of official member selections demonstrated how combining nearly a decade of personal WA greyhound experience with Minimum Bet Law execution creates a repeatable edge for everyday punters.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Official Greyhounds W.A. Race Sponsor Spotlight -->
+      <div class="sponsor-box">
+        <div>
+          <span class="sponsor-badge">Official Race Sponsor</span>
+          <h3>Proud Race Sponsor with Greyhounds W.A.</h3>
+          <p>
+            Invest In The Chase actively supports the Western Australian greyhound racing industry as an official race sponsor with Greyhounds W.A., backing local meetings and connecting with trainers, owners, and racing fans across the state.
+          </p>
+        </div>
+        <a href="index.html#socials" class="btn-primary">See Race Night Highlights</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-logos">
+          <div class="footer-logo">
+            <img src="Invest In The Chase.png" alt="Invest In The Chase" />
+          </div>
+          <div class="footer-wa-pill">
+            <img src="WA Greyhound Tipping Service.png" alt="WA Greyhound Tipping Service" />
+          </div>
+        </div>
+        <div class="footer-socials">
+          <a href="https://x.com/investchase" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/investinthechase/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/investinthechase" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@investinthechase" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@InvestInTheChase" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        <strong>18+ Only &amp; Responsible Wagering:</strong> Invest In The Chase Pty Ltd (ABN: 47 657 347 852) provides statistical racing information and analytical opinions only and is not a bookmaking or wagering site. Past performance is not a reliable indicator of future results. Never wager more than you can afford to lose. For free and confidential support in Australia, call 1800 858 858 or visit gamblinghelponline.org.au.
+        <br /><br />
+        &copy; 2026 Invest In The Chase Pty Ltd. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById('toggleAllArticles');
+    const articleItems = document.querySelectorAll('#articlesList details.article-item');
+    let allOpen = false;
+
+    toggleBtn.addEventListener('click', () => {
+      allOpen = !allOpen;
+      articleItems.forEach(item => {
+        item.open = allOpen;
+      });
+      toggleBtn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+    });
+  </script>
+</body>
+</html>
 
