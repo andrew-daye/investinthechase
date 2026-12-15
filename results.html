@@ -184,5 +184,631 @@
       font-weight: 600;
     }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn:hover:not(:disabled) { border-color: var(--
+    .btn:hover:not(:disabled) { border-color: var(--accent); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
 
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">INVEST IN THE <span>CHASE</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="results.html" class="active">Verified Results</a>
+      <a href="insights.html">Insights</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="badge">100% Full Ledger Transparency • Feb 2022 – Present</span>
+    <h1>Complete Verified Betting Ledger</h1>
+    <p class="subtitle">
+      Every official Western Australian greyhound selection recorded since launch in February 2022 across Cannington, Mandurah, and Northam. Filter by year, track, bet type, or greyhound name to audit every win, loss, price, and profit/loss figure in real time.
+    </p>
+  </section>
+
+  <!-- Annual Historical Summary -->
+  <h2 class="section-title">Annual Performance Breakdown (2022–2026)</h2>
+  <div class="table-wrap" style="margin-bottom: 2rem;">
+    <table>
+      <thead>
+        <tr>
+          <th>Season</th>
+          <th>Staking Basis</th>
+          <th>Total Bets</th>
+          <th>Winners</th>
+          <th>Strike Rate</th>
+          <th>Total Staked / Liability</th>
+          <th>Net P/L (Best Odds)</th>
+          <th>POT % (Best Odds)</th>
+          <th>Net P/L (BSP)</th>
+        </tr>
+      </thead>
+      <tbody id="annualSummaryBody">
+        <tr>
+          <td><strong>2026 (Model v9.0 Pivot: Sep 18 – Present)</strong></td>
+          <td>$250 Liability / To-Profit</td>
+          <td>31</td>
+          <td>22</td>
+          <td class="pos">71.0%</td>
+          <td>$7,238.10</td>
+          <td class="pos">+$1,528.13</td>
+          <td class="pos">+21.11%</td>
+          <td class="pos">+$2,604.22</td>
+        </tr>
+        <tr>
+          <td><strong>2026 Full Year YTD</strong></td>
+          <td>$ Staking</td>
+          <td>126</td>
+          <td>48</td>
+          <td>38.1%</td>
+          <td>$25,402.72</td>
+          <td class="neg">-$1,121.71</td>
+          <td class="neg">-4.42%</td>
+          <td class="neg">-$715.44</td>
+        </tr>
+        <tr>
+          <td><strong>2025</strong></td>
+          <td>Fractional Units</td>
+          <td>181</td>
+          <td>57</td>
+          <td>31.5%</td>
+          <td>111.55 u</td>
+          <td class="pos">+3.16 u</td>
+          <td class="pos">+2.83%</td>
+          <td class="neg">-7.15 u</td>
+        </tr>
+        <tr>
+          <td><strong>2024</strong></td>
+          <td>Fractional Units</td>
+          <td>177</td>
+          <td>58</td>
+          <td>32.8%</td>
+          <td>116.05 u</td>
+          <td class="pos">+11.65 u</td>
+          <td class="pos">+10.03%</td>
+          <td class="pos">+0.90 u</td>
+        </tr>
+        <tr>
+          <td><strong>2023</strong></td>
+          <td>Fractional Units</td>
+          <td>242</td>
+          <td>73</td>
+          <td>30.2%</td>
+          <td>197.85 u</td>
+          <td class="pos">+14.65 u</td>
+          <td class="pos">+7.41%</td>
+          <td class="pos">+4.86 u</td>
+        </tr>
+        <tr>
+          <td><strong>2022</strong> (from Feb 1)</td>
+          <td>Fractional Units</td>
+          <td>377</td>
+          <td>125</td>
+          <td>33.2%</td>
+          <td>206.90 u</td>
+          <td class="pos">+34.60 u</td>
+          <td class="pos">+16.72%</td>
+          <td class="pos">+30.31 u</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Interactive Filter Controls -->
+  <div class="section-title">
+    <span>Interactive Bet by Bet Explorer</span>
+    <span id="syncStatus" style="font-size: 0.8rem; color: var(--muted);">Syncing live ledger...</span>
+  </div>
+
+  <div class="filters">
+    <div class="filter-group">
+      <label for="yearFilter">Year / Era</label>
+      <select id="yearFilter">
+        <option value="ALL">All Years (2022–2026)</option>
+        <option value="2026_V9">2026 v9.0 Pivot (Sep 18+)</option>
+        <option value="2026">2026 Full Year</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="trackFilter">Track</label>
+      <select id="trackFilter">
+        <option value="ALL">All Tracks</option>
+        <option value="Mandurah">Mandurah</option>
+        <option value="Cannington">Cannington</option>
+        <option value="Northam">Northam</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="typeFilter">Bet Type</label>
+      <select id="typeFilter">
+        <option value="ALL">All Bet Types</option>
+        <option value="Lay (Win BSP)">Lay (Win BSP)</option>
+        <option value="Win">Win</option>
+        <option value="Place">Place</option>
+        <option value="Win (BSP)">Win (BSP)</option>
+        <option value="Place (BSP)">Place (BSP)</option>
+        <option value="Win (Saver)">Win (Saver)</option>
+        <option value="SRM">SRM</option>
+        <option value="Exotics">Exotics</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="resultFilter">Outcome</label>
+      <select id="resultFilter">
+        <option value="ALL">All Results</option>
+        <option value="W">Winners (W)</option>
+        <option value="P">Placed / Partial (P)</option>
+        <option value="L">Losses (L)</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="searchInput">Search Greyhound</label>
+      <input type="text" id="searchInput" placeholder="e.g. Sweer As Elle..." />
+    </div>
+  </div>
+
+  <!-- Dynamic KPI Cards for Active Filter -->
+  <div class="kpi-grid">
+    <div class="card">
+      <div class="kpi-label">Filtered Bets</div>
+      <div class="kpi-val" id="kpiBets">—</div>
+      <div class="kpi-sub" id="kpiDateRange">—</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Strike Rate</div>
+      <div class="kpi-val" id="kpiStrike">—</div>
+      <div class="kpi-sub" id="kpiWins">—</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label" id="kpiPLBestLabel">Net Profit / Loss (Best Odds)</div>
+      <div class="kpi-val" id="kpiPLBest">—</div>
+      <div class="kpi-sub" id="kpiPOTBest">—</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label" id="kpiPLBSPLabel">Net Profit / Loss (BSP)</div>
+      <div class="kpi-val" id="kpiPLBSP">—</div>
+      <div class="kpi-sub" id="kpiPOTBSP">—</div>
+    </div>
+  </div>
+
+  <!-- Cumulative Performance Chart -->
+  <div class="card chart-box">
+    <canvas id="plChart"></canvas>
+  </div>
+
+  <!-- Full Ledger Table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Track</th>
+          <th>Race</th>
+          <th>Box</th>
+          <th>Selection</th>
+          <th>Bet Type</th>
+          <th>Best Odds</th>
+          <th>BSP</th>
+          <th>Stake / Liability</th>
+          <th>Result</th>
+          <th>P/L (Best)</th>
+          <th>P/L (BSP)</th>
+        </tr>
+      </thead>
+      <tbody id="ledgerBody"></tbody>
+    </table>
+  </div>
+
+  <div class="pagination">
+    <div id="pageInfo">Showing 0–0 of 0 bets</div>
+    <div style="display: flex; gap: 0.5rem;">
+      <button class="btn" id="prevBtn">Previous</button>
+      <button class="btn" id="nextBtn">Next</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2022–2026 Invest In The Chase (DRAND Pty Ltd). All rights reserved. Gamble responsibly.</p>
+</footer>
+
+<script>
+  const PUBLISHED_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0rwIGj5dumAJ1JfslNZta5ozV8M76Mtby0L7dAok4Zb2QIQhw6czXxXvwe2Mt9_ii9cmAAHLuBHVq/pub?gid=1191362670&single=true&output=csv";
+
+  // Fallback embedded dataset (latest selections through Dec 14, 2026)
+  const EMBEDDED_BETS = [
+    { date: "2026-12-14", track: "Mandurah", race: "8", box: "5", selection: "Ringside Atlas", type: "Lay (Win BSP)", bestOdds: 3.10, bsp: 3.10, stake: 250.00, result: "W", plBest: 109.52, plBsp: 109.52 },
+    { date: "2026-12-14", track: "Mandurah", race: "9", box: "1", selection: "Sweer As Elle", type: "Win", bestOdds: 3.10, bsp: 8.26, stake: 238.10, result: "W", plBest: 500.01, plBsp: 1607.60 },
+    { date: "2026-12-11", track: "Mandurah", race: "7", box: "1", selection: "Weblec Max", type: "Place", bestOdds: 2.80, bsp: 2.80, stake: 250.00, result: "W", plBest: 450.00, plBsp: 418.50 },
+    { date: "2026-12-08", track: "Mandurah", race: "5", box: "3", selection: "Axioms", type: "Lay (Win BSP)", bestOdds: 2.22, bsp: 2.22, stake: 250.00, result: "L", plBest: -250.00, plBsp: -250.00 },
+    { date: "2026-12-04", track: "Mandurah", race: "9", box: "4", selection: "He's Savvy", type: "Lay (Win BSP)", bestOdds: 2.99, bsp: 2.99, stake: 250.00, result: "W", plBest: 115.58, plBsp: 115.58 },
+    { date: "2026-12-02", track: "Cannington", race: "10", box: "2", selection: "West On Jace", type: "Lay (Win BSP)", bestOdds: 2.46, bsp: 2.46, stake: 250.00, result: "W", plBest: 157.53, plBsp: 157.53 },
+    { date: "2026-11-30", track: "Mandurah", race: "8", box: "8", selection: "Dashing Darlene", type: "Lay (Win BSP)", bestOdds: 2.66, bsp: 2.66, stake: 250.00, result: "W", plBest: 138.55, plBsp: 138.55 },
+    { date: "2026-11-30", track: "Mandurah", race: "5", box: "4", selection: "Fergies Inferno", type: "Lay (Win BSP)", bestOdds: 2.50, bsp: 2.50, stake: 250.00, result: "W", plBest: 153.33, plBsp: 153.33 },
+    { date: "2026-11-27", track: "Mandurah", race: "9", box: "1", selection: "Aussie Brook", type: "Lay (Win BSP)", bestOdds: 2.11, bsp: 2.11, stake: 250.00, result: "W", plBest: 207.21, plBsp: 207.21 },
+    { date: "2026-11-23", track: "Mandurah", race: "9", box: "5", selection: "Spider Hulk", type: "Lay (Win BSP)", bestOdds: 2.30, bsp: 2.30, stake: 250.00, result: "W", plBest: 176.92, plBsp: 176.92 },
+    { date: "2026-11-12", track: "Mandurah", race: "9", box: "2", selection: "Stu Mcfly", type: "Lay (Win BSP)", bestOdds: 2.28, bsp: 2.28, stake: 250.00, result: "W", plBest: 179.69, plBsp: 179.69 },
+    { date: "2026-11-11", track: "Cannington", race: "11", box: "1", selection: "Shake Not Stir", type: "Lay (Win BSP)", bestOdds: 2.34, bsp: 2.34, stake: 250.00, result: "L", plBest: -250.00, plBsp: -250.00 },
+    { date: "2026-11-09", track: "Mandurah", race: "3", box: "1", selection: "Conflicted", type: "Lay (Win BSP)", bestOdds: 3.05, bsp: 3.05, stake: 250.00, result: "W", plBest: 112.20, plBsp: 112.20 },
+    { date: "2026-11-05", track: "Cannington", race: "12", box: "7", selection: "Ohtani Express", type: "Lay (Win BSP)", bestOdds: 2.66, bsp: 2.66, stake: 250.00, result: "W", plBest: 138.55, plBsp: 138.55 },
+    { date: "2026-10-30", track: "Mandurah", race: "5", box: "7", selection: "Mabel Monelli", type: "Lay (Win BSP)", bestOdds: 2.75, bsp: 2.75, stake: 250.00, result: "W", plBest: 131.43, plBsp: 131.43 },
+    { date: "2026-10-29", track: "Mandurah", race: "5", box: "8", selection: "Blue Denim", type: "Lay (Win BSP)", bestOdds: 1.55, bsp: 1.55, stake: 250.00, result: "L", plBest: -250.00, plBsp: -250.00 },
+    { date: "2026-10-28", track: "Mandurah", race: "3", box: "1", selection: "Dashing Darlene", type: "Lay (Win BSP)", bestOdds: 2.20, bsp: 2.20, stake: 250.00, result: "W", plBest: 191.67, plBsp: 191.67 },
+    { date: "2026-10-22", track: "Mandurah", race: "5", box: "6", selection: "My Mum Mia", type: "Lay (Win BSP)", bestOdds: 2.30, bsp: 2.30, stake: 250.00, result: "L", plBest: -250.00, plBsp: -250.00 },
+    { date: "2026-10-15", track: "Mandurah", race: "9", box: "1", selection: "Radio Ramsgate", type: "Lay (Win BSP)", bestOdds: 2.97, bsp: 2.97, stake: 250.00, result: "W", plBest: 116.75, plBsp: 116.75 },
+    { date: "2026-10-08", track: "Mandurah", race: "12", box: "1", selection: "Unhooked", type: "Lay (Win BSP)", bestOdds: 3.07, bsp: 3.07, stake: 250.00, result: "L", plBest: -250.00, plBsp: -250.00 },
+    { date: "2026-10-08", track: "Mandurah", race: "11", box: "1", selection: "Dixie Lad", type: "Lay (Win BSP)", bestOdds: 2.71, bsp: 2.71, stake: 250.00, result: "L", plBest: -250.00, plBsp: -250.00 },
+    { date: "2026-10-08", track: "Mandurah", race: "10", box: "3", selection: "Radio Ramsgate", type: "Lay (Win BSP)", bestOdds: 3.50, bsp: 3.50, stake: 250.00, result: "W", plBest: 92.00, plBsp: 92.00 },
+    { date: "2026-10-07", track: "Cannington", race: "9", box: "1", selection: "Aureate", type: "Lay (Win BSP)", bestOdds: 4.00, bsp: 4.00, stake: 250.00, result: "W", plBest: 76.67, plBsp: 76.67 },
+    { date: "2026-10-02", track: "Mandurah", race: "5", box: "1", selection: "Choosing Texas", type: "Lay (Win BSP)", bestOdds: 3.39, bsp: 3.39, stake: 250.00, result: "W", plBest: 96.23, plBsp: 96.23 },
+    { date: "2026-09-30", track: "Mandurah", race: "7", box: "3", selection: "Aston Rochelle", type: "Lay (Win BSP)", bestOdds: 1.59, bsp: 1.59, stake: 250.00, result: "L", plBest: -250.00, plBsp: -250.00 },
+    { date: "2026-09-26", track: "Cannington", race: "4", box: "4", selection: "Gideon Monelli", type: "Lay (Win BSP)", bestOdds: 2.18, bsp: 2.18, stake: 250.00, result: "W", plBest: 97.46, plBsp: 97.46 },
+    { date: "2026-09-24", track: "Mandurah", race: "5", box: "7", selection: "Sunset Vanadium", type: "Lay (Win BSP)", bestOdds: 3.28, bsp: 3.28, stake: 125.00, result: "W", plBest: 50.44, plBsp: 50.44 },
+    { date: "2026-09-23", track: "Cannington", race: "6", box: "2", selection: "Southern Star", type: "Lay (Win BSP)", bestOdds: 2.64, bsp: 2.64, stake: 250.00, result: "W", plBest: 140.24, plBsp: 140.24 },
+    { date: "2026-09-23", track: "Cannington", race: "4", box: "6", selection: "Canya Slasher", type: "Lay (Win BSP)", bestOdds: 2.20, bsp: 2.20, stake: 125.00, result: "L", plBest: -125.00, plBsp: -125.00 },
+    { date: "2026-09-21", track: "Northam", race: "9", box: "8", selection: "Foot Falcon", type: "Lay (Win BSP)", bestOdds: 3.20, bsp: 3.20, stake: 250.00, result: "L", plBest: -250.00, plBsp: -250.00 },
+    { date: "2026-09-18", track: "Mandurah", race: "5", box: "8", selection: "Mabel Monelli", type: "Lay (Win BSP)", bestOdds: 1.52, bsp: 1.52, stake: 125.00, result: "W", plBest: 221.15, plBsp: 221.15 }
+  ];
+
+  const MONTHS = {
+    jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
+    jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
+  };
+
+  function parseSheetDate(raw) {
+    if (!raw) return null;
+    const clean = raw.trim();
+    // Match D-MMM-YYYY or DD-MMM-YYYY (e.g., 1-Feb-2022)
+    const dmy = clean.match(/^(\d{1,2})[-/\s]([A-Za-z]{3})[-/\s](\d{4})$/);
+    if (dmy) {
+      const day = dmy[1].padStart(2, '0');
+      const mon = MONTHS[dmy[2].toLowerCase()];
+      if (mon) return `${dmy[3]}-${mon}-${day}`;
+    }
+    // Match YYYY-MM-DD
+    const iso = clean.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+    // Match DD/MM/YYYY
+    const slash = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (slash) return `${slash[3]}-${slash[2].padStart(2, '0')}-${slash[1].padStart(2, '0')}`;
+    return null;
+  }
+
+  function parseMoney(raw) {
+    if (!raw) return 0;
+    const cleaned = raw.replace(/[$,\s]/g, '');
+    const num = parseFloat(cleaned);
+    return isNaN(num) ? 0 : num;
+  }
+
+  function splitCSVLine(line) {
+    const out = [];
+    let cur = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === ',' && !inQuotes) {
+        out.push(cur.trim());
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur.trim());
+    return out;
+  }
+
+  function parseCSV(text) {
+    const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+    const rows = [];
+    for (let i = 0; i < lines.length; i++) {
+      const cols = splitCSVLine(lines[i]);
+      const isoDate = parseSheetDate(cols[0]);
+      const selection = cols[4] || '';
+      const result = (cols[10] || '').toUpperCase();
+      if (!isoDate || !selection || !['W', 'L', 'P'].includes(result)) continue;
+
+      rows.push({
+        date: isoDate,
+        track: cols[1] || '',
+        race: cols[2] || '',
+        box: cols[3] || '',
+        selection: selection,
+        type: cols[5] || '',
+        bestOdds: parseMoney(cols[7]),
+        bsp: parseMoney(cols[8]),
+        stake: parseMoney(cols[9]),
+        result: result,
+        plBest: parseMoney(cols[13]),
+        plBsp: parseMoney(cols[21])
+      });
+    }
+    return rows.reverse(); // Newest first
+  }
+
+  let allBets = [];
+  let filteredBets = [];
+  let currentPage = 1;
+  const pageSize = 50;
+  let chartInstance = null;
+
+  function updateAnnualTableFromLive(bets) {
+    if (!bets || bets.length < 100) return;
+    const eras = [
+      { label: '2026 (Model v9.0 Pivot: Sep 18 – Present)', basis: '$250 Liability / To-Profit', filter: b => b.date >= '2026-09-18', dollar: true },
+      { label: '2026 Full Year YTD', basis: '$ Staking', filter: b => b.date.startsWith('2026'), dollar: true },
+      { label: '2025', basis: 'Fractional Units', filter: b => b.date.startsWith('2025'), dollar: false },
+      { label: '2024', basis: 'Fractional Units', filter: b => b.date.startsWith('2024'), dollar: false },
+      { label: '2023', basis: 'Fractional Units', filter: b => b.date.startsWith('2023'), dollar: false },
+      { label: '2022 (from Feb 1)', basis: 'Fractional Units', filter: b => b.date.startsWith('2022'), dollar: false }
+    ];
+
+    const tbody = document.getElementById('annualSummaryBody');
+    tbody.innerHTML = eras.map(era => {
+      const sub = bets.filter(era.filter);
+      const count = sub.length;
+      const wins = sub.filter(b => b.result === 'W').length;
+      const strike = count ? ((wins / count) * 100).toFixed(1) + '%' : '0.0%';
+      const staked = sub.reduce((s, b) => s + b.stake, 0);
+      const plBest = sub.reduce((s, b) => s + b.plBest, 0);
+      const plBsp = sub.reduce((s, b) => s + b.plBsp, 0);
+      const pot = staked ? ((plBest / staked) * 100).toFixed(2) : '0.00';
+
+      const stakeStr = era.dollar
+        ? '$' + staked.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : staked.toFixed(2) + ' u';
+
+      return `
+        <tr>
+          <td><strong>${era.label}</strong></td>
+          <td>${era.basis}</td>
+          <td>${count.toLocaleString()}</td>
+          <td>${wins.toLocaleString()}</td>
+          <td class="${wins / count >= 0.5 ? 'pos' : ''}">${strike}</td>
+          <td>${stakeStr}</td>
+          <td class="${plBest >= 0 ? 'pos' : 'neg'}">${formatVal(plBest, era.dollar)}</td>
+          <td class="${plBest >= 0 ? 'pos' : 'neg'}">${plBest >= 0 ? '+' : ''}${pot}%</td>
+          <td class="${plBsp >= 0 ? 'pos' : 'neg'}">${formatVal(plBsp, era.dollar)}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  async function initData() {
+    const statusEl = document.getElementById('syncStatus');
+    try {
+      const res = await fetch(PUBLISHED_CSV_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const csvText = await res.text();
+      const parsed = parseCSV(csvText);
+      if (parsed.length > 0) {
+        allBets = parsed;
+        updateAnnualTableFromLive(allBets);
+        statusEl.innerHTML = `<span class="pos">&#9679; Live Google Sheet Synced</span> (${allBets.length.toLocaleString()} verified bets)`;
+        applyFilters();
+        return;
+      }
+    } catch (err) {
+      console.warn("Live CSV sync unavailable, using embedded snapshot:", err);
+    }
+    allBets = EMBEDDED_BETS;
+    statusEl.textContent = `Showing ${allBets.length} latest verified bets (Offline snapshot)`;
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const yr = document.getElementById('yearFilter').value;
+    const track = document.getElementById('trackFilter').value;
+    const type = document.getElementById('typeFilter').value;
+    const res = document.getElementById('resultFilter').value;
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+    filteredBets = allBets.filter(b => {
+      if (yr === '2026_V9' && b.date < '2026-09-18') return false;
+      if (yr !== 'ALL' && yr !== '2026_V9' && !b.date.startsWith(yr)) return false;
+      if (track !== 'ALL' && b.track.toLowerCase() !== track.toLowerCase()) return false;
+      if (type !== 'ALL' && b.type.toLowerCase() !== type.toLowerCase()) return false;
+      if (res !== 'ALL' && b.result !== res) return false;
+      if (query && !b.selection.toLowerCase().includes(query)) return false;
+      return true;
+    });
+
+    currentPage = 1;
+    updateKPIs();
+    updateChart();
+    renderTable();
+  }
+
+  function formatVal(val, isDollar) {
+    const sign = val >= 0 ? '+' : '-';
+    const abs = Math.abs(val).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return isDollar ? `${sign}$${abs}` : `${sign}${abs} u`;
+  }
+
+  function updateKPIs() {
+    const total = filteredBets.length;
+    const wins = filteredBets.filter(b => b.result === 'W').length;
+    const strike = total ? ((wins / total) * 100).toFixed(1) : '0.0';
+
+    const hasPre2026 = filteredBets.some(b => b.date < '2026-01-01');
+    const has2026 = filteredBets.some(b => b.date >= '2026-01-01');
+    const isMixed = hasPre2026 && has2026;
+    const isDollarOnly = !hasPre2026 && has2026;
+
+    // If mixed eras (2022-2026), normalize 2022-2025 units to $100/unit so combined KPIs are apples to apples
+    const staked = filteredBets.reduce((acc, b) => {
+      const mult = (isMixed && b.date < '2026-01-01') ? 100 : 1;
+      return acc + (b.stake * mult);
+    }, 0);
+    const plBest = filteredBets.reduce((acc, b) => {
+      const mult = (isMixed && b.date < '2026-01-01') ? 100 : 1;
+      return acc + (b.plBest * mult);
+    }, 0);
+    const plBsp = filteredBets.reduce((acc, b) => {
+      const mult = (isMixed && b.date < '2026-01-01') ? 100 : 1;
+      return acc + (b.plBsp * mult);
+    }, 0);
+
+    const potBest = staked ? ((plBest / staked) * 100).toFixed(2) : '0.00';
+    const potBsp = staked ? ((plBsp / staked) * 100).toFixed(2) : '0.00';
+
+    document.getElementById('kpiBets').textContent = total.toLocaleString();
+    document.getElementById('kpiDateRange').textContent = total
+      ? `${filteredBets[filteredBets.length - 1].date} to ${filteredBets[0].date}`
+      : 'No matching selections';
+
+    document.getElementById('kpiStrike').textContent = `${strike}%`;
+    document.getElementById('kpiWins').textContent = `${wins} Wins / ${total - wins} Non-Wins`;
+
+    document.getElementById('kpiPLBestLabel').textContent = isMixed
+      ? 'Net P/L (Best Odds, $100u Eq.)'
+      : 'Net Profit / Loss (Best Odds)';
+    document.getElementById('kpiPLBSPLabel').textContent = isMixed
+      ? 'Net P/L (BSP, $100u Eq.)'
+      : 'Net Profit / Loss (BSP)';
+
+    const showDollar = isDollarOnly || isMixed;
+    const elBest = document.getElementById('kpiPLBest');
+    elBest.textContent = formatVal(plBest, showDollar);
+    elBest.className = `kpi-val ${plBest >= 0 ? 'pos' : 'neg'}`;
+    document.getElementById('kpiPOTBest').textContent = `POT: ${plBest >= 0 ? '+' : ''}${potBest}%`;
+
+    const elBsp = document.getElementById('kpiPLBSP');
+    elBsp.textContent = formatVal(plBsp, showDollar);
+    elBsp.className = `kpi-val ${plBsp >= 0 ? 'pos' : 'neg'}`;
+    document.getElementById('kpiPOTBSP').textContent = `POT: ${plBsp >= 0 ? '+' : ''}${potBsp}%`;
+  }
+
+  function updateChart() {
+    const chronological = [...filteredBets].reverse();
+    const hasPre2026 = chronological.some(b => b.date < '2026-01-01');
+    const has2026 = chronological.some(b => b.date >= '2026-01-01');
+    const isMixed = hasPre2026 && has2026;
+
+    let cumBest = 0;
+    let cumBsp = 0;
+    const labels = [];
+    const seriesBest = [];
+    const seriesBsp = [];
+
+    chronological.forEach(b => {
+      const mult = (isMixed && b.date < '2026-01-01') ? 100 : 1;
+      cumBest += b.plBest * mult;
+      cumBsp += b.plBsp * mult;
+      labels.push(b.date);
+      seriesBest.push(Number(cumBest.toFixed(2)));
+      seriesBsp.push(Number(cumBsp.toFixed(2)));
+    });
+
+    const unitLabel = isMixed ? ' ($100 Unit Eq. + 2026 $)' : (has2026 ? ' ($)' : ' (Units)');
+    const ctx = document.getElementById('plChart').getContext('2d');
+    if (chartInstance) chartInstance.destroy();
+
+    chartInstance = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Cumulative P/L — Best Odds' + unitLabel,
+            data: seriesBest,
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.15
+          },
+          {
+            label: 'Cumulative P/L — BSP' + unitLabel,
+            data: seriesBsp,
+            borderColor: '#38bdf8',
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.15
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { labels: { color: '#f1f5f9' } }
+        },
+        scales: {
+          x: { ticks: { color: '#94a3b8', maxTicksLimit: 12 }, grid: { color: '#1e293b' } },
+          y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } }
+        }
+      }
+    });
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('ledgerBody');
+    const start = (currentPage - 1) * pageSize;
+    const slice = filteredBets.slice(start, start + pageSize);
+
+    tbody.innerHTML = slice.map(b => {
+      const isDollar = b.date >= '2026-01-01';
+      const stakeDisp = isDollar ? `$${b.stake.toFixed(2)}` : `${b.stake.toFixed(2)} u`;
+      const pillClass = b.result === 'W' ? 'pill-w' : (b.result === 'P' ? 'pill-p' : 'pill-l');
+      return `
+        <tr>
+          <td>${b.date}</td>
+          <td>${b.track}</td>
+          <td>R${b.race}</td>
+          <td>#${b.box}</td>
+          <td><strong>${b.selection}</strong></td>
+          <td>${b.type}</td>
+          <td>$${b.bestOdds.toFixed(2)}</td>
+          <td>${b.bsp ? '$' + b.bsp.toFixed(2) : '—'}</td>
+          <td>${stakeDisp}</td>
+          <td><span class="pill ${pillClass}">${b.result}</span></td>
+          <td class="${b.plBest >= 0 ? 'pos' : 'neg'}">${formatVal(b.plBest, isDollar)}</td>
+          <td class="${b.plBsp >= 0 ? 'pos' : 'neg'}">${formatVal(b.plBsp, isDollar)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    const total = filteredBets.length;
+    const end = Math.min(start + pageSize, total);
+    document.getElementById('pageInfo').textContent = total
+      ? `Showing ${start + 1}–${end} of ${total.toLocaleString()} bets`
+      : 'Showing 0 bets';
+
+    document.getElementById('prevBtn').disabled = currentPage <= 1;
+    document.getElementById('nextBtn').disabled = end >= total;
+  }
+
+  ['yearFilter', 'trackFilter', 'typeFilter', 'resultFilter'].forEach(id => {
+    document.getElementById(id).addEventListener('change', applyFilters);
+  });
+  document.getElementById('searchInput').addEventListener('input', applyFilters);
+  document.getElementById('prevBtn').addEventListener('click', () => { currentPage--; renderTable(); });
+  document.getElementById('nextBtn').addEventListener('click', () => { currentPage++; renderTable(); });
+
+  initData();
+</script>
+</body>
+</html>
