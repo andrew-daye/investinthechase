@@ -25,6 +25,7 @@
       --border-dark: rgba(255, 255, 255, 0.12);
       --border-light: rgba(124, 58, 237, 0.18);
       --success-green: #10b981;
+      --danger-red: #ef4444;
     }
 
     * {
@@ -938,7 +939,7 @@
       </a>
       <nav class="nav-links">
         <a href="#service">The Service</a>
-        <a href="#results">Results</a>
+        <a href="results.html">Results</a>
         <a href="insights.html">Insights</a>
         <a href="#membership">Membership</a>
         <a href="#faq">FAQ</a>
@@ -960,7 +961,7 @@
       </p>
       <div class="hero-actions">
         <a href="#membership" class="btn-primary">Join for $99 AUD / Month</a>
-        <a href="#results" class="btn-secondary">View History of Results</a>
+        <a href="results.html" class="btn-secondary">View Full 2022–2026 Ledger</a>
       </div>
 
       <div class="hero-stats">
@@ -969,11 +970,11 @@
           <div class="stat-lbl">Overall Verified POT</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val">976+</div>
+          <div class="stat-val" id="heroTotalBets">1,120+</div>
           <div class="stat-lbl">Tracked Selections</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val green">33%</div>
+          <div class="stat-val green">33%+</div>
           <div class="stat-lbl">Historical Strike Rate</div>
         </div>
         <div class="stat-box">
@@ -1057,21 +1058,21 @@
         </div>
         <div class="year-card">
           <div class="year-label">2022 to End of 2025</div>
-          <div class="year-profit">976 Bets Logged</div>
-          <div class="year-detail">33% overall strike rate across four consecutive profitable years.</div>
+          <div class="year-profit">976+ Bets Logged</div>
+          <div class="year-detail">Four consecutive profitable calendar years logged transparently in our master ledger.</div>
         </div>
         <div class="year-card highlight">
           <div class="year-label">2026 Upgraded Strategy</div>
           <div class="year-profit">+56% POT (2026)</div>
-          <div class="year-detail">11% overall POT across 1,000+ tracked selections since inception.</div>
+          <div class="year-detail">1,120+ tracked selections since inception, synced live on our dedicated results page.</div>
         </div>
       </div>
 
       <div class="ledger-card">
         <div class="ledger-controls">
           <div>
-            <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 4px;">Recent Race Ledger Sample</h3>
-            <p style="font-size: 0.86rem; color: #94a3b8;">Filter sample selections by Western Australian track</p>
+            <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 4px;">Latest Verified Selections</h3>
+            <p style="font-size: 0.86rem; color: #94a3b8;">Live feed synced from our master results sheet &bull; Filter by WA track</p>
           </div>
           <div class="filter-group" id="trackFilters">
             <button class="filter-btn active" data-track="ALL">All Tracks</button>
@@ -1085,48 +1086,21 @@
           <table>
             <thead>
               <tr>
+                <th>Date</th>
                 <th>Track</th>
                 <th>Race &amp; Box</th>
-                <th>Analysis Note</th>
+                <th>Greyhound</th>
+                <th>Bet Type</th>
+                <th>Best Odds</th>
                 <th>Result</th>
                 <th>Return</th>
               </tr>
             </thead>
             <tbody id="ledgerBody">
-              <tr data-track="Cannington">
-                <td><strong>Cannington</strong></td>
-                <td>R6 &bull; Box 1</td>
-                <td>Strong railer with fast first split on replay review</td>
-                <td><span class="badge-win">1st</span></td>
-                <td style="color: var(--success-green); font-weight: 700;">+2.40u</td>
-              </tr>
-              <tr data-track="Mandurah">
-                <td><strong>Mandurah</strong></td>
-                <td>R4 &bull; Box 8</td>
-                <td>Clean wide runner suited to outer draw over 400m</td>
-                <td><span class="badge-win">1st</span></td>
-                <td style="color: var(--success-green); font-weight: 700;">+1.85u</td>
-              </tr>
-              <tr data-track="Northam">
-                <td><strong>Northam</strong></td>
-                <td>R7 &bull; Box 2</td>
-                <td>Forgive last start check at first turn; class drop</td>
-                <td><span class="badge-win">1st</span></td>
-                <td style="color: var(--success-green); font-weight: 700;">+2.10u</td>
-              </tr>
-              <tr data-track="Cannington">
-                <td><strong>Cannington</strong></td>
-                <td>R9 &bull; Box 4</td>
-                <td>Market overlay based on sectional times</td>
-                <td><span class="badge-loss">2nd</span></td>
-                <td style="color: #94a3b8;">-1.00u</td>
-              </tr>
-              <tr data-track="Mandurah">
-                <td><strong>Mandurah</strong></td>
-                <td>R5 &bull; Box 3</td>
-                <td>Early pace edge confirmed via video replay</td>
-                <td><span class="badge-win">1st</span></td>
-                <td style="color: var(--success-green); font-weight: 700;">+1.65u</td>
+              <tr>
+                <td colspan="8" style="text-align: center; color: #94a3b8; padding: 24px;">
+                  Syncing latest verified selections from Google Sheets...
+                </td>
               </tr>
             </tbody>
           </table>
@@ -1135,11 +1109,11 @@
 
       <div class="tracker-cta">
         <div>
-          <strong style="display: block; font-size: 1.05rem; margin-bottom: 2px;">Independent Bankroll &amp; Bet Ledger Verification</strong>
-          <span style="font-size: 0.9rem; color: var(--text-muted-light);">Inspect the complete 2026 live logged history on Bet Analytix.</span>
+          <strong style="display: block; font-size: 1.05rem; margin-bottom: 2px;">100% Transparent Bet-by-Bet Verification (2022–2026)</strong>
+          <span style="font-size: 0.9rem; color: var(--text-muted-light);">Explore every selection, cumulative return chart, and year-by-year breakdown on our interactive Results page.</span>
         </div>
-        <a href="https://app.bet-analytix.com/bankroll/1753219" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          Open Bet Analytix Ledger &rarr;
+        <a href="results.html" class="btn-primary">
+          Open Full Results Ledger &rarr;
         </a>
       </div>
     </div>
@@ -1222,7 +1196,7 @@
         <details class="faq-item">
           <summary>How can I verify that your track record is 100% transparent?</summary>
           <p>
-            Every single bet since our February 2022 launch (976+ selections) is logged publicly with results shown at Best Odds, 3rd Best Odds, and Betfair Starting Price, alongside our live Bet Analytix bankroll ledger.
+            Every single bet since our February 2022 launch (1,120+ selections) is logged publicly on our <a href="results.html" style="color: var(--accent-purple); font-weight: 700; text-decoration: underline;">Verified Results</a> page with live synchronization from our master ledger across Best Odds, 3rd Best Odds, and Betfair Starting Price.
           </p>
         </details>
 
@@ -1311,6 +1285,7 @@
 
       <div class="footer-links">
         <a href="index.html">Home</a>
+        <a href="results.html">Results</a>
         <a href="insights.html">Insights</a>
         <a href="legal.html#terms">Terms &amp; Conditions</a>
         <a href="legal.html#privacy">Privacy Policy</a>
@@ -1326,24 +1301,137 @@
   </footer>
 
   <script>
-    const filterButtons = document.querySelectorAll('#trackFilters .filter-btn');
-    const ledgerRows = document.querySelectorAll('#ledgerBody tr');
+    const PUBLISHED_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0rwIGj5dumAJ1JfslNZta5ozV8M76Mtby0L7dAok4Zb2QIQhw6czXxXvwe2Mt9_ii9cmAAHLuBHVq/pub?gid=1191362670&single=true&output=csv";
+    const MONTHS = {
+      jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
+      jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
+    };
 
-    filterButtons.forEach(btn => {
+    let liveRows = [];
+    let selectedTrack = 'ALL';
+
+    function parseSheetDate(raw) {
+      if (!raw) return null;
+      const clean = raw.trim();
+      const dmy = clean.match(/^(\d{1,2})[-/\s]([A-Za-z]{3})[-/\s](\d{4})$/);
+      if (dmy) {
+        const mon = MONTHS[dmy[2].toLowerCase()];
+        if (mon) return `${dmy[3]}-${mon}-${dmy[1].padStart(2, '0')}`;
+      }
+      const iso = clean.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      return iso ? `${iso[1]}-${iso[2]}-${iso[3]}` : null;
+    }
+
+    function parseNum(raw) {
+      if (!raw) return 0;
+      const val = parseFloat(raw.replace(/[$,%\s]/g, ''));
+      return isNaN(val) ? 0 : val;
+    }
+
+    function splitCSVLine(line) {
+      const out = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else { inQuotes = !inQuotes; }
+        } else if (ch === ',' && !inQuotes) {
+          out.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function renderRecentTable() {
+      const tbody = document.getElementById('ledgerBody');
+      const matching = liveRows
+        .filter(b => selectedTrack === 'ALL' || b.track.toLowerCase() === selectedTrack.toLowerCase())
+        .slice(-6)
+        .reverse();
+
+      if (matching.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#94a3b8;padding:24px;">No recent selections found for this track.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = matching.map(b => {
+        const isDollar = b.year === '2026';
+        const sign = b.plBest >= 0 ? '+' : '-';
+        const retStr = isDollar
+          ? `${sign}$${Math.abs(b.plBest).toFixed(2)}`
+          : `${sign}${Math.abs(b.plBest).toFixed(2)}u`;
+        const retColor = b.plBest >= 0 ? 'var(--success-green)' : 'var(--danger-red)';
+
+        return `
+          <tr>
+            <td>${b.rawDate}</td>
+            <td><strong>${b.track}</strong></td>
+            <td>R${b.race} &bull; Box ${b.box}</td>
+            <td><strong>${b.selection}</strong></td>
+            <td>${b.betType}</td>
+            <td>${b.bestOdds > 0 ? '$' + b.bestOdds.toFixed(2) : '—'}</td>
+            <td><span class="${b.result === 'W' ? 'badge-win' : 'badge-loss'}">${b.result}</span></td>
+            <td style="color: ${retColor}; font-weight: 700;">${retStr}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function syncHomepageLedger() {
+      try {
+        const res = await fetch(PUBLISHED_CSV_URL, { cache: 'no-store' });
+        if (!res.ok) return;
+        const text = await res.text();
+        const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+        const parsed = [];
+
+        for (let i = 0; i < lines.length; i++) {
+          const cols = splitCSVLine(lines[i]);
+          const isoDate = parseSheetDate(cols[0]);
+          const selection = cols[4] || '';
+          const result = (cols[10] || '').trim().toUpperCase();
+          if (!isoDate || !selection || !['W', 'L', 'P'].includes(result)) continue;
+
+          parsed.push({
+            year: isoDate.slice(0, 4),
+            rawDate: cols[0].trim(),
+            track: (cols[1] || '').trim(),
+            race: (cols[2] || '').trim(),
+            box: (cols[3] || '').trim(),
+            selection: selection.trim(),
+            betType: (cols[5] || '').trim(),
+            bestOdds: parseNum(cols[7]),
+            result: result,
+            plBest: parseNum(cols[13])
+          });
+        }
+
+        if (parsed.length > 0) {
+          liveRows = parsed;
+          document.getElementById('heroTotalBets').textContent = parsed.length.toLocaleString();
+          renderRecentTable();
+        }
+      } catch (e) {
+        console.warn('Homepage CSV sync fallback:', e);
+      }
+    }
+
+    document.querySelectorAll('#trackFilters .filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#trackFilters .filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const selected = btn.getAttribute('data-track');
-
-        ledgerRows.forEach(row => {
-          if (selected === 'ALL' || row.getAttribute('data-track') === selected) {
-            row.style.display = '';
-          } else {
-            row.style.display = 'none';
-          }
-        });
+        selectedTrack = btn.getAttribute('data-track');
+        renderRecentTable();
       });
     });
+
+    syncHomepageLedger();
   </script>
 </body>
 </html>
