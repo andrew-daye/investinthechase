@@ -143,7 +143,7 @@
     /* Hero Section */
     .hero {
       position: relative;
-      padding: 64px 0 76px;
+      padding: 48px 0 76px;
       background:
         radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.28), transparent 45%),
         radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.2), transparent 40%),
@@ -152,8 +152,9 @@
     }
 
     .hero-logo {
-      margin: 0 auto 22px;
-      max-width: 340px;
+      margin: 0 auto 26px;
+      max-width: 460px;
+      width: 90%;
     }
 
     .hero-logo img {
@@ -541,29 +542,24 @@
       padding: 20px 24px;
     }
 
-    /* Insights Teaser & Sponsor Section */
+    /* Insights Teaser Section */
     .insights-teaser-section {
       background: var(--bg-light);
       color: var(--text-dark);
       padding: 72px 0;
     }
 
-    .teaser-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
     .highlight-card {
       background: var(--bg-white);
       border: 1px solid var(--border-light);
       border-radius: 22px;
-      padding: 32px;
+      padding: 36px 40px;
       box-shadow: 0 12px 35px rgba(15, 10, 30, 0.05);
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
     }
 
     .card-badge-purple {
@@ -579,29 +575,17 @@
       margin-bottom: 10px;
     }
 
-    .sponsor-badge {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
     .highlight-card h3 {
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       color: var(--text-dark);
     }
 
     .highlight-card p {
       color: var(--text-muted-dark);
-      font-size: 0.96rem;
+      font-size: 0.98rem;
+      max-width: 680px;
     }
 
     /* Membership / Pricing Section */
@@ -901,8 +885,7 @@
     }
 
     @media (max-width: 900px) {
-      .service-banner,
-      .teaser-grid {
+      .service-banner {
         grid-template-columns: 1fr;
         padding: 28px;
       }
@@ -923,6 +906,10 @@
       .hero-stats,
       .history-grid {
         grid-template-columns: 1fr;
+      }
+
+      .hero-logo {
+        max-width: 340px;
       }
     }
   </style>
@@ -1144,35 +1131,18 @@
     </div>
   </section>
 
-  <!-- Insights Page Link & Official Greyhounds W.A. Sponsor -->
+  <!-- Insights Page Link Banner -->
   <section class="insights-teaser-section">
     <div class="container">
-      <div class="teaser-grid">
-        <div class="highlight-card">
-          <div>
-            <span class="card-badge-purple">Insights &amp; Service Updates</span>
-            <h3>2025 Performance Review &amp; 10 Published Articles</h3>
-            <p>
-              Explore our full seasonal audits, 1% proportional bankroll and variance guides, and how focusing on Win markets, Races 5 to 12, and key box draws lifted 2026 POT to +56%.
-            </p>
-          </div>
-          <div>
-            <a href="insights.html" class="btn-primary">Explore Insights Page &rarr;</a>
-          </div>
+      <div class="highlight-card">
+        <div>
+          <span class="card-badge-purple">Insights &amp; Service Updates</span>
+          <h3>2025 Performance Review &amp; 10 Published Articles</h3>
+          <p>
+            Explore our full seasonal audits, 1% proportional bankroll and variance guides, and how focusing on Win markets, Races 5 to 12, and key box draws lifted 2026 POT to +56%.
+          </p>
         </div>
-
-        <div class="highlight-card">
-          <div>
-            <span class="sponsor-badge">Official Race Sponsor</span>
-            <h3>Proud Race Sponsor with Greyhounds W.A.</h3>
-            <p>
-              Invest In The Chase actively supports the Western Australian greyhound racing industry as an official race sponsor with Greyhounds W.A., backing local meetings and connecting with trainers, owners, and racing fans across the state.
-            </p>
-          </div>
-          <div>
-            <a href="#socials" class="btn-primary">See Race Night Highlights</a>
-          </div>
-        </div>
+        <a href="insights.html" class="btn-primary">Explore Insights Page &rarr;</a>
       </div>
     </div>
   </section>
