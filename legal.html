@@ -1,1 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms &amp; Conditions and Privacy Policy | Invest In The Chase</title>
+  <meta name="description" content="Terms and Conditions, Subscription Guarantee Rules, and Privacy Policy for Invest In The Chase Pty Ltd (ABN: 47 657 347 852)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0e091d;
+      --bg-dark-elevated: #17102e;
+      --bg-light: #f6f3ff;
+      --bg-white: #ffffff;
+      --accent-purple: #7c3aed;
+      --accent-violet: #a855f7;
+      --accent-glow: rgba(124, 58, 237, 0.35);
+      --text-light: #f8fafc;
+      --text-muted-light: #cbd5e1;
+      --text-dark: #110c24;
+      --text-muted-dark: #475569;
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --border-light: rgba(124, 58, 237, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 9, 29, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand-logo img {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted-light);
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-violet));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(168, 85, 247, 0.5);
+    }
+
+    /* Page Hero */
+    .page-hero {
+      padding: 58px 0 54px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.2), transparent 40%),
+        linear-gradient(180deg, #0e091d 0%, #17102e 100%);
+      text-align: center;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .page-hero p {
+      font-size: 1.02rem;
+      color: var(--text-muted-light);
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .jump-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-dark);
+      color: #ffffff;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .jump-pill:hover {
+      background: var(--accent-purple);
+      border-color: var(--accent-violet);
+    }
+
+    /* Legal Content Section */
+    .legal-section {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      padding: 68px 0 84px;
+    }
+
+    .legal-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 40px;
+      box-shadow: 0 16px 42px rgba(15, 10, 30, 0.05);
+      margin-bottom: 34px;
+      scroll-margin-top: 92px;
+    }
+
+    .legal-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-tag {
+      display: inline-block;
+      background: #ede9fe;
+      color: var(--accent-purple);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .legal-card h2 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .legal-updated {
+      font-size: 0.86rem;
+      color: #64748b;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(124, 58, 237, 0.14);
+    }
+
+    .legal-block {
+      margin-bottom: 22px;
+    }
+
+    .legal-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-block h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .legal-block p {
+      color: var(--text-muted-dark);
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+    }
+
+    .legal-block ul {
+      padding-left: 20px;
+      color: var(--text-muted-dark);
+      font-size: 0.96rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    .legal-block a {
+      color: var(--accent-purple);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: #090613;
+      border-top: 1px solid var(--border-dark);
+      padding: 44px 0 34px;
+      color: #94a3b8;
+      font-size: 0.86rem;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border-dark);
+      margin-bottom: 22px;
+    }
+
+    .footer-logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-logo img {
+      height: 58px;
+      width: auto;
+    }
+
+    .footer-wa-pill {
+      background: #ffffff;
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+
+    .footer-wa-pill img {
+      height: 40px;
+      width: auto;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 14px;
+    }
+
+    .footer-socials a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e2e8f0;
+      transition: background 0.2s ease;
+    }
+
+    .footer-socials a:hover {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .footer-socials svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .disclaimer {
+      line-height: 1.65;
+      color: #64748b;
+    }
+
+    .disclaimer strong {
+      color: #94a3b8;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .legal-card {
+        padding: 26px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Invest In The Chase Home">
+        <img src="Invest In The Chase.png" alt="Invest In The Chase Logo" />
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#service">The Service</a>
+        <a href="index.html#results">Results</a>
+        <a href="insights.html">Insights</a>
+        <a href="index.html#membership">Membership</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <a href="index.html#membership" class="btn-primary">Join Membership</a>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="pill-badge">Invest In The Chase Pty Ltd &bull; ABN: 47 657 347 852</div>
+      <h1>Terms &amp; Conditions and Privacy Policy</h1>
+      <p>Clear terms governing membership subscriptions, our new member profit guarantee, and how we handle subscriber information.</p>
+      <div class="jump-links">
+        <a href="#terms" class="jump-pill">Terms &amp; Conditions</a>
+        <a href="#privacy" class="jump-pill">Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal Content -->
+  <section class="legal-section">
+    <div class="container">
+
+      <!-- Terms & Conditions -->
+      <article id="terms" class="legal-card">
+        <span class="legal-tag">Service Agreement</span>
+        <h2>Terms and Conditions</h2>
+        <p class="legal-updated">Last Updated: December 2026 &bull; Operated by Invest In The Chase Pty Ltd (ABN: 47 657 347 852)</p>
+
+        <div class="legal-block">
+          <h3>1. Nature of Service &amp; No Wagering Advice</h3>
+          <p>
+            Invest In The Chase provides statistical racing analysis, greyhound form study, and analytical opinions covering Western Australian greyhound meetings (Cannington, Mandurah, and Northam). We are an information provider only and are not a licensed bookmaker, wagering operator, or financial adviser.
+          </p>
+          <p>
+            All selections and ratings represent analytical opinions based on historical form and race replay study. Past performance does not guarantee future returns, and subscribers are solely responsible for deciding whether, where, and how much to wager.
+          </p>
+        </div>
+
+        <div class="legal-block">
+          <h3>2. Eligibility (18+ Only)</h3>
+          <p>
+            By subscribing to or accessing Invest In The Chase, you confirm that you are at least 18 years of age and legally permitted to access wagering related analytical content in your jurisdiction.
+          </p>
+        </div>
+
+        <div class="legal-block">
+          <h3>3. Subscription Billing &amp; Cancellation</h3>
+          <ul>
+            <li><strong>Membership Fee:</strong> Full access membership is billed at $99 AUD per month via Stripe on a recurring monthly cycle starting on the date of signup.</li>
+            <li><strong>Cancellation Policy:</strong> There are no lock in contracts. You may cancel your subscription at any time before your next monthly renewal date through your Stripe customer billing portal or by emailing <a href="mailto:info@investinthechase.com">info@investinthechase.com</a>, and you will retain access until the end of your current paid billing period.</li>
+            <li><strong>Refund Policy:</strong> Because selections and digital analytical content are delivered throughout the subscription cycle, partial month refunds are not issued once a billing period has commenced, except where required under Australian Consumer Law.</li>
+          </ul>
+        </div>
+
+        <div class="legal-block">
+          <h3>4. "Profit Or The Next Month Is Free" Guarantee</h3>
+          <p>
+            New subscribers qualify for our <em>Profit Or The Next Month Is Free</em> guarantee across their first three (3) consecutive months of paid membership:
+          </p>
+          <ul>
+            <li>Performance for the guarantee is measured strictly using our official recorded selections settled at Best Odds across that subscription month.</li>
+            <li>If the official recorded selections finish in a net unit loss for an eligible month, your next month of membership will be credited free of charge.</li>
+            <li>Individual subscriber staking variations, missed bets, or personal bookmaker account limits do not alter the official monthly result calculation.</li>
+          </ul>
+        </div>
+
+        <div class="legal-block">
+          <h3>5. Intellectual Property &amp; Personal Use</h3>
+          <p>
+            All race ratings, selections, reports, and articles provided to members are strictly for personal, non commercial use. Reselling, redistributing, or republishing member selections on social media, messaging groups, or third party platforms is prohibited and will result in immediate termination of membership without refund.
+          </p>
+        </div>
+
+        <div class="legal-block">
+          <h3>6. Governing Law &amp; Contact</h3>
+          <p>
+            These Terms and Conditions are governed by the laws of Western Australia, Australia. For any subscription or account inquiries, contact <a href="mailto:info@investinthechase.com">info@investinthechase.com</a>.
+          </p>
+        </div>
+      </article>
+
+      <!-- Privacy Policy -->
+      <article id="privacy" class="legal-card">
+        <span class="legal-tag">Data &amp; Security</span>
+        <h2>Privacy Policy</h2>
+        <p class="legal-updated">Last Updated: December 2026 &bull; Invest In The Chase Pty Ltd (ABN: 47 657 347 852)</p>
+
+        <div class="legal-block">
+          <h3>1. Information We Collect</h3>
+          <p>
+            We collect only the personal information necessary to operate your membership and deliver daily racing selections, including:
+          </p>
+          <ul>
+            <li>Your name and email address provided when subscribing or contacting us.</li>
+            <li>Subscription status, billing history, and transaction metadata processed securely through Stripe.</li>
+            <li>Basic technical analytics (such as browser type and page visits) to keep our website reliable and fast.</li>
+          </ul>
+        </div>
+
+        <div class="legal-block">
+          <h3>2. Payment Processing Security</h3>
+          <p>
+            All subscription payments are processed securely by <strong>Stripe</strong>. Invest In The Chase Pty Ltd never sees, collects, or stores your full credit or debit card numbers on our servers.
+          </p>
+        </div>
+
+        <div class="legal-block">
+          <h3>3. How We Use &amp; Share Your Information</h3>
+          <ul>
+            <li>To send rated WA greyhound selections, service updates, and billing receipts.</li>
+            <li>To administer the new member profit guarantee and respond to support inquiries.</li>
+            <li>We never sell, rent, or trade your personal information or email address to third party marketers, bookmakers, or data brokers. Information is shared only with essential infrastructure providers (such as Stripe for billing and email delivery services) required to run your subscription.</li>
+          </ul>
+        </div>
+
+        <div class="legal-block">
+          <h3>4. Access, Correction &amp; Deletion</h3>
+          <p>
+            You may request access to, correction of, or deletion of your personal contact records at any time by emailing <a href="mailto:info@investinthechase.com">info@investinthechase.com</a>.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-logos">
+          <div class="footer-logo">
+            <img src="Invest In The Chase.png" alt="Invest In The Chase" />
+          </div>
+          <div class="footer-wa-pill">
+            <img src="WA Greyhound Tipping Service.png" alt="WA Greyhound Tipping Service" />
+          </div>
+        </div>
+        <div class="footer-socials">
+          <a href="https://x.com/investchase" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/investinthechase/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/investinthechase" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@investinthechase" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@InvestInTheChase" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="insights.html">Insights</a>
+        <a href="legal.html#terms">Terms &amp; Conditions</a>
+        <a href="legal.html#privacy">Privacy Policy</a>
+        <a href="mailto:info@investinthechase.com">info@investinthechase.com</a>
+      </div>
+
+      <p class="disclaimer">
+        <strong>18+ Only &amp; Responsible Wagering:</strong> Invest In The Chase Pty Ltd (ABN: 47 657 347 852) provides statistical racing information and analytical opinions only and is not a bookmaking or wagering site. Past performance is not a reliable indicator of future results. Never wager more than you can afford to lose. For free and confidential support in Australia, call 1800 858 858 or visit gamblinghelponline.org.au.
+        <br /><br />
+        &copy; 2026 Invest In The Chase Pty Ltd. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
 
