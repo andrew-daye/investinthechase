@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Invest In The Chase | WA Greyhound Tipping &amp; Quantitative Analytics</title>
-  <meta name="description" content="Data driven Western Australian greyhound racing analytics and tipping service covering Cannington, Mandurah, and Northam." />
+  <title>Invest In The Chase | WA Greyhound Tipping &amp; Form Analysis</title>
+  <meta name="description" content="Western Australian greyhound racing tipping service built on years of form study, race replay video analysis, and market data across Cannington, Mandurah, and Northam." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #0f0a1e;
-      --bg-dark-elevated: #18112e;
-      --bg-card-dark: #21173f;
-      --bg-light: #f4f1ff;
+      --bg-dark: #0e091d;
+      --bg-dark-elevated: #17102e;
+      --bg-card-dark: #211740;
+      --bg-light: #f6f3ff;
       --bg-white: #ffffff;
       --accent-purple: #7c3aed;
       --accent-violet: #a855f7;
@@ -25,6 +25,7 @@
       --border-dark: rgba(255, 255, 255, 0.12);
       --border-light: rgba(124, 58, 237, 0.18);
       --success-green: #10b981;
+      --gold-accent: #f59e0b;
     }
 
     * {
@@ -67,7 +68,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(15, 10, 30, 0.9);
+      background: rgba(14, 9, 29, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-dark);
     }
@@ -89,8 +90,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
-      font-size: 0.95rem;
+      gap: 24px;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--text-muted-light);
     }
@@ -143,16 +144,16 @@
     /* Hero Section */
     .hero {
       position: relative;
-      padding: 72px 0 84px;
+      padding: 68px 0 80px;
       background:
         radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.28), transparent 45%),
         radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.2), transparent 40%),
-        linear-gradient(180deg, #0f0a1e 0%, #17102c 100%);
+        linear-gradient(180deg, #0e091d 0%, #17102e 100%);
       text-align: center;
     }
 
     .hero-logo {
-      margin: 0 auto 28px;
+      margin: 0 auto 24px;
       max-width: 340px;
     }
 
@@ -175,16 +176,16 @@
       text-transform: uppercase;
       padding: 6px 16px;
       border-radius: 999px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
       font-weight: 900;
       line-height: 1.15;
       letter-spacing: -0.02em;
-      max-width: 820px;
-      margin: 0 auto 20px;
+      max-width: 840px;
+      margin: 0 auto 18px;
     }
 
     .hero h1 span {
@@ -194,10 +195,10 @@
     }
 
     .hero p {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: var(--text-muted-light);
-      max-width: 660px;
-      margin: 0 auto 34px;
+      max-width: 680px;
+      margin: 0 auto 32px;
     }
 
     .hero-actions {
@@ -208,12 +209,46 @@
       margin-bottom: 44px;
     }
 
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 880px;
+      margin: 0 auto 32px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 18px 14px;
+    }
+
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .stat-val.green {
+      color: var(--success-green);
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
     .tracks-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      padding-top: 28px;
+      padding-top: 24px;
       border-top: 1px solid var(--border-dark);
       max-width: 720px;
       margin: 0 auto;
@@ -224,13 +259,13 @@
       border: 1px solid var(--border-dark);
       padding: 8px 18px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: #e2e8f0;
       letter-spacing: 0.04em;
     }
 
-    /* Light Section: WA Greyhound Tipping Service */
+    /* Light Section: WA Greyhound Tipping Service & Approach */
     .service-section {
       background-color: var(--bg-light);
       color: var(--text-dark);
@@ -244,7 +279,7 @@
       padding: 40px;
       box-shadow: 0 20px 50px rgba(15, 10, 30, 0.08);
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: 1fr 1.25fr;
       gap: 36px;
       align-items: center;
       margin-bottom: 48px;
@@ -267,7 +302,7 @@
     }
 
     .service-copy h2 {
-      font-size: 1.95rem;
+      font-size: 1.9rem;
       font-weight: 800;
       margin-bottom: 14px;
       color: var(--text-dark);
@@ -284,7 +319,7 @@
       border-left: 4px solid var(--accent-purple);
       padding: 14px 18px;
       border-radius: 0 12px 12px 0;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .guarantee-box strong {
@@ -299,7 +334,7 @@
       color: #5b21b6;
     }
 
-    /* Feature Cards */
+    /* Three Pillars */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -340,27 +375,220 @@
       color: var(--text-muted-dark);
     }
 
-    /* Membership / Pricing Section */
-    .membership-section {
+    /* History of Results Section */
+    .results-section {
       padding: 84px 0;
-      background: var(--bg-dark-elevated);
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border-dark);
     }
 
     .section-header {
       text-align: center;
-      max-width: 640px;
-      margin: 0 auto 48px;
+      max-width: 680px;
+      margin: 0 auto 44px;
     }
 
     .section-header h2 {
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 900;
       margin-bottom: 12px;
     }
 
     .section-header p {
       color: var(--text-muted-light);
-      font-size: 1.05rem;
+      font-size: 1.03rem;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .year-card {
+      background: var(--bg-card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .year-card.highlight {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: linear-gradient(160deg, #241944 0%, #162328 100%);
+    }
+
+    .year-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #c084fc;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .year-profit {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--success-green);
+      margin-bottom: 6px;
+    }
+
+    .year-detail {
+      font-size: 0.88rem;
+      color: var(--text-muted-light);
+    }
+
+    .ledger-card {
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .ledger-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-dark);
+      color: #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-purple);
+      border-color: var(--accent-violet);
+      color: #ffffff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    td {
+      padding: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+    }
+
+    .badge-win {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-loss {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.06);
+      color: #94a3b8;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .tracker-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: rgba(124, 58, 237, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 16px;
+      padding: 20px 24px;
+    }
+
+    /* Sponsor Spotlight */
+    .sponsor-section {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      padding: 64px 0;
+    }
+
+    .sponsor-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 34px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 12px 35px rgba(15, 10, 30, 0.05);
+    }
+
+    .sponsor-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .sponsor-box h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .sponsor-box p {
+      color: var(--text-muted-dark);
+      max-width: 680px;
+      font-size: 0.97rem;
+    }
+
+    /* Membership / Pricing Section */
+    .membership-section {
+      padding: 84px 0;
+      background: var(--bg-dark-elevated);
     }
 
     .pricing-card {
@@ -391,7 +619,20 @@
     .pricing-card h3 {
       font-size: 1.65rem;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
+    }
+
+    .price-amount {
+      font-size: 2.75rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin: 12px 0 6px;
+    }
+
+    .price-amount span {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #94a3b8;
     }
 
     .pricing-sub {
@@ -426,6 +667,39 @@
       margin-top: 14px;
       font-size: 0.82rem;
       color: #94a3b8;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      padding: 80px 0;
+    }
+
+    .faq-grid {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px 26px;
+    }
+
+    .faq-item h3 {
+      font-size: 1.06rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .faq-item p {
+      font-size: 0.95rem;
+      color: var(--text-muted-dark);
     }
 
     /* Social Channels Bar */
@@ -543,18 +817,28 @@
       color: #94a3b8;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .service-banner {
         grid-template-columns: 1fr;
         padding: 28px;
       }
 
-      .features-grid {
-        grid-template-columns: 1fr;
+      .features-grid,
+      .hero-stats,
+      .history-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .nav-links {
         display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .features-grid,
+      .hero-stats,
+      .history-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -569,9 +853,10 @@
       </a>
       <nav class="nav-links">
         <a href="#service">The Service</a>
-        <a href="#methodology">Methodology</a>
+        <a href="#approach">Form &amp; Video</a>
+        <a href="#results">History of Results</a>
         <a href="#membership">Membership</a>
-        <a href="#socials">Socials</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <a href="#membership" class="btn-primary">Join Membership</a>
     </div>
@@ -583,15 +868,35 @@
       <div class="hero-logo">
         <img src="Invest In The Chase.png" alt="Invest In The Chase" />
       </div>
-      <div class="pill-badge">Quantitative Greyhound Analytics</div>
-      <h1>Data Driven Edge Across <span>Western Australian</span> Greyhound Markets</h1>
+      <div class="pill-badge">Established February 2022 &bull; WA Greyhound Specialists</div>
+      <h1>Years of Form &amp; Video Study Across <span>Western Australian</span> Greyhound Racing</h1>
       <p>
-        Algorithmic form study, sectional timing models, and disciplined market pricing built specifically for WA greyhound racing.
+        Selections built on hands on form analysis, race replay video review, and deep understanding of individual greyhound running tendencies across Cannington, Mandurah, and Northam.
       </p>
       <div class="hero-actions">
-        <a href="#membership" class="btn-primary">Get Access Now</a>
-        <a href="#socials" class="btn-secondary">Follow Results on Socials</a>
+        <a href="#membership" class="btn-primary">Join for $99 AUD / Month</a>
+        <a href="#results" class="btn-secondary">View History of Results</a>
       </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val green">+11% POT</div>
+          <div class="stat-lbl">Overall Verified POT</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">1,000+</div>
+          <div class="stat-lbl">Tracked Selections</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val green">Since 2022</div>
+          <div class="stat-lbl">Profitable Track Record</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">3 Tracks</div>
+          <div class="stat-lbl">WA Exclusive Focus</div>
+        </div>
+      </div>
+
       <div class="tracks-bar">
         <span class="track-tag">CANNINGTON</span>
         <span class="track-tag">MANDURAH</span>
@@ -600,7 +905,7 @@
     </div>
   </section>
 
-  <!-- WA Greyhound Tipping Service Section (Light Background for Dark Badge) -->
+  <!-- WA Greyhound Tipping Service Section -->
   <section id="service" class="service-section">
     <div class="container">
       <div class="service-banner">
@@ -608,40 +913,165 @@
           <img src="WA Greyhound Tipping Service.png" alt="WA Greyhound Tipping Service" />
         </div>
         <div class="service-copy">
-          <h2>Built Exclusively for Western Australian Racing</h2>
+          <h2>Built on Real Form Knowledge &amp; Race Replay Study</h2>
           <p>
-            Rather than spreading thin across every state, our proprietary model focuses 100% on Western Australian tracks, kennel patterns, box draw biases, and Betfair Starting Price market inefficiencies.
+            Generic tipping services rely on surface level speed ratings that miss what actually happens between the boxes and the first turn. Every selection at Invest In The Chase comes from years of watching Western Australian greyhounds race, studying how each dog handles box draws, pressure, and track bends, and backing up those observations with detailed performance data.
           </p>
           <div class="guarantee-box">
             <strong>Profit Or The Next Month Is Free</strong>
             <span>Applies to new members across your first 3 months of subscription.</span>
           </div>
-          <a href="#membership" class="btn-primary">View Membership Details</a>
+          <a href="#results" class="btn-primary">Explore Verified Results</a>
         </div>
       </div>
 
-      <div id="methodology" class="features-grid">
+      <div id="approach" class="features-grid">
         <div class="feature-card">
           <div class="feature-icon">01</div>
-          <h3>Algorithmic Form Modeling</h3>
+          <h3>Race Replay Video Analysis</h3>
           <p>
-            Every runner is rated using historical sectional splits, track condition adjustments, box draw analytics, and class movements across Cannington, Mandurah, and Northam.
+            Every runner is assessed through detailed video review of past starts, identifying trouble in running, early box speed, rail vs wide preferences, and hidden runs that raw form guides overlook.
           </p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">02</div>
-          <h3>Disciplined Market Selection</h3>
+          <h3>Form &amp; Data Integration</h3>
           <p>
-            We target genuine value overlays where market pricing diverges from true probability, eliminating emotional punting and high variance guesswork.
+            Years of WA sectional timing records, kennel placement patterns, and track condition trends are combined with hands on form reading to spot genuine overlays before the market adjusts.
           </p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">03</div>
-          <h3>Transparent Tracking</h3>
+          <h3>Disciplined Market Execution</h3>
           <p>
-            All selections and monthly profit on turnover updates are published openly across our official social channels so you can verify long term performance.
+            Clear staking guidance and price discipline across corporate bookmakers and Betfair Starting Price markets ensure long term consistency without chasing losses.
           </p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History of Results Section -->
+  <section id="results" class="results-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Verified History of Results</h2>
+        <p>Every selection is recorded transparently so members can track long term performance across seasons.</p>
+      </div>
+
+      <div class="history-grid">
+        <div class="year-card">
+          <div class="year-label">2022 Launch Year</div>
+          <div class="year-profit">Finished in Green</div>
+          <div class="year-detail">Established in February 2022 with profitable first year returns across WA tracks.</div>
+        </div>
+        <div class="year-card">
+          <div class="year-label">2023 &amp; 2024 Seasons</div>
+          <div class="year-profit">Consistent Growth</div>
+          <div class="year-detail">Sustained positive Profit on Turnover across Cannington, Mandurah, and Northam.</div>
+        </div>
+        <div class="year-card">
+          <div class="year-label">2025 Full Year</div>
+          <div class="year-profit">Finished in Green</div>
+          <div class="year-detail">Closed 2025 profitable with refined selection filters and stricter price thresholds.</div>
+        </div>
+        <div class="year-card highlight">
+          <div class="year-label">2026 Upgraded Strategy</div>
+          <div class="year-profit">+56% POT (2026)</div>
+          <div class="year-detail">11% overall POT across 1,000+ tracked selections since inception.</div>
+        </div>
+      </div>
+
+      <div class="ledger-card">
+        <div class="ledger-controls">
+          <div>
+            <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 4px;">Recent Race Ledger Sample</h3>
+            <p style="font-size: 0.86rem; color: #94a3b8;">Filter sample selections by Western Australian track</p>
+          </div>
+          <div class="filter-group" id="trackFilters">
+            <button class="filter-btn active" data-track="ALL">All Tracks</button>
+            <button class="filter-btn" data-track="Cannington">Cannington</button>
+            <button class="filter-btn" data-track="Mandurah">Mandurah</button>
+            <button class="filter-btn" data-track="Northam">Northam</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Track</th>
+                <th>Race &amp; Box</th>
+                <th>Analysis Note</th>
+                <th>Result</th>
+                <th>Return</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody">
+              <tr data-track="Cannington">
+                <td><strong>Cannington</strong></td>
+                <td>R6 &bull; Box 1</td>
+                <td>Strong railer with fast first split on replay review</td>
+                <td><span class="badge-win">1st</span></td>
+                <td style="color: var(--success-green); font-weight: 700;">+2.40u</td>
+              </tr>
+              <tr data-track="Mandurah">
+                <td><strong>Mandurah</strong></td>
+                <td>R4 &bull; Box 8</td>
+                <td>Clean wide runner suited to outer draw over 400m</td>
+                <td><span class="badge-win">1st</span></td>
+                <td style="color: var(--success-green); font-weight: 700;">+1.85u</td>
+              </tr>
+              <tr data-track="Northam">
+                <td><strong>Northam</strong></td>
+                <td>R7 &bull; Box 2</td>
+                <td>Forgive last start check at first turn; class drop</td>
+                <td><span class="badge-win">1st</span></td>
+                <td style="color: var(--success-green); font-weight: 700;">+2.10u</td>
+              </tr>
+              <tr data-track="Cannington">
+                <td><strong>Cannington</strong></td>
+                <td>R9 &bull; Box 4</td>
+                <td>Market overlay based on sectional times</td>
+                <td><span class="badge-loss">2nd</span></td>
+                <td style="color: #94a3b8;">-1.00u</td>
+              </tr>
+              <tr data-track="Mandurah">
+                <td><strong>Mandurah</strong></td>
+                <td>R5 &bull; Box 3</td>
+                <td>Early pace edge confirmed via video replay</td>
+                <td><span class="badge-win">1st</span></td>
+                <td style="color: var(--success-green); font-weight: 700;">+1.65u</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tracker-cta">
+        <div>
+          <strong style="display: block; font-size: 1.05rem; margin-bottom: 2px;">Independent Bankroll &amp; Bet Ledger Verification</strong>
+          <span style="font-size: 0.9rem; color: var(--text-muted-light);">Inspect the complete, independently logged history on Bet Analytix.</span>
+        </div>
+        <a href="https://app.bet-analytix.com/bankroll/1753219" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Open Bet Analytix Ledger &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Greyhounds W.A. Race Sponsor Spotlight -->
+  <section class="sponsor-section">
+    <div class="container">
+      <div class="sponsor-box">
+        <div>
+          <span class="sponsor-badge">Official Race Sponsor</span>
+          <h3>Proud Race Sponsor with Greyhounds W.A.</h3>
+          <p>
+            Invest In The Chase actively supports the Western Australian greyhound racing industry as an official race sponsor with Greyhounds W.A., backing local meetings and connecting with trainers, owners, and racing fans across the state.
+          </p>
+        </div>
+        <a href="#socials" class="btn-primary">See Race Night Highlights</a>
       </div>
     </div>
   </section>
@@ -657,20 +1087,58 @@
       <div class="pricing-card">
         <div class="pricing-tag">Profit Or The Next Month Is Free</div>
         <h3>WA Greyhound Full Access</h3>
+        <div class="price-amount">$99 <span>AUD / month</span></div>
         <p class="pricing-sub">Complete coverage for Cannington, Mandurah &amp; Northam race cards.</p>
 
         <ul class="checklist">
           <li><span class="check-dot">&#10003;</span><span>Rated WA greyhound selections delivered prior to race jump</span></li>
           <li><span class="check-dot">&#10003;</span><span>Full coverage across Cannington, Mandurah, and Northam</span></li>
-          <li><span class="check-dot">&#10003;</span><span>Clear staking guidance and price thresholds</span></li>
-          <li><span class="check-dot">&#10003;</span><span>New member guarantee for your first 3 months</span></li>
+          <li><span class="check-dot">&#10003;</span><span>Clear staking guidance and minimum price thresholds</span></li>
+          <li><span class="check-dot">&#10003;</span><span>New member guarantee across your first 3 months</span></li>
         </ul>
 
         <!-- Replace the # below with your Stripe Payment Link URL once active -->
         <a href="#stripe-checkout" class="btn-primary" style="width: 100%; padding: 15px 28px; font-size: 1.02rem;">
           Subscribe via Stripe
         </a>
-        <p class="stripe-note">Secure recurring billing powered by Stripe. Cancel anytime.</p>
+        <p class="stripe-note">Secure recurring billing powered by Stripe. Cancel anytime with one click.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="faq-section">
+    <div class="container">
+      <div class="section-header" style="color: var(--text-dark);">
+        <h2>Frequently Asked Questions</h2>
+        <p style="color: var(--text-muted-dark);">Everything you need to know about how selections and memberships work.</p>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>How are selections researched and chosen?</h3>
+          <p>
+            Every selection is built from years of studying Western Australian greyhound form, reviewing race replay videos to spot how individual dogs handle box draws and traffic, and combining those insights with sectional timing and market pricing data.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Which tracks do you cover?</h3>
+          <p>
+            We focus exclusively on Western Australian greyhound racing across Cannington, Mandurah, and Northam. Focusing on one state allows deep knowledge of local kennels, track biases, and runner habits.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>How does the "Profit Or The Next Month Is Free" guarantee work?</h3>
+          <p>
+            For new members across your first 3 months, if your subscription month finishes in a net loss based on official recorded results, your following month of access is completely free.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>When are tips sent out and how do I cancel?</h3>
+          <p>
+            Selections are released ahead of race meetings with clear staking and price guidance. Subscriptions are billed monthly at $99 AUD via Stripe and can be cancelled anytime without lock in contracts.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -739,11 +1207,30 @@
       <p class="disclaimer">
         <strong>18+ Only &amp; Responsible Wagering:</strong> Invest In The Chase provides statistical racing information and analytical opinions only. Past performance is not a reliable indicator of future results. Never wager more than you can afford to lose. For free and confidential support in Australia, call 1800 858 858 or visit gamblinghelponline.org.au.
         <br /><br />
-        &copy; 2026 Invest In The Chase (DRAND Pty Ltd). All rights reserved.
+        &copy; 2026 Invest In The Chase. All rights reserved.
       </p>
     </div>
   </footer>
 
+  <script>
+    const filterButtons = document.querySelectorAll('#trackFilters .filter-btn');
+    const ledgerRows = document.querySelectorAll('#ledgerBody tr');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const selected = btn.getAttribute('data-track');
+
+        ledgerRows.forEach(row => {
+          if (selected === 'ALL' || row.getAttribute('data-track') === selected) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
-
