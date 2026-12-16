@@ -986,7 +986,7 @@
           </div>
         </div>
 
-        <!-- Full Table (Stake column removed; returns & P/L normalized to 1u flat risk) -->
+        <!-- Full Table -->
         <div class="table-wrap">
           <table>
             <thead>
@@ -1000,13 +1000,11 @@
                 <th>Odds</th>
                 <th>BSP</th>
                 <th>Result</th>
-                <th>Net P/L (u)</th>
-                <th>Running P/L (u)</th>
               </tr>
             </thead>
             <tbody id="ledgerBody">
               <tr>
-                <td colspan="11" style="text-align: center; padding: 28px; color: var(--text-muted-dark);">
+                <td colspan="9" style="text-align: center; padding: 28px; color: var(--text-muted-dark);">
                   Loading full 2022–present results ledger...
                 </td>
               </tr>
@@ -1092,8 +1090,8 @@
   <script>
     const SHEET_ID = '1Lq02aV3zycpuuzmTv1nqwW6tbfib8XAQoOR-pn52enw';
     const TAB_NAME = '2026 Results';
-    // Pass tq=select * and headers=2 (row 1 is summary banner, row 2 is column headers) so GViz returns all 2022–2026 rows
-    const GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=2&tq=${encodeURIComponent('select *')}&sheet=${encodeURIComponent(TAB_NAME)}`;
+    // Use GViz CSV export so mixed text/date formats in the Date column are never dropped by type inference
+    const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(TAB_NAME)}`;
 
     let allRows = [];
     let filteredRows = [];
@@ -1120,17 +1118,79 @@
 
     const fmtOdds = (v) => (v !== null ? `$${v.toFixed(2)}` : '—');
 
-    function parseGvizDate(cell) {
-      if (!cell) return '';
-      if (typeof cell.v === 'string' && cell.v.startsWith('Date(')) {
-        const parts = cell.v.slice(5, -1).split(',').map(Number);
-        const yyyy = parts[0];
-        const mm = String(parts[1] + 1).padStart(2, '0');
-        const dd = String(parts[2]).padStart(2, '0');
-        return `${yyyy}-${mm}-${dd}`;
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(field);
+            field = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
+        }
       }
-      const raw = String(cell.f ?? cell.v ?? '').trim();
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function parseSheetDate(rawVal) {
+      const raw = String(rawVal ?? '').trim();
+      if (!raw) return '';
       if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+
+      const months = {
+        jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
+        jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
+      };
+
+      // Match D-MMM-YYYY or DD-MMM-YYYY (e.g., 1-Feb-2022)
+      const dMonY = raw.match(/^(\d{1,2})[\s\-\/]([A-Za-z]{3,})[\s\-\/](20\d{2})$/);
+      if (dMonY) {
+        const dd = dMonY[1].padStart(2, '0');
+        const mm = months[dMonY[2].slice(0, 3).toLowerCase()];
+        if (mm) return `${dMonY[3]}-${mm}-${dd}`;
+      }
+
+      // Match DD/MM/YYYY or D/M/YYYY (Australian format)
+      const dmy = raw.match(/^(\d{1,2})\/(\d{1,2})\/(20\d{2})$/);
+      if (dmy) {
+        const dd = dmy[1].padStart(2, '0');
+        const mm = dmy[2].padStart(2, '0');
+        return `${dmy[3]}-${mm}-${dd}`;
+      }
+
       const parsed = new Date(raw);
       if (!Number.isNaN(parsed.getTime()) && /20\d{2}/.test(raw)) {
         const yyyy = parsed.getFullYear();
@@ -1154,17 +1214,14 @@
     }
 
     async function loadSheetData() {
-      const res = await fetch(GVIZ_URL);
-      const text = await res.text();
-      const jsonStr = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
-      const payload = JSON.parse(jsonStr);
-      const rows = payload.table.rows || [];
+      const res = await fetch(CSV_URL);
+      const csvText = await res.text();
+      const rows = parseCsv(csvText);
 
       allRows = rows
-        .map((r) => {
-          const c = r.c || [];
-          const val = (i) => (c[i] ? c[i].v : null);
-          const dateStr = parseGvizDate(c[0]);
+        .map((c) => {
+          const val = (i) => (c[i] !== undefined ? c[i] : null);
+          const dateStr = parseSheetDate(val(0));
           const track = String(val(1) ?? '').trim();
           if (!dateStr || !track || track.toUpperCase() === 'TRACK' || dateStr.toUpperCase().includes('DATE')) return null;
 
@@ -1180,8 +1237,8 @@
             date: dateStr,
             year: yearMatch ? yearMatch[0] : '',
             track,
-            race: val(2) ?? '',
-            dog: val(3) ?? '',
+            race: String(val(2) ?? '').trim(),
+            dog: String(val(3) ?? '').trim(),
             selection: String(val(4) ?? '').trim(),
             betType: String(val(5) ?? '').trim(),
             bestOdds: num(val(7)),
@@ -1380,11 +1437,9 @@
 
       const tbody = document.getElementById('ledgerBody');
       tbody.innerHTML = slice.map((r) => {
-        const { odds, pl } = getBenchmarkFields(r);
+        const { odds } = getBenchmarkFields(r);
         const rugClass = [1,2,3,4,5,6,7,8].includes(Number(r.dog)) ? `rug-${r.dog}` : 'rug-2';
         const pillClass = r.result === 'W' ? 'badge-win' : r.result === 'L' ? 'badge-loss' : 'badge-pending';
-        const plClass = pl > 0 ? 'pot-positive' : pl < 0 ? 'pot-negative' : '';
-        const runClass = r._runningPl >= 0 ? 'pot-positive' : 'pot-negative';
 
         return `
           <tr>
@@ -1397,8 +1452,6 @@
             <td>${fmtOdds(odds)}</td>
             <td>${fmtOdds(r.bsp)}</td>
             <td><span class="${pillClass}">${r.result || '—'}</span></td>
-            <td class="${plClass}">${fmtUnits(pl, true)}</td>
-            <td class="${runClass}">${fmtUnits(r._runningPl, true)}</td>
           </tr>
         `;
       }).join('');
@@ -1426,14 +1479,13 @@
     document.getElementById('nextPage').addEventListener('click', () => { currentPage++; renderTable(); });
 
     document.getElementById('exportCsvBtn').addEventListener('click', () => {
-      const headers = ['Date','Track','Race','Box','Selection','BetType','Odds','BSP','Result','NetPLUnits','RunningPLUnits'];
+      const headers = ['Date','Track','Race','Box','Selection','BetType','Odds','BSP','Result'];
       const lines = [headers.join(',')];
       filteredRows.forEach((r) => {
-        const { odds, pl } = getBenchmarkFields(r);
+        const { odds } = getBenchmarkFields(r);
         lines.push([
           r.date, r.track, r.race, r.dog, `"${r.selection.replace(/"/g, '""')}"`,
-          r.betType, odds ?? '', r.bsp ?? '', r.result,
-          pl !== null ? pl.toFixed(4) : '', r._runningPl.toFixed(4)
+          r.betType, odds ?? '', r.bsp ?? '', r.result
         ].join(','));
       });
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
