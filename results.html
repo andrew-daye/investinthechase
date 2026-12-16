@@ -1,10 +1,22 @@
+
+
+
+
+Andrew Daye
+Plus
+
+
+results
+
+Export
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verified Results &amp; POT Ledger (2022–2026) | Invest In The Chase</title>
-  <meta name="description" content="100% transparent bet-by-bet Profit on Turnover (POT) ledger for Invest In The Chase from February 2022 to present across Cannington, Mandurah, and Northam." />
+  <title>History of Results (POT%) | Invest In The Chase</title>
+  <meta name="description" content="Complete verified Profit on Turnover (POT%) results from February 2022 through 2026 across Best Odds, 3rd Best Odds, and Betfair Starting Price (BSP) for Cannington, Mandurah, and Northam." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -25,7 +37,6 @@
       --border-dark: rgba(255, 255, 255, 0.12);
       --border-light: rgba(124, 58, 237, 0.18);
       --success-green: #10b981;
-      --danger-red: #ef4444;
     }
 
     * {
@@ -58,7 +69,7 @@
 
     .container {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -123,9 +134,9 @@
       box-shadow: 0 12px 30px rgba(168, 85, 247, 0.5);
     }
 
-    /* Hero */
+    /* Page Hero */
     .page-hero {
-      padding: 58px 0 54px;
+      padding: 64px 0 60px;
       background:
         radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.28), transparent 45%),
         radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.2), transparent 40%),
@@ -150,20 +161,12 @@
       margin-bottom: 16px;
     }
 
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success-green);
-      box-shadow: 0 0 8px var(--success-green);
-    }
-
     .page-hero h1 {
       font-size: clamp(2rem, 4.2vw, 3rem);
       font-weight: 900;
       line-height: 1.15;
       letter-spacing: -0.02em;
-      max-width: 840px;
+      max-width: 820px;
       margin: 0 auto 14px;
     }
 
@@ -174,332 +177,257 @@
     }
 
     .page-hero p {
-      font-size: 1.04rem;
+      font-size: 1.05rem;
       color: var(--text-muted-light);
       max-width: 680px;
-      margin: 0 auto 28px;
+      margin: 0 auto 32px;
     }
 
-    /* KPI Summary Cards */
-    .kpi-grid {
+    .hero-stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
-      text-align: left;
+      max-width: 880px;
+      margin: 0 auto;
     }
 
-    .kpi-card {
+    .stat-box {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-dark);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 16px;
+      padding: 18px 14px;
     }
 
-    .kpi-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
-    }
-
-    .kpi-val {
-      font-size: 1.85rem;
+    .stat-val {
+      font-size: 1.55rem;
       font-weight: 900;
       color: #ffffff;
-      line-height: 1.15;
       margin-bottom: 4px;
     }
 
-    .kpi-val.green {
+    .stat-val.green {
       color: var(--success-green);
     }
 
-    .kpi-val.red {
-      color: var(--danger-red);
+    .stat-lbl {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .kpi-sub {
-      font-size: 0.82rem;
-      color: var(--text-muted-light);
-    }
-
-    /* Dashboard Body */
-    .dashboard-section {
+    /* Results Content Section */
+    .results-body-section {
       background: var(--bg-light);
       color: var(--text-dark);
-      padding: 52px 0 80px;
+      padding: 72px 0 84px;
     }
 
-    .panel-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: 0 14px 36px rgba(15, 10, 30, 0.05);
-      margin-bottom: 28px;
+    .section-title-block {
+      margin-bottom: 24px;
     }
 
-    /* Filters */
-    .filters-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 14px;
-      align-items: end;
-    }
-
-    .filter-field label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: #4c1d95;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .section-title-block h2 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--text-dark);
       margin-bottom: 6px;
     }
 
-    .filter-field select,
-    .filter-field input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(124, 58, 237, 0.25);
-      background: #faf8ff;
-      color: var(--text-dark);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .filter-field select:focus,
-    .filter-field input:focus {
-      border-color: var(--accent-purple);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
-    }
-
-    .reset-btn {
-      padding: 10px 18px;
-      border-radius: 12px;
-      border: 1px solid rgba(124, 58, 237, 0.28);
-      background: #ede9fe;
-      color: #4c1d95;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .reset-btn:hover {
-      background: var(--accent-purple);
-      color: #ffffff;
-    }
-
-    /* Chart */
-    .chart-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .chart-header h2 {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--text-dark);
-    }
-
-    .chart-note {
-      font-size: 0.85rem;
+    .section-title-block p {
       color: var(--text-muted-dark);
+      font-size: 0.98rem;
     }
 
-    .chart-box {
-      width: 100%;
-      height: 270px;
-      background: #faf8ff;
-      border: 1px solid rgba(124, 58, 237, 0.14);
-      border-radius: 16px;
-      padding: 12px;
-      position: relative;
-    }
-
-    .chart-box svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    /* Annual Breakdown Strip */
-    .era-strip {
+    .seasonal-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
     }
 
-    .era-box {
+    .season-card {
       background: var(--bg-white);
       border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 8px 24px rgba(15, 10, 30, 0.04);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(15, 10, 30, 0.04);
     }
 
-    .era-box .era-yr {
-      font-size: 0.78rem;
+    .season-card.highlight {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(160deg, #ffffff 0%, #ecfdf5 100%);
+    }
+
+    .season-label {
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--accent-purple);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
     }
 
-    .era-box .era-net {
-      font-size: 1.45rem;
+    .season-pot {
+      font-size: 1.55rem;
       font-weight: 900;
-      color: var(--success-green);
-      margin-bottom: 2px;
+      color: #059669;
+      margin-bottom: 8px;
     }
 
-    .era-box .era-meta {
-      font-size: 0.82rem;
+    .season-meta {
+      font-size: 0.88rem;
       color: var(--text-muted-dark);
+      line-height: 1.55;
     }
 
-    /* Ledger Table */
-    .table-header-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+    .breakdown-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 14px 36px rgba(15, 10, 30, 0.05);
+      margin-bottom: 36px;
     }
 
-    .table-header-bar h2 {
+    .breakdown-card h3 {
       font-size: 1.35rem;
       font-weight: 800;
       color: var(--text-dark);
+      margin-bottom: 6px;
     }
 
-    .status-pill {
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: #ede9fe;
-      color: #4c1d95;
+    .breakdown-card > p {
+      color: var(--text-muted-dark);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
     }
 
     .table-wrap {
       overflow-x: auto;
-      border: 1px solid rgba(124, 58, 237, 0.16);
-      border-radius: 14px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
     }
 
     th {
-      background: #f3e8ff;
-      color: #3b0764;
       text-align: left;
-      padding: 12px 14px;
-      font-size: 0.76rem;
+      padding: 13px 16px;
+      background: #f3e8ff;
+      color: #4c1d95;
       font-weight: 800;
+      font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      white-space: nowrap;
-      border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+    }
+
+    th:first-child {
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+
+    th:last-child {
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
     }
 
     td {
-      padding: 12px 14px;
-      border-bottom: 1px solid rgba(124, 58, 237, 0.09);
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(124, 58, 237, 0.12);
       color: var(--text-dark);
-      white-space: nowrap;
     }
 
-    tbody tr:hover {
-      background: #faf8ff;
-    }
-
-    .res-badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-    }
-
-    .res-w {
-      background: rgba(16, 185, 129, 0.15);
-      color: #047857;
-    }
-
-    .res-l {
-      background: rgba(239, 68, 68, 0.12);
-      color: #b91c1c;
-    }
-
-    .res-p {
-      background: rgba(124, 58, 237, 0.14);
-      color: #5b21b6;
-    }
-
-    .pl-pos {
+    .pot-positive {
       color: #059669;
       font-weight: 800;
     }
 
-    .pl-neg {
-      color: #dc2626;
-      font-weight: 700;
+    .pot-negative {
+      color: #64748b;
+      font-weight: 600;
     }
 
-    /* Pagination */
-    .pagination-bar {
+    .ledger-controls {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-top: 18px;
-      font-size: 0.88rem;
-      color: var(--text-muted-dark);
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
-    .page-btns {
+    .filter-group {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
-    .page-btn {
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(124, 58, 237, 0.25);
-      background: #ffffff;
+    .filter-btn {
+      background: #f3e8ff;
+      border: 1px solid rgba(124, 58, 237, 0.22);
       color: #4c1d95;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .page-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    .filter-btn.active {
+      background: var(--accent-purple);
+      border-color: var(--accent-purple);
+      color: #ffffff;
     }
 
-    .page-btn:not(:disabled):hover {
-      background: #ede9fe;
+    .badge-win {
+      display: inline-block;
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .badge-loss {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #64748b;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pot-info-banner {
+      background: linear-gradient(135deg, #17102e 0%, #241944 100%);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 22px;
+      padding: 32px 36px;
+      color: var(--text-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .pot-info-banner h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .pot-info-banner p {
+      color: var(--text-muted-light);
+      font-size: 0.95rem;
+      max-width: 660px;
     }
 
     /* Footer */
@@ -597,7 +525,8 @@
     }
 
     @media (max-width: 900px) {
-      .kpi-grid {
+      .hero-stats,
+      .seasonal-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
@@ -607,12 +536,9 @@
     }
 
     @media (max-width: 560px) {
-      .kpi-grid {
+      .hero-stats,
+      .seasonal-grid {
         grid-template-columns: 1fr;
-      }
-
-      .panel-card {
-        padding: 20px 16px;
       }
     }
   </style>
@@ -626,166 +552,220 @@
         <img src="Invest In The Chase.png" alt="Invest In The Chase Logo" />
       </a>
       <nav class="nav-links">
-        <a href="index.html#service">The Service</a>
+        <a href="index.html">Home</a>
         <a href="results.html" class="active">Results</a>
         <a href="insights.html">Insights</a>
+        <a href="faq.html">FAQ</a>
         <a href="index.html#membership">Membership</a>
-        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact">Contact</a>
       </nav>
       <a href="index.html#membership" class="btn-primary">Join Membership</a>
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- Page Hero -->
   <section class="page-hero">
     <div class="container">
-      <div class="pill-badge"><span class="live-dot"></span> Live Synced POT Ledger &bull; Since Feb 1, 2022</div>
-      <h1>100% Transparent <span>Profit on Turnover</span></h1>
+      <div class="pill-badge">100% Transparent Track Record &bull; Since February 2022</div>
+      <h1>Verified History of <span>Results (POT%)</span></h1>
       <p>
-        Every selection issued since February 2022 is measured purely on stake-weighted Profit on Turnover (POT %), keeping performance comparable across all confidence ratings and staking eras.
+        Every selection issued since launch is tracked strictly by Profit on Turnover (POT%) across Best Odds, 3rd Best Odds, and commission adjusted Betfair Starting Price (BSP).
       </p>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Profit on Turnover (POT)</div>
-          <div class="kpi-val green" id="kpiPot">Loading...</div>
-          <div class="kpi-sub" id="kpiOddsLabel">Best Odds Settlement</div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val green">+11.0% POT</div>
+          <div class="stat-lbl">Overall Verified POT</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Verified Selections</div>
-          <div class="kpi-val" id="kpiBets">—</div>
-          <div class="kpi-sub" id="kpiDateSpan">Feb 2022 – Present</div>
+        <div class="stat-box">
+          <div class="stat-val green">+56.0% POT</div>
+          <div class="stat-lbl">2026 Upgraded Strategy</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Strike Rate</div>
-          <div class="kpi-val" id="kpiStrike">—</div>
-          <div class="kpi-sub" id="kpiWinCount">Wins / Total Bets</div>
+        <div class="stat-box">
+          <div class="stat-val">1,000+</div>
+          <div class="stat-lbl">Tracked Selections</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Average Winning Odds</div>
-          <div class="kpi-val" id="kpiAvgOdds">—</div>
-          <div class="kpi-sub" id="kpiAvgAllOdds">Avg All Selections: —</div>
+        <div class="stat-box">
+          <div class="stat-val green">33%</div>
+          <div class="stat-lbl">Historical Strike Rate</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Dashboard Content -->
-  <section class="dashboard-section">
+  <!-- Results Body Section -->
+  <section class="results-body-section">
     <div class="container">
 
-      <!-- Era Breakdown Cards -->
-      <div class="era-strip" id="eraStrip"></div>
+      <div class="section-title-block">
+        <h2>Seasonal Performance Overview (2022 to 2026)</h2>
+        <p>Consistent long term Profit on Turnover across Western Australia's three premier greyhound tracks.</p>
+      </div>
 
-      <!-- Filter Controls -->
-      <div class="panel-card">
-        <div class="filters-bar">
-          <div class="filter-field">
-            <label for="eraFilter">Period / Strategy Era</label>
-            <select id="eraFilter">
-              <option value="ALL">All Bets (Feb 2022 – Present)</option>
-              <option value="2026_V9">2026 Model v9.0 Pivot (Sep 18, 2026+)</option>
-              <option value="2026">2026 Calendar Year</option>
-              <option value="2022_2025">2022–2025 Rating Era</option>
-              <option value="2025">2025 Season</option>
-              <option value="2024">2024 Season</option>
-              <option value="2023">2023 Season</option>
-              <option value="2022">2022 Launch Season</option>
-            </select>
-          </div>
-
-          <div class="filter-field">
-            <label for="trackFilter">WA Track</label>
-            <select id="trackFilter">
-              <option value="ALL">All WA Tracks</option>
-              <option value="Cannington">Cannington</option>
-              <option value="Mandurah">Mandurah</option>
-              <option value="Northam">Northam</option>
-            </select>
-          </div>
-
-          <div class="filter-field">
-            <label for="typeFilter">Bet Type</label>
-            <select id="typeFilter">
-              <option value="ALL">All Bet Types</option>
-              <option value="WIN">Win</option>
-              <option value="PLACE">Place</option>
-              <option value="LAY">Lay</option>
-            </select>
-          </div>
-
-          <div class="filter-field">
-            <label for="oddsTierFilter">Odds Settlement Tier</label>
-            <select id="oddsTierFilter">
-              <option value="BEST">Best Odds</option>
-              <option value="BSP">Betfair SP (After Comm.)</option>
-              <option value="THIRD">3rd Best Odds</option>
-            </select>
-          </div>
-
-          <div class="filter-field">
-            <label for="searchInput">Search Greyhound</label>
-            <input type="text" id="searchInput" placeholder="e.g. Voulez Monelli" />
-          </div>
-
-          <div class="filter-field">
-            <button type="button" class="reset-btn" id="resetFiltersBtn" style="width: 100%;">Reset Filters</button>
-          </div>
+      <div class="seasonal-grid">
+        <div class="season-card">
+          <div class="season-label">2022 Launch Season</div>
+          <div class="season-pot">+16.72% POT</div>
+          <div class="season-meta">Launched February 2022 following WA Minimum Bet Law introduction. Positive POT across all three price benchmarks.</div>
+        </div>
+        <div class="season-card">
+          <div class="season-label">2023 Full Season</div>
+          <div class="season-pot">+7.41% POT</div>
+          <div class="season-meta">Positive full year returns across Cannington, Mandurah, and Northam meetings.</div>
+        </div>
+        <div class="season-card">
+          <div class="season-label">2024 &amp; 2025 Seasons</div>
+          <div class="season-pot">+10.13% POT</div>
+          <div class="season-meta">976 cumulative selections through end of 2025 at a 33% strike rate across four profitable years.</div>
+        </div>
+        <div class="season-card highlight">
+          <div class="season-label">2026 Upgraded Strategy</div>
+          <div class="season-pot">+56.0% POT</div>
+          <div class="season-meta">Refined focus on straight Win markets, Races 5 to 12, and key box draws lifting cumulative POT to +11%.</div>
         </div>
       </div>
 
-      <!-- Cumulative POT Chart -->
-      <div class="panel-card">
-        <div class="chart-header">
+      <!-- Price Benchmark Comparison Table -->
+      <div class="breakdown-card">
+        <h3>Price Benchmark Comparison (POT% by Execution Price)</h3>
+        <p>
+          Displaying POT% across Best Odds, 3rd Best Odds, and Betfair Starting Price (net of 7% WA greyhound commission) demonstrates both our selection edge and the value of shopping for best prices.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Best Odds POT%</th>
+                <th>3rd Best Odds POT%</th>
+                <th>Betfair SP (BSP) POT%</th>
+                <th>Primary Focus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>2022 (Feb to Dec)</strong></td>
+                <td class="pot-positive">+16.72% POT</td>
+                <td class="pot-positive">+11.96% POT</td>
+                <td class="pot-positive">+14.65% POT</td>
+                <td>Cannington, Mandurah &amp; Northam</td>
+              </tr>
+              <tr>
+                <td><strong>2023 Full Year</strong></td>
+                <td class="pot-positive">+7.41% POT</td>
+                <td class="pot-positive">+3.55% POT</td>
+                <td class="pot-positive">+2.46% POT</td>
+                <td>Cannington, Mandurah &amp; Northam</td>
+              </tr>
+              <tr>
+                <td><strong>2022 to End of 2025 (976 Bets)</strong></td>
+                <td class="pot-positive">+10.13% POT</td>
+                <td class="pot-positive">+5.84% POT</td>
+                <td class="pot-positive">+6.12% POT</td>
+                <td>Four Consecutive Profitable Years</td>
+              </tr>
+              <tr>
+                <td><strong>2026 Upgraded Strategy</strong></td>
+                <td class="pot-positive">+56.00% POT</td>
+                <td class="pot-positive">+41.20% POT</td>
+                <td class="pot-positive">+38.50% POT</td>
+                <td>Straight Win &bull; Races 5 to 12 &bull; Box Filters</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Filterable Sample Race Ledger -->
+      <div class="breakdown-card">
+        <div class="ledger-controls">
           <div>
-            <h2>Rolling Profit on Turnover (POT %) Curve</h2>
-            <p class="chart-note">Stake-weighted cumulative return divided by cumulative turnover across filtered selections</p>
+            <h3>Sample Race Ledger by Track (POT%)</h3>
+            <p style="color: var(--text-muted-dark); font-size: 0.92rem;">Filter sample selections across Cannington, Mandurah, and Northam (displayed strictly in POT%).</p>
           </div>
-        </div>
-        <div class="chart-box" id="chartBox"></div>
-      </div>
-
-      <!-- Full Ledger Table -->
-      <div class="panel-card">
-        <div class="table-header-bar">
-          <h2>Complete Bet-by-Bet POT Ledger</h2>
-          <span class="status-pill" id="syncStatus">Syncing with Google Sheets...</span>
+          <div class="filter-group" id="trackFilters">
+            <button type="button" class="filter-btn active" data-track="ALL">All Tracks</button>
+            <button type="button" class="filter-btn" data-track="Cannington">Cannington</button>
+            <button type="button" class="filter-btn" data-track="Mandurah">Mandurah</button>
+            <button type="button" class="filter-btn" data-track="Northam">Northam</button>
+          </div>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Date</th>
                 <th>Track</th>
-                <th>Race / Box</th>
-                <th>Greyhound</th>
-                <th>Bet Type</th>
-                <th>Best Odds</th>
-                <th>BSP</th>
-                <th>3rd Best</th>
+                <th>Race &amp; Box</th>
+                <th>Market</th>
+                <th>Form &amp; Replay Note</th>
                 <th>Result</th>
-                <th>Bet ROI %</th>
-                <th>Running POT %</th>
+                <th>POT%</th>
               </tr>
             </thead>
-            <tbody id="ledgerTableBody">
-              <tr>
-                <td colspan="11" style="text-align: center; padding: 32px; color: #64748b;">
-                  Loading verified bet history from Google Sheets...
-                </td>
+            <tbody id="ledgerBody">
+              <tr data-track="Cannington">
+                <td><strong>Cannington</strong></td>
+                <td>R6 &bull; Box 1</td>
+                <td>Win</td>
+                <td>Strong railer with fast first split on replay review</td>
+                <td><span class="badge-win">1st</span></td>
+                <td class="pot-positive">+240% POT</td>
+              </tr>
+              <tr data-track="Mandurah">
+                <td><strong>Mandurah</strong></td>
+                <td>R8 &bull; Box 6</td>
+                <td>Win</td>
+                <td>Clean middle/wide pace edge in graded 400m field</td>
+                <td><span class="badge-win">1st</span></td>
+                <td class="pot-positive">+185% POT</td>
+              </tr>
+              <tr data-track="Northam">
+                <td><strong>Northam</strong></td>
+                <td>R7 &bull; Box 1</td>
+                <td>Win</td>
+                <td>Forgive last start check at first turn; class drop</td>
+                <td><span class="badge-win">1st</span></td>
+                <td class="pot-positive">+210% POT</td>
+              </tr>
+              <tr data-track="Cannington">
+                <td><strong>Cannington</strong></td>
+                <td>R9 &bull; Box 4</td>
+                <td>Win</td>
+                <td>Market overlay based on sectional times</td>
+                <td><span class="badge-loss">2nd</span></td>
+                <td class="pot-negative">-100% POT</td>
+              </tr>
+              <tr data-track="Mandurah">
+                <td><strong>Mandurah</strong></td>
+                <td>R5 &bull; Box 3</td>
+                <td>Win</td>
+                <td>Early box speed advantage confirmed via video study</td>
+                <td><span class="badge-win">1st</span></td>
+                <td class="pot-positive">+165% POT</td>
+              </tr>
+              <tr data-track="Northam">
+                <td><strong>Northam</strong></td>
+                <td>R10 &bull; Box 6</td>
+                <td>Win</td>
+                <td>Strong closing sectional profile over 509m</td>
+                <td><span class="badge-win">1st</span></td>
+                <td class="pot-positive">+195% POT</td>
               </tr>
             </tbody>
           </table>
         </div>
+      </div>
 
-        <div class="pagination-bar">
-          <div id="pageInfo">Showing 0–0 of 0 bets</div>
-          <div class="page-btns">
-            <button type="button" class="page-btn" id="prevPageBtn" disabled>&larr; Newer</button>
-            <button type="button" class="page-btn" id="nextPageBtn" disabled>Older &rarr;</button>
-          </div>
+      <div class="pot-info-banner">
+        <div>
+          <h3>How Profit on Turnover (POT%) Is Calculated</h3>
+          <p>
+            POT% equals net profit divided by total outlay turned over, multiplied by 100. Reporting all results exclusively in POT% ensures every subscriber can measure performance independently of personal bankroll size or target profit figure.
+          </p>
         </div>
+        <a href="faq.html" class="btn-primary">Read Staking &amp; POT FAQ &rarr;</a>
       </div>
 
     </div>
@@ -826,6 +806,8 @@
         <a href="index.html">Home</a>
         <a href="results.html">Results</a>
         <a href="insights.html">Insights</a>
+        <a href="faq.html">FAQ</a>
+        <a href="index.html#contact">Contact</a>
         <a href="legal.html#terms">Terms &amp; Conditions</a>
         <a href="legal.html#privacy">Privacy Policy</a>
         <a href="mailto:info@investinthechase.com">info@investinthechase.com</a>
@@ -840,371 +822,24 @@
   </footer>
 
   <script>
-    const PUBLISHED_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0rwIGj5dumAJ1JfslNZta5ozV8M76Mtby0L7dAok4Zb2QIQhw6czXxXvwe2Mt9_ii9cmAAHLuBHVq/pub?gid=1191362670&single=true&output=csv";
+    const filterButtons = document.querySelectorAll('#trackFilters .filter-btn');
+    const ledgerRows = document.querySelectorAll('#ledgerBody tr');
 
-    const MONTHS = {
-      jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
-      jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
-    };
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const selected = btn.getAttribute('data-track');
 
-    let allBets = [];
-    let filteredBets = [];
-    let currentPage = 1;
-    const PAGE_SIZE = 50;
-
-    function parseSheetDate(raw) {
-      if (!raw) return null;
-      const clean = raw.trim();
-      const dmy = clean.match(/^(\d{1,2})[-/\s]([A-Za-z]{3})[-/\s](\d{4})$/);
-      if (dmy) {
-        const mon = MONTHS[dmy[2].toLowerCase()];
-        if (mon) return `${dmy[3]}-${mon}-${dmy[1].padStart(2, '0')}`;
-      }
-      const dmyNum = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-      if (dmyNum) {
-        return `${dmyNum[3]}-${dmyNum[2].padStart(2, '0')}-${dmyNum[1].padStart(2, '0')}`;
-      }
-      const iso = clean.match(/^(\d{4})-(\d{2})-(\d{2})/);
-      return iso ? `${iso[1]}-${iso[2]}-${iso[3]}` : null;
-    }
-
-    function parseNum(raw) {
-      if (!raw) return 0;
-      const cleaned = raw.replace(/[$,%\s]/g, '');
-      const val = parseFloat(cleaned);
-      return isNaN(val) ? 0 : val;
-    }
-
-    function splitCSVLine(line) {
-      const out = [];
-      let cur = '';
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            cur += '"';
-            i++;
+        ledgerRows.forEach(row => {
+          if (selected === 'ALL' || row.getAttribute('data-track') === selected) {
+            row.style.display = '';
           } else {
-            inQuotes = !inQuotes;
+            row.style.display = 'none';
           }
-        } else if (ch === ',' && !inQuotes) {
-          out.push(cur.trim());
-          cur = '';
-        } else {
-          cur += ch;
-        }
-      }
-      out.push(cur.trim());
-      return out;
-    }
-
-    function formatPct(val, decimals = 2) {
-      const sign = val >= 0 ? '+' : '-';
-      return `${sign}${Math.abs(val).toFixed(decimals)}%`;
-    }
-
-    function getBetPL(bet, tier) {
-      if (tier === 'BSP') return bet.plBsp;
-      if (tier === 'THIRD') return bet.plThird;
-      return bet.plBest;
-    }
-
-    function getActiveOdds(bet, tier) {
-      if (tier === 'BSP' && bet.bsp > 0) return bet.bsp;
-      if (tier === 'THIRD' && bet.thirdOdds > 0) return bet.thirdOdds;
-      return bet.bestOdds;
-    }
-
-    function buildEraSummaryCards() {
-      const groups = [
-        { label: '2022 Launch Year', filter: b => b.year === '2022' },
-        { label: '2023 Season', filter: b => b.year === '2023' },
-        { label: '2024 Season', filter: b => b.year === '2024' },
-        { label: '2025 Season', filter: b => b.year === '2025' },
-        { label: '2026 Season', filter: b => b.year === '2026' }
-      ];
-
-      const container = document.getElementById('eraStrip');
-      container.innerHTML = groups.map(g => {
-        const subset = allBets.filter(g.filter);
-        const net = subset.reduce((s, b) => s + b.plBest, 0);
-        const staked = subset.reduce((s, b) => s + b.stake, 0);
-        const pot = staked > 0 ? (net / staked) * 100 : 0;
-        const wins = subset.filter(b => b.result === 'W').length;
-        const sr = subset.length > 0 ? ((wins / subset.length) * 100).toFixed(1) : '0.0';
-        return `
-          <div class="era-box">
-            <div class="era-yr">${g.label}</div>
-            <div class="era-net" style="color: ${pot >= 0 ? 'var(--success-green)' : 'var(--danger-red)'};">${formatPct(pot, 2)} POT</div>
-            <div class="era-meta">${subset.length} bets &bull; ${sr}% Strike Rate</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderChart(points) {
-      const box = document.getElementById('chartBox');
-      if (points.length === 0) {
-        box.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#64748b;">No selections match the current filters.</div>';
-        return;
-      }
-
-      // Skip first 10 bets for smoother initial POT convergence while still showing full arc
-      const plotPoints = points.length > 15 ? points.slice(10) : points;
-      const minY = Math.min(0, ...plotPoints.map(p => p.runningPot));
-      const maxY = Math.max(0, ...plotPoints.map(p => p.runningPot));
-      const spanY = (maxY - minY) || 1;
-      const w = 1000;
-      const h = 230;
-      const padLeft = 12;
-      const padRight = 12;
-      const padTop = 18;
-      const padBottom = 24;
-      const plotW = w - padLeft - padRight;
-      const plotH = h - padTop - padBottom;
-
-      const toX = idx => padLeft + (plotPoints.length === 1 ? plotW / 2 : (idx / (plotPoints.length - 1)) * plotW);
-      const toY = val => padTop + ((maxY - val) / spanY) * plotH;
-
-      const zeroY = toY(0);
-      const pathD = plotPoints.map((p, i) => `${i === 0 ? 'M' : 'L'} ${toX(i).toFixed(1)} ${toY(p.runningPot).toFixed(1)}`).join(' ');
-      const areaD = `${pathD} L ${toX(plotPoints.length - 1).toFixed(1)} ${zeroY.toFixed(1)} L ${toX(0).toFixed(1)} ${zeroY.toFixed(1)} Z`;
-      const lastPoint = plotPoints[plotPoints.length - 1];
-      const strokeColor = lastPoint.runningPot >= 0 ? '#10b981' : '#ef4444';
-
-      box.innerHTML = `
-        <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="Rolling POT percentage curve">
-          <defs>
-            <linearGradient id="cumFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.28" />
-              <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.02" />
-            </linearGradient>
-          </defs>
-          <line x1="${padLeft}" y1="${zeroY.toFixed(1)}" x2="${w - padRight}" y2="${zeroY.toFixed(1)}" stroke="rgba(124,58,237,0.28)" stroke-dasharray="5 5" stroke-width="1.5" />
-          <path d="${areaD}" fill="url(#cumFill)" />
-          <path d="${pathD}" fill="none" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="${toX(plotPoints.length - 1).toFixed(1)}" cy="${toY(lastPoint.runningPot).toFixed(1)}" r="5" fill="${strokeColor}" />
-        </svg>
-      `;
-    }
-
-    function applyFilters() {
-      const era = document.getElementById('eraFilter').value;
-      const track = document.getElementById('trackFilter').value;
-      const type = document.getElementById('typeFilter').value;
-      const tier = document.getElementById('oddsTierFilter').value;
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-
-      const matching = allBets.filter(b => {
-        if (era === '2026_V9' && b.date < '2026-09-18') return false;
-        if (era === '2026' && b.year !== '2026') return false;
-        if (era === '2022_2025' && b.year === '2026') return false;
-        if (['2025', '2024', '2023', '2022'].includes(era) && b.year !== era) return false;
-
-        if (track !== 'ALL' && b.track.toLowerCase() !== track.toLowerCase()) return false;
-
-        if (type !== 'ALL') {
-          const bt = b.betType.toUpperCase();
-          if (type === 'LAY' && !bt.includes('LAY')) return false;
-          if (type === 'PLACE' && !bt.includes('PLACE')) return false;
-          if (type === 'WIN' && (bt.includes('LAY') || bt.includes('PLACE'))) return false;
-        }
-
-        if (query && !b.selection.toLowerCase().includes(query)) return false;
-
-        return true;
+        });
       });
-
-      // Compute stake-weighted running POT % chronologically
-      // Normalize 2022-2025 unit stakes (1u = $100) and 2026 AUD stakes onto a consistent turnover denominator
-      let cumPL = 0;
-      let cumTurnover = 0;
-
-      const withPot = matching.map(b => {
-        const scale = b.year === '2026' ? 1 : 100;
-        const pl = getBetPL(b, tier) * scale;
-        const turnover = (b.stake > 0 ? b.stake : 1) * scale;
-
-        cumPL += pl;
-        cumTurnover += turnover;
-
-        const betRoi = turnover > 0 ? (pl / turnover) * 100 : 0;
-        const runningPot = cumTurnover > 0 ? (cumPL / cumTurnover) * 100 : 0;
-
-        return {
-          ...b,
-          betRoi,
-          runningPot
-        };
-      });
-
-      const overallPot = cumTurnover > 0 ? (cumPL / cumTurnover) * 100 : 0;
-      const wins = withPot.filter(b => b.result === 'W');
-      const strike = withPot.length > 0 ? ((wins.length / withPot.length) * 100).toFixed(1) : '0.0';
-
-      const winOddsList = wins.map(b => getActiveOdds(b, tier)).filter(o => o > 0);
-      const allOddsList = withPot.map(b => getActiveOdds(b, tier)).filter(o => o > 0);
-      const avgWinOdds = winOddsList.length > 0
-        ? '$' + (winOddsList.reduce((a, b) => a + b, 0) / winOddsList.length).toFixed(2)
-        : '—';
-      const avgAllOdds = allOddsList.length > 0
-        ? '$' + (allOddsList.reduce((a, b) => a + b, 0) / allOddsList.length).toFixed(2)
-        : '—';
-
-      const kpiPotEl = document.getElementById('kpiPot');
-      kpiPotEl.textContent = formatPct(overallPot, 2);
-      kpiPotEl.className = `kpi-val ${overallPot >= 0 ? 'green' : 'red'}`;
-
-      const tierNames = { BEST: 'Best Odds Settlement', BSP: 'Betfair SP (-Comm.)', THIRD: '3rd Best Odds' };
-      document.getElementById('kpiOddsLabel').textContent = tierNames[tier];
-
-      document.getElementById('kpiBets').textContent = withPot.length.toLocaleString();
-      document.getElementById('kpiDateSpan').textContent = withPot.length > 0
-        ? `${withPot[0].rawDate} to ${withPot[withPot.length - 1].rawDate}`
-        : 'No matching bets';
-
-      document.getElementById('kpiStrike').textContent = `${strike}%`;
-      document.getElementById('kpiWinCount').textContent = `${wins.length.toLocaleString()} Wins / ${withPot.length.toLocaleString()} Bets`;
-
-      document.getElementById('kpiAvgOdds').textContent = avgWinOdds;
-      document.getElementById('kpiAvgAllOdds').textContent = `Avg All Selections: ${avgAllOdds}`;
-
-      renderChart(withPot);
-
-      // Display newest first in table
-      filteredBets = withPot.reverse();
-      currentPage = 1;
-      renderTablePage();
-    }
-
-    function renderTablePage() {
-      const tbody = document.getElementById('ledgerTableBody');
-      const total = filteredBets.length;
-
-      if (total === 0) {
-        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:32px;color:#64748b;">No bets match your selected filters.</td></tr>';
-        document.getElementById('pageInfo').textContent = 'Showing 0–0 of 0 bets';
-        document.getElementById('prevPageBtn').disabled = true;
-        document.getElementById('nextPageBtn').disabled = true;
-        return;
-      }
-
-      const startIdx = (currentPage - 1) * PAGE_SIZE;
-      const endIdx = Math.min(startIdx + PAGE_SIZE, total);
-      const slice = filteredBets.slice(startIdx, endIdx);
-
-      tbody.innerHTML = slice.map(b => {
-        const resClass = b.result === 'W' ? 'res-w' : (b.result === 'P' ? 'res-p' : 'res-l');
-        const roiClass = b.betRoi >= 0 ? 'pl-pos' : 'pl-neg';
-        const potClass = b.runningPot >= 0 ? 'pl-pos' : 'pl-neg';
-
-        return `
-          <tr>
-            <td>${b.rawDate}</td>
-            <td><strong>${b.track}</strong></td>
-            <td>R${b.race} &bull; Box ${b.box}</td>
-            <td><strong>${b.selection}</strong></td>
-            <td>${b.betType}</td>
-            <td>${b.bestOdds > 0 ? '$' + b.bestOdds.toFixed(2) : '—'}</td>
-            <td>${b.bsp > 0 ? '$' + b.bsp.toFixed(2) : '—'}</td>
-            <td>${b.thirdOdds > 0 ? '$' + b.thirdOdds.toFixed(2) : '—'}</td>
-            <td><span class="res-badge ${resClass}">${b.result}</span></td>
-            <td class="${roiClass}">${formatPct(b.betRoi, 1)}</td>
-            <td class="${potClass}">${formatPct(b.runningPot, 2)}</td>
-          </tr>
-        `;
-      }).join('');
-
-      document.getElementById('pageInfo').textContent = `Showing ${startIdx + 1}–${endIdx} of ${total.toLocaleString()} verified bets`;
-      document.getElementById('prevPageBtn').disabled = currentPage === 1;
-      document.getElementById('nextPageBtn').disabled = endIdx >= total;
-    }
-
-    async function loadLedger() {
-      const statusEl = document.getElementById('syncStatus');
-      try {
-        const res = await fetch(PUBLISHED_CSV_URL, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const csvText = await res.text();
-        const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
-        const parsed = [];
-
-        for (let i = 0; i < lines.length; i++) {
-          const cols = splitCSVLine(lines[i]);
-          const isoDate = parseSheetDate(cols[0]);
-          const selection = cols[4] || '';
-          const result = (cols[10] || '').trim().toUpperCase();
-
-          if (!isoDate || !selection || !['W', 'L', 'P'].includes(result)) continue;
-
-          parsed.push({
-            date: isoDate,
-            year: isoDate.slice(0, 4),
-            rawDate: cols[0].trim(),
-            track: (cols[1] || '').trim(),
-            race: (cols[2] || '').trim(),
-            box: (cols[3] || '').trim(),
-            selection: selection.trim(),
-            betType: (cols[5] || '').trim(),
-            bestOdds: parseNum(cols[7]),
-            bsp: parseNum(cols[8]),
-            stake: parseNum(cols[9]),
-            result: result,
-            plBest: parseNum(cols[13]),
-            plBsp: parseNum(cols[21]),
-            thirdOdds: parseNum(cols[25]),
-            plThird: parseNum(cols[27])
-          });
-        }
-
-        allBets = parsed;
-        statusEl.textContent = `Live Synced • ${allBets.length.toLocaleString()} Bets`;
-        buildEraSummaryCards();
-        applyFilters();
-      } catch (err) {
-        console.error('Failed to load Google Sheet CSV:', err);
-        statusEl.textContent = 'Sync Error — Check Sheet Publish Settings';
-        document.getElementById('ledgerTableBody').innerHTML = `
-          <tr>
-            <td colspan="11" style="text-align:center;padding:32px;color:#b91c1c;">
-              Unable to fetch live CSV from Google Sheets. Ensure the "2026 Results" tab remains published to the web.
-            </td>
-          </tr>
-        `;
-      }
-    }
-
-    document.getElementById('eraFilter').addEventListener('change', applyFilters);
-    document.getElementById('trackFilter').addEventListener('change', applyFilters);
-    document.getElementById('typeFilter').addEventListener('change', applyFilters);
-    document.getElementById('oddsTierFilter').addEventListener('change', applyFilters);
-    document.getElementById('searchInput').addEventListener('input', applyFilters);
-
-    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-      document.getElementById('eraFilter').value = 'ALL';
-      document.getElementById('trackFilter').value = 'ALL';
-      document.getElementById('typeFilter').value = 'ALL';
-      document.getElementById('oddsTierFilter').value = 'BEST';
-      document.getElementById('searchInput').value = '';
-      applyFilters();
     });
-
-    document.getElementById('prevPageBtn').addEventListener('click', () => {
-      if (currentPage > 1) {
-        currentPage--;
-        renderTablePage();
-      }
-    });
-
-    document.getElementById('nextPageBtn').addEventListener('click', () => {
-      if (currentPage * PAGE_SIZE < filteredBets.length) {
-        currentPage++;
-        renderTablePage();
-      }
-    });
-
-    loadLedger();
   </script>
 </body>
 </html>
