@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Invest In The Chase | Data Driven WA Greyhound Racing Insights</title>
-  <meta name="description" content="Quantitative Western Australian greyhound racing analysis across Cannington, Mandurah, and Northam. Verified Profit on Turnover ledger since February 2022." />
+  <title>Invest In The Chase | WA Greyhound Tipping &amp; Form Analysis</title>
+  <meta name="description" content="Western Australian greyhound racing tipping service built on over 10 years of form study, race replay video analysis, and sectional data across Cannington, Mandurah, and Northam." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -25,7 +25,6 @@
       --border-dark: rgba(255, 255, 255, 0.12);
       --border-light: rgba(124, 58, 237, 0.18);
       --success-green: #10b981;
-      --danger-red: #ef4444;
     }
 
     * {
@@ -58,7 +57,7 @@
 
     .container {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -96,8 +95,7 @@
       color: var(--text-muted-light);
     }
 
-    .nav-links a:hover,
-    .nav-links a.active {
+    .nav-links a:hover {
       color: #ffffff;
     }
 
@@ -129,35 +127,40 @@
       justify-content: center;
       gap: 8px;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
       color: #ffffff;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 0.95rem;
       padding: 12px 24px;
       border-radius: 999px;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      border: 1px solid var(--border-dark);
+      transition: background 0.2s ease;
     }
 
     .btn-secondary:hover {
-      background: rgba(124, 58, 237, 0.24);
-      border-color: var(--accent-violet);
+      background: rgba(255, 255, 255, 0.15);
     }
 
-    /* Hero */
+    /* Hero Section */
     .hero {
-      padding: 72px 0 68px;
+      position: relative;
+      padding: 48px 0 76px;
       background:
-        radial-gradient(circle at 18% 22%, rgba(124, 58, 237, 0.3), transparent 46%),
-        radial-gradient(circle at 82% 28%, rgba(168, 85, 247, 0.22), transparent 42%),
+        radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.2), transparent 40%),
         linear-gradient(180deg, #0e091d 0%, #17102e 100%);
-      border-bottom: 1px solid var(--border-dark);
+      text-align: center;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 44px;
-      align-items: center;
+    .hero-logo {
+      margin: 0 auto 26px;
+      max-width: 460px;
+      width: 90%;
+    }
+
+    .hero-logo img {
+      margin: 0 auto;
+      width: 100%;
+      height: auto;
     }
 
     .pill-badge {
@@ -176,20 +179,13 @@
       margin-bottom: 18px;
     }
 
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success-green);
-      box-shadow: 0 0 8px var(--success-green);
-    }
-
     .hero h1 {
-      font-size: clamp(2.2rem, 4.4vw, 3.35rem);
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
       font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      margin-bottom: 18px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 840px;
+      margin: 0 auto 18px;
     }
 
     .hero h1 span {
@@ -201,146 +197,146 @@
     .hero p {
       font-size: 1.08rem;
       color: var(--text-muted-light);
-      margin-bottom: 28px;
-      max-width: 600px;
+      max-width: 680px;
+      margin: 0 auto 30px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 14px;
-      margin-bottom: 32px;
+      margin-bottom: 40px;
     }
 
-    .hero-trust-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      font-weight: 600;
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 880px;
+      margin: 0 auto 28px;
     }
 
-    .hero-trust-row span {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hero-card {
+    .stat-box {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-dark);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
-    }
-
-    .hero-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-dark);
-    }
-
-    .hero-card-title {
-      font-size: 0.86rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #e9d5ff;
-    }
-
-    .hero-stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .hero-stat-box {
-      background: rgba(14, 9, 29, 0.55);
-      border: 1px solid var(--border-dark);
       border-radius: 16px;
-      padding: 16px;
+      padding: 18px 14px;
     }
 
-    .hero-stat-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #94a3b8;
-      margin-bottom: 4px;
-    }
-
-    .hero-stat-val {
+    .stat-val {
       font-size: 1.55rem;
       font-weight: 900;
       color: #ffffff;
+      margin-bottom: 4px;
     }
 
-    .hero-stat-val.green {
+    .stat-val.green {
       color: var(--success-green);
     }
 
-    /* Light Sections */
-    .section-light {
-      background: var(--bg-light);
+    .stat-lbl {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tracks-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-dark);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .track-tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-dark);
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      letter-spacing: 0.04em;
+    }
+
+    /* Light Section: WA Greyhound Tipping Service Logo Showcase & Approach */
+    .service-section {
+      background-color: var(--bg-light);
       color: var(--text-dark);
       padding: 76px 0;
     }
 
-    .section-dark {
-      background: var(--bg-dark-elevated);
-      color: var(--text-light);
-      padding: 76px 0;
-      border-top: 1px solid var(--border-dark);
-      border-bottom: 1px solid var(--border-dark);
+    .service-banner {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(15, 10, 30, 0.08);
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 44px;
     }
 
-    .section-head {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 48px;
+    .wa-badge-wrap {
+      background: #ffffff;
+      border: 2px solid rgba(124, 58, 237, 0.16);
+      border-radius: 20px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.06);
     }
 
-    .section-tag {
-      display: inline-block;
-      font-size: 0.78rem;
+    .wa-badge-wrap img {
+      max-width: 340px;
+      width: 100%;
+      height: auto;
+    }
+
+    .service-copy h2 {
+      font-size: 1.9rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-purple);
-      background: rgba(124, 58, 237, 0.12);
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      color: var(--text-dark);
     }
 
-    .section-dark .section-tag {
-      color: #e9d5ff;
-      background: rgba(168, 85, 247, 0.2);
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.8rem, 3.4vw, 2.5rem);
-      font-weight: 900;
-      line-height: 1.18;
-      margin-bottom: 12px;
-    }
-
-    .section-head p {
-      font-size: 1.02rem;
+    .service-copy p {
       color: var(--text-muted-dark);
+      margin-bottom: 18px;
+      font-size: 1.02rem;
     }
 
-    .section-dark .section-head p {
-      color: var(--text-muted-light);
+    .guarantee-box {
+      background: #f3e8ff;
+      border-left: 4px solid var(--accent-purple);
+      padding: 14px 18px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 22px;
     }
 
-    /* Feature Cards */
+    .guarantee-box strong {
+      display: block;
+      color: #4c1d95;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .guarantee-box span {
+      font-size: 0.88rem;
+      color: #5b21b6;
+    }
+
+    /* Three Pillars */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -350,29 +346,30 @@
     .feature-card {
       background: var(--bg-white);
       border: 1px solid var(--border-light);
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 28px;
-      box-shadow: 0 12px 32px rgba(15, 10, 30, 0.05);
+      box-shadow: 0 10px 30px rgba(15, 10, 30, 0.04);
     }
 
     .feature-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(168, 85, 247, 0.24));
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ede9fe;
       color: var(--accent-purple);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
-      font-weight: 900;
-      margin-bottom: 18px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
     }
 
     .feature-card h3 {
-      font-size: 1.22rem;
+      font-size: 1.15rem;
       font-weight: 800;
       margin-bottom: 10px;
+      color: var(--text-dark);
     }
 
     .feature-card p {
@@ -380,170 +377,431 @@
       color: var(--text-muted-dark);
     }
 
-    /* Recent Results Preview Card */
-    .preview-panel {
-      background: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: 0 14px 36px rgba(15, 10, 30, 0.05);
+    /* History of Results Section */
+    .results-section {
+      padding: 80px 0;
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border-dark);
     }
 
-    .preview-top {
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .section-header h2 {
+      font-size: 2.1rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted-light);
+      font-size: 1.02rem;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .year-card {
+      background: var(--bg-card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .year-card.highlight {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: linear-gradient(160deg, #241944 0%, #162328 100%);
+    }
+
+    .year-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #c084fc;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .year-profit {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--success-green);
+      margin-bottom: 6px;
+    }
+
+    .year-detail {
+      font-size: 0.88rem;
+      color: var(--text-muted-light);
+    }
+
+    .ledger-card {
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 26px;
+    }
+
+    .ledger-controls {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       margin-bottom: 20px;
     }
 
-    .preview-top h3 {
-      font-size: 1.3rem;
-      font-weight: 800;
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-dark);
+      color: #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-purple);
+      border-color: var(--accent-violet);
+      color: #ffffff;
     }
 
     .table-wrap {
       overflow-x: auto;
-      border: 1px solid rgba(124, 58, 237, 0.16);
-      border-radius: 14px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     th {
-      background: #f3e8ff;
-      color: #3b0764;
       text-align: left;
       padding: 12px 14px;
-      font-size: 0.76rem;
-      font-weight: 800;
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      white-space: nowrap;
-      border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+      border-bottom: 1px solid var(--border-dark);
     }
 
     td {
-      padding: 12px 14px;
-      border-bottom: 1px solid rgba(124, 58, 237, 0.09);
-      color: var(--text-dark);
-      white-space: nowrap;
+      padding: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
     }
 
-    .res-badge {
+    .badge-win {
       display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-    }
-
-    .res-w {
-      background: rgba(16, 185, 129, 0.15);
-      color: #047857;
-    }
-
-    .res-l {
-      background: rgba(239, 68, 68, 0.12);
-      color: #b91c1c;
-    }
-
-    .res-p {
-      background: rgba(124, 58, 237, 0.14);
-      color: #5b21b6;
-    }
-
-    .pl-pos {
-      color: #059669;
-      font-weight: 800;
-    }
-
-    .pl-neg {
-      color: #dc2626;
+      font-size: 0.78rem;
       font-weight: 700;
     }
 
-    /* Membership Card */
-    .pricing-wrap {
-      max-width: 560px;
+    .badge-loss {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.06);
+      color: #94a3b8;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .tracker-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: rgba(124, 58, 237, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 16px;
+      padding: 20px 24px;
+    }
+
+    /* Insights Teaser Section */
+    .insights-teaser-section {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      padding: 72px 0;
+    }
+
+    .highlight-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 36px 40px;
+      box-shadow: 0 12px 35px rgba(15, 10, 30, 0.05);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .card-badge-purple {
+      display: inline-block;
+      background: #ede9fe;
+      color: var(--accent-purple);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .highlight-card h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .highlight-card p {
+      color: var(--text-muted-dark);
+      font-size: 0.98rem;
+      max-width: 680px;
+    }
+
+    /* Membership / Pricing Section */
+    .membership-section {
+      padding: 80px 0;
+      background: var(--bg-dark-elevated);
+    }
+
+    .pricing-card {
+      max-width: 540px;
       margin: 0 auto;
-      background: var(--bg-card-dark);
+      background: linear-gradient(165deg, #241944 0%, #17102c 100%);
       border: 1px solid rgba(168, 85, 247, 0.45);
-      border-radius: 26px;
-      padding: 36px;
+      border-radius: 24px;
+      padding: 38px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .pricing-wa-pill {
+      display: inline-block;
+      background: #ffffff;
+      padding: 10px 18px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pricing-wa-pill img {
+      height: 44px;
+      width: auto;
+      margin: 0 auto;
+    }
+
+    .pricing-tag {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pricing-card h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 6px;
     }
 
     .price-amount {
-      font-size: 3rem;
+      font-size: 2.75rem;
       font-weight: 900;
       color: #ffffff;
-      line-height: 1.1;
-      margin: 14px 0 6px;
+      margin: 10px 0 6px;
     }
 
     .price-amount span {
       font-size: 1rem;
       font-weight: 600;
-      color: #cbd5e1;
+      color: #94a3b8;
     }
 
-    .pricing-list {
+    .pricing-sub {
+      color: var(--text-muted-light);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+    }
+
+    .checklist {
       list-style: none;
       text-align: left;
-      margin: 24px 0 28px;
+      margin-bottom: 28px;
       display: grid;
       gap: 12px;
-      font-size: 0.96rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
       color: #e2e8f0;
     }
 
-    .pricing-list li::before {
-      content: "✓";
+    .check-dot {
       color: var(--success-green);
       font-weight: 900;
-      margin-right: 10px;
+      flex-shrink: 0;
     }
 
-    /* FAQ */
+    .stripe-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    /* Compact Accordion FAQ Section */
+    .faq-section {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      padding: 72px 0;
+    }
+
     .faq-list {
-      max-width: 820px;
-      margin: 0 auto;
+      max-width: 780px;
+      margin: 0 auto 28px;
       display: grid;
-      gap: 14px;
+      gap: 12px;
     }
 
-    details {
+    details.faq-item {
       background: var(--bg-white);
       border: 1px solid var(--border-light);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 18px 22px;
+      transition: box-shadow 0.2s ease;
     }
 
-    summary {
-      font-weight: 800;
-      font-size: 1.02rem;
-      cursor: pointer;
+    details.faq-item[open] {
+      box-shadow: 0 10px 26px rgba(124, 58, 237, 0.08);
+      border-color: rgba(124, 58, 237, 0.35);
+    }
+
+    details.faq-item summary {
       list-style: none;
+      cursor: pointer;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-dark);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    summary::-webkit-details-marker {
+    details.faq-item summary::-webkit-details-marker {
       display: none;
     }
 
-    details p {
+    details.faq-item summary::after {
+      content: '+';
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: '\2212';
+    }
+
+    details.faq-item p {
       margin-top: 12px;
-      font-size: 0.95rem;
+      padding-top: 12px;
+      border-top: 1px solid rgba(124, 58, 237, 0.1);
+      font-size: 0.94rem;
       color: var(--text-muted-dark);
+      line-height: 1.6;
+    }
+
+    /* Social Channels Bar */
+    .social-section {
+      padding: 60px 0;
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border-dark);
+      text-align: center;
+    }
+
+    .social-section h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .social-section p {
+      color: var(--text-muted-light);
+      margin-bottom: 26px;
+      font-size: 0.98rem;
+    }
+
+    .social-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card-dark);
+      border: 1px solid var(--border-dark);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #f8fafc;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .social-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-violet);
+      background: #2b1e52;
+    }
+
+    .social-pill svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
     }
 
     /* Footer */
@@ -641,13 +899,31 @@
     }
 
     @media (max-width: 900px) {
-      .hero-grid,
-      .features-grid {
+      .service-banner {
         grid-template-columns: 1fr;
+        padding: 28px;
+      }
+
+      .features-grid,
+      .hero-stats,
+      .history-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .nav-links {
         display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .features-grid,
+      .hero-stats,
+      .history-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-logo {
+        max-width: 340px;
       }
     }
   </style>
@@ -662,10 +938,10 @@
       </a>
       <nav class="nav-links">
         <a href="#service">The Service</a>
-        <a href="results.html">Results</a>
+        <a href="#results">Results</a>
         <a href="insights.html">Insights</a>
         <a href="#membership">Membership</a>
-        <a href="#faq">FAQ</a>
+        <a href="faq.html">FAQ</a>
       </nav>
       <a href="#membership" class="btn-primary">Join Membership</a>
     </div>
@@ -673,187 +949,335 @@
 
   <!-- Hero -->
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="pill-badge"><span class="live-dot"></span> Western Australian Greyhound Analytics</div>
-        <h1>Quantitative Edge Across <span>WA Greyhound Markets</span></h1>
-        <p>
-          Proprietary sectional speed modeling, box draw bias adjustments, and disciplined market selection across Cannington, Mandurah, and Northam. Every selection since February 2022 is tracked in our live Profit on Turnover ledger.
-        </p>
-        <div class="hero-actions">
-          <a href="results.html" class="btn-primary">View Full POT Ledger</a>
-          <a href="insights.html" class="btn-secondary">Explore Model Insights</a>
+    <div class="container">
+      <div class="hero-logo">
+        <img src="Invest In The Chase.png" alt="Invest In The Chase" />
+      </div>
+      <div class="pill-badge">Established February 2022 &bull; WA Greyhound Specialists</div>
+      <h1>Years of Form &amp; Video Study Across <span>Western Australian</span> Greyhound Racing</h1>
+      <p>
+        Selections built on over a decade of hands on form analysis, race replay video review, and deep understanding of individual greyhound running tendencies across Cannington, Mandurah, and Northam.
+      </p>
+      <div class="hero-actions">
+        <a href="#membership" class="btn-primary">Join for $99 AUD / Month</a>
+        <a href="#results" class="btn-secondary">View History of Results</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val green">+11% POT</div>
+          <div class="stat-lbl">Overall Verified POT</div>
         </div>
-        <div class="hero-trust-row">
-          <span>&#9679; Cannington, Mandurah &amp; Northam</span>
-          <span>&#9679; 100% Stake Weighted POT Tracking</span>
+        <div class="stat-box">
+          <div class="stat-val">976+</div>
+          <div class="stat-lbl">Tracked Selections</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val green">33%</div>
+          <div class="stat-lbl">Historical Strike Rate</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">3 Tracks</div>
+          <div class="stat-lbl">WA Exclusive Focus</div>
         </div>
       </div>
 
-      <div class="hero-card">
-        <div class="hero-card-header">
-          <span class="hero-card-title">Live Ledger Snapshot</span>
-          <span style="font-size: 0.78rem; color: #10b981; font-weight: 700;">Synced</span>
-        </div>
-        <div class="hero-stat-grid">
-          <div class="hero-stat-box">
-            <div class="hero-stat-label">All Time POT</div>
-            <div class="hero-stat-val green" id="heroPot">Loading...</div>
-          </div>
-          <div class="hero-stat-box">
-            <div class="hero-stat-label">Verified Bets</div>
-            <div class="hero-stat-val" id="heroBets">—</div>
-          </div>
-          <div class="hero-stat-box">
-            <div class="hero-stat-label">Strike Rate</div>
-            <div class="hero-stat-val" id="heroStrike">—</div>
-          </div>
-          <div class="hero-stat-box">
-            <div class="hero-stat-label">Avg Win Odds</div>
-            <div class="hero-stat-val" id="heroAvgOdds">—</div>
-          </div>
-        </div>
-        <a href="results.html" class="btn-secondary" style="width: 100%;">Inspect Every Selection &rarr;</a>
+      <div class="tracks-bar">
+        <span class="track-tag">CANNINGTON</span>
+        <span class="track-tag">MANDURAH</span>
+        <span class="track-tag">NORTHAM</span>
       </div>
     </div>
   </section>
 
-  <!-- The Service -->
-  <section class="section-light" id="service">
+  <!-- WA Greyhound Tipping Service Logo Showcase & Approach -->
+  <section id="service" class="service-section">
     <div class="container">
-      <div class="section-head">
-        <span class="section-tag">Methodology</span>
-        <h2>Built on Sectional Data, Not Guesswork</h2>
-        <p>
-          Every race card at Cannington, Mandurah, and Northam is processed through custom quantitative models to isolate genuine price discrepancies before the boxes open.
-        </p>
+      <div class="service-banner">
+        <div class="wa-badge-wrap">
+          <img src="WA Greyhound Tipping Service.png" alt="WA Greyhound Tipping Service" />
+        </div>
+        <div class="service-copy">
+          <h2>Built on Real Form Knowledge &amp; Race Replay Study</h2>
+          <p>
+            Generic tipping services rely on surface level speed ratings that miss what actually happens between the boxes and the first turn. Every selection at Invest In The Chase comes from years of watching Western Australian greyhounds race, studying how each dog handles box draws, pressure, and track bends, and backing up those observations with detailed performance data.
+          </p>
+          <div class="guarantee-box">
+            <strong>Profit Or The Next Month Is Free</strong>
+            <span>Applies to new members across your first 3 months of subscription.</span>
+          </div>
+          <a href="insights.html" class="btn-primary">Read All 10 Insights Articles &rarr;</a>
+        </div>
       </div>
 
-      <div class="features-grid">
+      <div id="approach" class="features-grid">
         <div class="feature-card">
           <div class="feature-icon">01</div>
-          <h3>Sectional Time Normalization</h3>
+          <h3>Race Replay Video Analysis</h3>
           <p>
-            Raw race times are adjusted for track speed ratings, weather variance, rail bias, and early split interference to uncover true underlying speed figures.
+            Every runner is assessed through detailed video review of past starts, identifying trouble in running, early box speed, rail vs wide preferences, and hidden runs that raw form guides overlook.
           </p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">02</div>
-          <h3>Box Draw &amp; Traffic Simulation</h3>
+          <h3>Form &amp; Data Integration</h3>
           <p>
-            First turn collision modeling maps how each runner breaks from the boxes and interacts with neighboring railers or wide runners into the first corner.
+            Years of WA sectional timing records, kennel placement patterns, and track condition trends are combined with hands on form reading to spot genuine overlays before the market adjusts.
           </p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">03</div>
-          <h3>Pure POT Transparency</h3>
+          <h3>Minimum Bet Law Protection</h3>
           <p>
-            Results are published directly from our live Google Sheets ledger using stake weighted Profit on Turnover (POT %), keeping all confidence levels and staking eras directly comparable.
+            Because we focus predominantly on WA Win markets, Australian bookmakers must accept your bets to lose $750 (Metro) and $500 (Non Metro) even on promo banned or restricted accounts.
           </p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Recent Selections Preview -->
-      <div class="preview-panel" style="margin-top: 44px;">
-        <div class="preview-top">
+  <!-- History of Results Section -->
+  <section id="results" class="results-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Verified History of Results</h2>
+        <p>Every selection is recorded transparently by Profit on Turnover (POT) across Best Odds, 3rd Best Odds, and Betfair Starting Price (BSP).</p>
+      </div>
+
+      <div class="history-grid">
+        <div class="year-card">
+          <div class="year-label">2022 Launch Year</div>
+          <div class="year-profit">+16.72% POT</div>
+          <div class="year-detail">Established in February 2022 with strong Best Odds POT across WA tracks.</div>
+        </div>
+        <div class="year-card">
+          <div class="year-label">2023 &amp; 2024 Seasons</div>
+          <div class="year-profit">+7.41% &amp; +10.03% POT</div>
+          <div class="year-detail">Sustained positive Profit on Turnover across Cannington, Mandurah, and Northam.</div>
+        </div>
+        <div class="year-card">
+          <div class="year-label">2022 to End of 2025</div>
+          <div class="year-profit">+10.13% POT</div>
+          <div class="year-detail">976 bets logged at a 33% overall strike rate across four profitable years.</div>
+        </div>
+        <div class="year-card highlight">
+          <div class="year-label">2026 Upgraded Strategy</div>
+          <div class="year-profit">+56% POT (2026)</div>
+          <div class="year-detail">11% overall POT across 1,000+ tracked selections since inception.</div>
+        </div>
+      </div>
+
+      <div class="ledger-card">
+        <div class="ledger-controls">
           <div>
-            <h3>Latest Verified Selections</h3>
-            <p style="font-size: 0.88rem; color: #475569;">Most recent settled selections synced directly from our public results sheet</p>
+            <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 4px;">Recent Race Ledger Sample</h3>
+            <p style="font-size: 0.86rem; color: #94a3b8;">Filter sample selections by Western Australian track (displayed by POT)</p>
           </div>
-          <a href="results.html" class="btn-primary">Open Full POT Ledger &rarr;</a>
+          <div class="filter-group" id="trackFilters">
+            <button class="filter-btn active" data-track="ALL">All Tracks</button>
+            <button class="filter-btn" data-track="Cannington">Cannington</button>
+            <button class="filter-btn" data-track="Mandurah">Mandurah</button>
+            <button class="filter-btn" data-track="Northam">Northam</button>
+          </div>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Date</th>
                 <th>Track</th>
-                <th>Race / Box</th>
-                <th>Greyhound</th>
-                <th>Bet Type</th>
-                <th>Best Odds</th>
+                <th>Race &amp; Box</th>
+                <th>Analysis Note</th>
                 <th>Result</th>
-                <th>Bet ROI %</th>
+                <th>POT</th>
               </tr>
             </thead>
-            <tbody id="recentTableBody">
-              <tr>
-                <td colspan="8" style="text-align: center; padding: 24px; color: #64748b;">
-                  Loading latest results...
-                </td>
+            <tbody id="ledgerBody">
+              <tr data-track="Cannington">
+                <td><strong>Cannington</strong></td>
+                <td>R6 &bull; Box 1</td>
+                <td>Strong railer with fast first split on replay review</td>
+                <td><span class="badge-win">1st</span></td>
+                <td style="color: var(--success-green); font-weight: 700;">+240% POT</td>
+              </tr>
+              <tr data-track="Mandurah">
+                <td><strong>Mandurah</strong></td>
+                <td>R4 &bull; Box 8</td>
+                <td>Clean wide runner suited to outer draw over 400m</td>
+                <td><span class="badge-win">1st</span></td>
+                <td style="color: var(--success-green); font-weight: 700;">+185% POT</td>
+              </tr>
+              <tr data-track="Northam">
+                <td><strong>Northam</strong></td>
+                <td>R7 &bull; Box 2</td>
+                <td>Forgive last start check at first turn; class drop</td>
+                <td><span class="badge-win">1st</span></td>
+                <td style="color: var(--success-green); font-weight: 700;">+210% POT</td>
+              </tr>
+              <tr data-track="Cannington">
+                <td><strong>Cannington</strong></td>
+                <td>R9 &bull; Box 4</td>
+                <td>Market overlay based on sectional times</td>
+                <td><span class="badge-loss">2nd</span></td>
+                <td style="color: #94a3b8;">-100% POT</td>
+              </tr>
+              <tr data-track="Mandurah">
+                <td><strong>Mandurah</strong></td>
+                <td>R5 &bull; Box 3</td>
+                <td>Early pace edge confirmed via video replay</td>
+                <td><span class="badge-win">1st</span></td>
+                <td style="color: var(--success-green); font-weight: 700;">+165% POT</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Membership -->
-  <section class="section-dark" id="membership">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-tag">Membership</span>
-        <h2>Full Access to WA Selections</h2>
-        <p>
-          Receive rated selections, market guidance, and race day updates ahead of Western Australian meetings.
-        </p>
-      </div>
-
-      <div class="pricing-wrap">
-        <div class="pill-badge" style="margin-bottom: 8px;">All Tracks Included</div>
-        <h3 style="font-size: 1.5rem; font-weight: 800;">Invest In The Chase Pro</h3>
-        <div class="price-amount">$99 <span>AUD / month</span></div>
-        <p style="font-size: 0.88rem; color: #cbd5e1;">Cancel anytime &bull; Instant Telegram &amp; email delivery</p>
-
-        <ul class="pricing-list">
-          <li>All Cannington, Mandurah, and Northam selections</li>
-          <li>Clear minimum acceptable odds and market execution notes</li>
-          <li>Full access to historical data and weekly model insights</li>
-          <li>Direct member support via email and private channels</li>
-        </ul>
-
-        <a href="mailto:info@investinthechase.com?subject=Membership%20Enquiry" class="btn-primary" style="width: 100%; font-size: 1.02rem; padding: 14px 24px;">
-          Request Membership Access
+      <div class="tracker-cta">
+        <div>
+          <strong style="display: block; font-size: 1.05rem; margin-bottom: 2px;">Independent POT &amp; Bet Ledger Verification</strong>
+          <span style="font-size: 0.9rem; color: var(--text-muted-light);">Inspect the complete 2026 live logged history on Bet Analytix.</span>
+        </div>
+        <a href="https://app.bet-analytix.com/bankroll/1753219" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Open Bet Analytix Ledger &rarr;
         </a>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section-light" id="faq">
+  <!-- Insights Page Link Banner -->
+  <section class="insights-teaser-section">
     <div class="container">
-      <div class="section-head">
-        <span class="section-tag">FAQ</span>
-        <h2>Common Questions</h2>
+      <div class="highlight-card">
+        <div>
+          <span class="card-badge-purple">Insights &amp; Service Updates</span>
+          <h3>2025 Performance Review &amp; 10 Published Articles</h3>
+          <p>
+            Explore our full seasonal audits, bankroll and variance guides, and how focusing on Win markets, Races 5 to 12, and key box draws lifted 2026 POT to +56%.
+          </p>
+        </div>
+        <a href="insights.html" class="btn-primary">Explore Insights Page &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership Section -->
+  <section id="membership" class="membership-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Member Access</h2>
+        <p>Receive rated selections directly ahead of Western Australian race meetings.</p>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-wa-pill">
+          <img src="WA Greyhound Tipping Service.png" alt="WA Greyhound Tipping Service" />
+        </div>
+        <div>
+          <span class="pricing-tag">Profit Or The Next Month Is Free</span>
+        </div>
+        <h3>WA Greyhound Full Access</h3>
+        <div class="price-amount">$99 <span>AUD / month</span></div>
+        <p class="pricing-sub">Complete coverage for Cannington, Mandurah &amp; Northam race cards.</p>
+
+        <ul class="checklist">
+          <li><span class="check-dot">&#10003;</span><span>Rated WA greyhound selections delivered prior to race jump</span></li>
+          <li><span class="check-dot">&#10003;</span><span>Full coverage across Cannington, Mandurah, and Northam</span></li>
+          <li><span class="check-dot">&#10003;</span><span>Protected by WA Minimum Bet Law ($750 Metro / $500 Non Metro)</span></li>
+          <li><span class="check-dot">&#10003;</span><span>Positive return or your next month free across your first 3 months</span></li>
+        </ul>
+
+        <!-- Replace the # below with your Stripe Payment Link URL once active -->
+        <a href="#stripe-checkout" class="btn-primary" style="width: 100%; padding: 15px 28px; font-size: 1.02rem;">
+          Subscribe via Stripe
+        </a>
+        <p class="stripe-note">Secure recurring billing powered by Stripe. Cancel anytime with one click.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compact Accordion FAQ Section -->
+  <section id="faq" class="faq-section">
+    <div class="container">
+      <div class="section-header" style="color: var(--text-dark); margin-bottom: 32px;">
+        <h2>Frequently Asked Questions</h2>
+        <p style="color: var(--text-muted-dark);">Quick answers on how selections, Minimum Bet Law, and memberships work.</p>
       </div>
 
       <div class="faq-list">
-        <details>
-          <summary>Why are results reported in Profit on Turnover (POT %) instead of dollars or units?</summary>
+        <details class="faq-item" open>
+          <summary>How are selections researched and chosen?</summary>
           <p>
-            From 2022 through 2025, selections used confidence ratings that adjusted bet sizes based on edge, while 2026 transitioned to flat liability and dollar staking. Profit on Turnover (Net Return divided by Total Turnover) is completely scale independent, ensuring every single year is measured on the exact same percentage basis without distortion.
+            Selections are built from over 10 years of studying Western Australian greyhound form, combining a proprietary sectional timing database with detailed race replay video analysis of each runner's box manners, track preferences, and in running tendencies.
           </p>
         </details>
-        <details>
-          <summary>Which tracks do you cover?</summary>
+
+        <details class="faq-item">
+          <summary>What is the WA Minimum Bet Law and how does it help restricted accounts?</summary>
           <p>
-            We specialize exclusively in Western Australian greyhound racing across Cannington, Mandurah, and Northam. Concentrating on three tracks allows deeper sectional calibration and kennel form tracking.
+            Introduced on 19 November 2021, the WA Minimum Bet Law requires all Australian bookmakers to accept Win bets on WA greyhound markets (after 9:00am WST for day meetings or 2:00pm WST for twilight/night meetings) up to a liability of $750 for Metropolitan races and $500 for Non Metropolitan races, even if your account is promo banned or stake limited.
           </p>
         </details>
-        <details>
-          <summary>How are odds recorded in the ledger?</summary>
+
+        <details class="faq-item">
+          <summary>How can I verify that your track record is 100% transparent?</summary>
           <p>
-            Our live ledger tracks Best Available Corporate Odds at the time of release, Betfair Starting Price (net of commission), and 3rd Best Odds so you can audit performance across different execution styles.
+            Every single bet since our February 2022 launch (976+ selections) is logged publicly with POT results shown at Best Odds, 3rd Best Odds, and Betfair Starting Price, alongside our live Bet Analytix ledger.
           </p>
         </details>
-        <details>
-          <summary>When are selections sent out?</summary>
+
+        <details class="faq-item">
+          <summary>How does the "Profit Or The Next Month Is Free" guarantee work?</summary>
           <p>
-            Selections are distributed prior to the start of the WA meeting once early market liquidity forms and final scratchings are confirmed.
+            For new members across your first 3 months, if our official recorded selections finish with a negative POT for any subscription month, you receive the following month completely free.
           </p>
         </details>
+
+        <details class="faq-item">
+          <summary>Are there lock in contracts or cancellation fees?</summary>
+          <p>
+            No. Membership is $99 AUD per month billed securely via Stripe, and you can cancel anytime in one click before your next billing date.
+          </p>
+        </details>
+      </div>
+
+      <div style="text-align: center;">
+        <a href="faq.html" class="btn-primary">View All 19 FAQs &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Channels -->
+  <section id="socials" class="social-section">
+    <div class="container">
+      <h2>Follow Invest In The Chase</h2>
+      <p>Track daily insights, race replays, and monthly performance updates across all platforms.</p>
+
+      <div class="social-grid">
+        <a href="https://x.com/investchase" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>X (@investchase)</span>
+        </a>
+
+        <a href="https://www.instagram.com/investinthechase/" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span>Instagram</span>
+        </a>
+
+        <a href="https://www.facebook.com/investinthechase" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+          <span>Facebook</span>
+        </a>
+
+        <a href="https://www.tiktok.com/@investinthechase" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          <span>TikTok</span>
+        </a>
+
+        <a href="https://www.youtube.com/@InvestInTheChase" target="_blank" rel="noopener noreferrer" class="social-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span>YouTube</span>
+        </a>
       </div>
     </div>
   </section>
@@ -891,8 +1315,8 @@
 
       <div class="footer-links">
         <a href="index.html">Home</a>
-        <a href="results.html">Results</a>
         <a href="insights.html">Insights</a>
+        <a href="faq.html">FAQ</a>
         <a href="legal.html#terms">Terms &amp; Conditions</a>
         <a href="legal.html#privacy">Privacy Policy</a>
         <a href="mailto:info@investinthechase.com">info@investinthechase.com</a>
@@ -907,144 +1331,24 @@
   </footer>
 
   <script>
-    const PUBLISHED_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0rwIGj5dumAJ1JfslNZta5ozV8M76Mtby0L7dAok4Zb2QIQhw6czXxXvwe2Mt9_ii9cmAAHLuBHVq/pub?gid=1191362670&single=true&output=csv";
+    const filterButtons = document.querySelectorAll('#trackFilters .filter-btn');
+    const ledgerRows = document.querySelectorAll('#ledgerBody tr');
 
-    const MONTHS = {
-      jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
-      jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
-    };
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const selected = btn.getAttribute('data-track');
 
-    function parseSheetDate(raw) {
-      if (!raw) return null;
-      const clean = raw.trim();
-      const dmy = clean.match(/^(\d{1,2})[-/\s]([A-Za-z]{3})[-/\s](\d{4})$/);
-      if (dmy) {
-        const mon = MONTHS[dmy[2].toLowerCase()];
-        if (mon) return `${dmy[3]}-${mon}-${dmy[1].padStart(2, '0')}`;
-      }
-      const dmyNum = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-      if (dmyNum) {
-        return `${dmyNum[3]}-${dmyNum[2].padStart(2, '0')}-${dmyNum[1].padStart(2, '0')}`;
-      }
-      const iso = clean.match(/^(\d{4})-(\d{2})-(\d{2})/);
-      return iso ? `${iso[1]}-${iso[2]}-${iso[3]}` : null;
-    }
-
-    function parseNum(raw) {
-      if (!raw) return 0;
-      const cleaned = raw.replace(/[$,%\s]/g, '');
-      const val = parseFloat(cleaned);
-      return isNaN(val) ? 0 : val;
-    }
-
-    function splitCSVLine(line) {
-      const out = [];
-      let cur = '';
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            cur += '"';
-            i++;
+        ledgerRows.forEach(row => {
+          if (selected === 'ALL' || row.getAttribute('data-track') === selected) {
+            row.style.display = '';
           } else {
-            inQuotes = !inQuotes;
+            row.style.display = 'none';
           }
-        } else if (ch === ',' && !inQuotes) {
-          out.push(cur.trim());
-          cur = '';
-        } else {
-          cur += ch;
-        }
-      }
-      out.push(cur.trim());
-      return out;
-    }
-
-    function formatPct(val, decimals = 2) {
-      const sign = val >= 0 ? '+' : '-';
-      return `${sign}${Math.abs(val).toFixed(decimals)}%`;
-    }
-
-    async function loadHomeStats() {
-      try {
-        const res = await fetch(PUBLISHED_CSV_URL, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const csvText = await res.text();
-        const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
-        const bets = [];
-
-        for (let i = 0; i < lines.length; i++) {
-          const cols = splitCSVLine(lines[i]);
-          const isoDate = parseSheetDate(cols[0]);
-          const selection = cols[4] || '';
-          const result = (cols[10] || '').trim().toUpperCase();
-
-          if (!isoDate || !selection || !['W', 'L', 'P'].includes(result)) continue;
-
-          bets.push({
-            date: isoDate,
-            year: isoDate.slice(0, 4),
-            rawDate: cols[0].trim(),
-            track: (cols[1] || '').trim(),
-            race: (cols[2] || '').trim(),
-            box: (cols[3] || '').trim(),
-            selection: selection.trim(),
-            betType: (cols[5] || '').trim(),
-            bestOdds: parseNum(cols[7]),
-            stake: parseNum(cols[9]),
-            result: result,
-            plBest: parseNum(cols[13])
-          });
-        }
-
-        let cumPL = 0;
-        let cumTurnover = 0;
-        bets.forEach(b => {
-          const scale = b.year === '2026' ? 1 : 100;
-          const turnover = (b.stake > 0 ? b.stake : 1) * scale;
-          cumPL += b.plBest * scale;
-          cumTurnover += turnover;
         });
-
-        const overallPot = cumTurnover > 0 ? (cumPL / cumTurnover) * 100 : 0;
-        const wins = bets.filter(b => b.result === 'W');
-        const strike = bets.length > 0 ? ((wins.length / bets.length) * 100).toFixed(1) : '0.0';
-        const winOdds = wins.map(b => b.bestOdds).filter(o => o > 0);
-        const avgOdds = winOdds.length > 0
-          ? '$' + (winOdds.reduce((a, b) => a + b, 0) / winOdds.length).toFixed(2)
-          : '—';
-
-        document.getElementById('heroPot').textContent = formatPct(overallPot, 2);
-        document.getElementById('heroBets').textContent = bets.length.toLocaleString();
-        document.getElementById('heroStrike').textContent = `${strike}%`;
-        document.getElementById('heroAvgOdds').textContent = avgOdds;
-
-        const latestSix = bets.slice(-6).reverse();
-        const tbody = document.getElementById('recentTableBody');
-        tbody.innerHTML = latestSix.map(b => {
-          const resClass = b.result === 'W' ? 'res-w' : (b.result === 'P' ? 'res-p' : 'res-l');
-          const roi = b.stake > 0 ? (b.plBest / b.stake) * 100 : 0;
-          const roiClass = roi >= 0 ? 'pl-pos' : 'pl-neg';
-          return `
-            <tr>
-              <td>${b.rawDate}</td>
-              <td><strong>${b.track}</strong></td>
-              <td>R${b.race} &bull; Box ${b.box}</td>
-              <td><strong>${b.selection}</strong></td>
-              <td>${b.betType}</td>
-              <td>${b.bestOdds > 0 ? '$' + b.bestOdds.toFixed(2) : '—'}</td>
-              <td><span class="res-badge ${resClass}">${b.result}</span></td>
-              <td class="${roiClass}">${formatPct(roi, 1)}</td>
-            </tr>
-          `;
-        }).join('');
-      } catch (err) {
-        console.error('Error loading snapshot:', err);
-      }
-    }
-
-    loadHomeStats();
+      });
+    });
   </script>
 </body>
 </html>
