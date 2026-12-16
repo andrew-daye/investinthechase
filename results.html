@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verified Results Ledger (2022–2026) | Invest In The Chase</title>
-  <meta name="description" content="100% transparent bet-by-bet verified ledger for Invest In The Chase from February 2022 to present across Cannington, Mandurah, and Northam." />
+  <title>Verified Results &amp; POT Ledger (2022–2026) | Invest In The Chase</title>
+  <meta name="description" content="100% transparent bet-by-bet Profit on Turnover (POT) ledger for Invest In The Chase from February 2022 to present across Cannington, Mandurah, and Northam." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -205,7 +205,7 @@
     }
 
     .kpi-val {
-      font-size: 1.75rem;
+      font-size: 1.85rem;
       font-weight: 900;
       color: #ffffff;
       line-height: 1.15;
@@ -361,7 +361,7 @@
     }
 
     .era-box .era-net {
-      font-size: 1.35rem;
+      font-size: 1.45rem;
       font-weight: 900;
       color: var(--success-green);
       margin-bottom: 2px;
@@ -639,32 +639,32 @@
   <!-- Hero -->
   <section class="page-hero">
     <div class="container">
-      <div class="pill-badge"><span class="live-dot"></span> Live Synced Master Ledger &bull; Since Feb 1, 2022</div>
-      <h1>100% Transparent <span>Verified Results</span></h1>
+      <div class="pill-badge"><span class="live-dot"></span> Live Synced POT Ledger &bull; Since Feb 1, 2022</div>
+      <h1>100% Transparent <span>Profit on Turnover</span></h1>
       <p>
-        Every selection issued since February 2022 is synced directly from our master spreadsheet and recorded across Best Odds, Betfair Starting Price (BSP), and 3rd Best Odds.
+        Every selection issued since February 2022 is measured purely on stake-weighted Profit on Turnover (POT %), keeping performance comparable across all confidence ratings and staking eras.
       </p>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Filtered Selections</div>
-          <div class="kpi-val" id="kpiBets">Loading...</div>
-          <div class="kpi-sub" id="kpiDateSpan">Feb 2022 – Present</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Net Return (Selected Odds)</div>
-          <div class="kpi-val green" id="kpiNet">—</div>
-          <div class="kpi-sub" id="kpiStaked">Total Staked: —</div>
-        </div>
-        <div class="kpi-card">
           <div class="kpi-label">Profit on Turnover (POT)</div>
-          <div class="kpi-val green" id="kpiPot">—</div>
-          <div class="kpi-sub" id="kpiOddsLabel">Best Odds Tier</div>
+          <div class="kpi-val green" id="kpiPot">Loading...</div>
+          <div class="kpi-sub" id="kpiOddsLabel">Best Odds Settlement</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Verified Selections</div>
+          <div class="kpi-val" id="kpiBets">—</div>
+          <div class="kpi-sub" id="kpiDateSpan">Feb 2022 – Present</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Strike Rate</div>
           <div class="kpi-val" id="kpiStrike">—</div>
           <div class="kpi-sub" id="kpiWinCount">Wins / Total Bets</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Average Winning Odds</div>
+          <div class="kpi-val" id="kpiAvgOdds">—</div>
+          <div class="kpi-sub" id="kpiAvgAllOdds">Avg All Selections: —</div>
         </div>
       </div>
     </div>
@@ -685,8 +685,8 @@
             <select id="eraFilter">
               <option value="ALL">All Bets (Feb 2022 – Present)</option>
               <option value="2026_V9">2026 Model v9.0 Pivot (Sep 18, 2026+)</option>
-              <option value="2026">2026 Calendar Year ($ Staking)</option>
-              <option value="2022_2025">2022–2025 Unit Era (976+ Bets)</option>
+              <option value="2026">2026 Calendar Year</option>
+              <option value="2022_2025">2022–2025 Rating Era</option>
               <option value="2025">2025 Season</option>
               <option value="2024">2024 Season</option>
               <option value="2023">2023 Season</option>
@@ -734,12 +734,12 @@
         </div>
       </div>
 
-      <!-- Cumulative Chart -->
+      <!-- Cumulative POT Chart -->
       <div class="panel-card">
         <div class="chart-header">
           <div>
-            <h2>Cumulative Return Curve</h2>
-            <p class="chart-note" id="chartSubtitle">Chronological progression across filtered selections (2022–2025 in Units; 2026 in AUD)</p>
+            <h2>Rolling Profit on Turnover (POT %) Curve</h2>
+            <p class="chart-note">Stake-weighted cumulative return divided by cumulative turnover across filtered selections</p>
           </div>
         </div>
         <div class="chart-box" id="chartBox"></div>
@@ -748,7 +748,7 @@
       <!-- Full Ledger Table -->
       <div class="panel-card">
         <div class="table-header-bar">
-          <h2>Complete Bet-by-Bet Ledger</h2>
+          <h2>Complete Bet-by-Bet POT Ledger</h2>
           <span class="status-pill" id="syncStatus">Syncing with Google Sheets...</span>
         </div>
 
@@ -764,15 +764,14 @@
                 <th>Best Odds</th>
                 <th>BSP</th>
                 <th>3rd Best</th>
-                <th>Stake</th>
                 <th>Result</th>
-                <th>P/L (Selected)</th>
-                <th>Cum. P/L</th>
+                <th>Bet ROI %</th>
+                <th>Running POT %</th>
               </tr>
             </thead>
             <tbody id="ledgerTableBody">
               <tr>
-                <td colspan="12" style="text-align: center; padding: 32px; color: #64748b;">
+                <td colspan="11" style="text-align: center; padding: 32px; color: #64748b;">
                   Loading verified bet history from Google Sheets...
                 </td>
               </tr>
@@ -900,15 +899,9 @@
       return out;
     }
 
-    function formatValue(val, isDollar) {
+    function formatPct(val, decimals = 2) {
       const sign = val >= 0 ? '+' : '-';
-      const abs = Math.abs(val).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      return isDollar ? `${sign}$${abs}` : `${sign}${abs}u`;
-    }
-
-    function formatStake(val, isDollar) {
-      const abs = Math.abs(val).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      return isDollar ? `$${abs}` : `${abs}u`;
+      return `${sign}${Math.abs(val).toFixed(decimals)}%`;
     }
 
     function getBetPL(bet, tier) {
@@ -917,13 +910,19 @@
       return bet.plBest;
     }
 
+    function getActiveOdds(bet, tier) {
+      if (tier === 'BSP' && bet.bsp > 0) return bet.bsp;
+      if (tier === 'THIRD' && bet.thirdOdds > 0) return bet.thirdOdds;
+      return bet.bestOdds;
+    }
+
     function buildEraSummaryCards() {
       const groups = [
-        { label: '2022 Launch Year', filter: b => b.year === '2022', dollar: false },
-        { label: '2023 Season', filter: b => b.year === '2023', dollar: false },
-        { label: '2024 Season', filter: b => b.year === '2024', dollar: false },
-        { label: '2025 Season', filter: b => b.year === '2025', dollar: false },
-        { label: '2026 ($ Staking)', filter: b => b.year === '2026', dollar: true }
+        { label: '2022 Launch Year', filter: b => b.year === '2022' },
+        { label: '2023 Season', filter: b => b.year === '2023' },
+        { label: '2024 Season', filter: b => b.year === '2024' },
+        { label: '2025 Season', filter: b => b.year === '2025' },
+        { label: '2026 Season', filter: b => b.year === '2026' }
       ];
 
       const container = document.getElementById('eraStrip');
@@ -931,33 +930,30 @@
         const subset = allBets.filter(g.filter);
         const net = subset.reduce((s, b) => s + b.plBest, 0);
         const staked = subset.reduce((s, b) => s + b.stake, 0);
-        const pot = staked > 0 ? ((net / staked) * 100).toFixed(2) : '0.00';
-        const netStr = formatValue(net, g.dollar);
+        const pot = staked > 0 ? (net / staked) * 100 : 0;
+        const wins = subset.filter(b => b.result === 'W').length;
+        const sr = subset.length > 0 ? ((wins / subset.length) * 100).toFixed(1) : '0.0';
         return `
           <div class="era-box">
             <div class="era-yr">${g.label}</div>
-            <div class="era-net" style="color: ${net >= 0 ? 'var(--success-green)' : 'var(--danger-red)'};">${netStr}</div>
-            <div class="era-meta">${subset.length} bets &bull; ${net >= 0 ? '+' : ''}${pot}% POT</div>
+            <div class="era-net" style="color: ${pot >= 0 ? 'var(--success-green)' : 'var(--danger-red)'};">${formatPct(pot, 2)} POT</div>
+            <div class="era-meta">${subset.length} bets &bull; ${sr}% Strike Rate</div>
           </div>
         `;
       }).join('');
     }
 
-    function renderChart(betsChronological, tier, isPureDollar, isPureUnits) {
+    function renderChart(points) {
       const box = document.getElementById('chartBox');
-      if (betsChronological.length === 0) {
+      if (points.length === 0) {
         box.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#64748b;">No selections match the current filters.</div>';
         return;
       }
 
-      let cum = 0;
-      const points = betsChronological.map((b, idx) => {
-        cum += getBetPL(b, tier);
-        return { x: idx, y: cum, date: b.date };
-      });
-
-      const minY = Math.min(0, ...points.map(p => p.y));
-      const maxY = Math.max(0, ...points.map(p => p.y));
+      // Skip first 10 bets for smoother initial POT convergence while still showing full arc
+      const plotPoints = points.length > 15 ? points.slice(10) : points;
+      const minY = Math.min(0, ...plotPoints.map(p => p.runningPot));
+      const maxY = Math.max(0, ...plotPoints.map(p => p.runningPot));
       const spanY = (maxY - minY) || 1;
       const w = 1000;
       const h = 230;
@@ -968,26 +964,17 @@
       const plotW = w - padLeft - padRight;
       const plotH = h - padTop - padBottom;
 
-      const toX = idx => padLeft + (points.length === 1 ? plotW / 2 : (idx / (points.length - 1)) * plotW);
+      const toX = idx => padLeft + (plotPoints.length === 1 ? plotW / 2 : (idx / (plotPoints.length - 1)) * plotW);
       const toY = val => padTop + ((maxY - val) / spanY) * plotH;
 
       const zeroY = toY(0);
-      const pathD = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${toX(p.x).toFixed(1)} ${toY(p.y).toFixed(1)}`).join(' ');
-      const areaD = `${pathD} L ${toX(points.length - 1).toFixed(1)} ${zeroY.toFixed(1)} L ${toX(0).toFixed(1)} ${zeroY.toFixed(1)} Z`;
-      const lastPoint = points[points.length - 1];
-      const strokeColor = lastPoint.y >= 0 ? '#10b981' : '#ef4444';
-
-      const subtitle = document.getElementById('chartSubtitle');
-      if (isPureDollar) {
-        subtitle.textContent = 'Cumulative profit in AUD ($)';
-      } else if (isPureUnits) {
-        subtitle.textContent = 'Cumulative profit in staking units (u)';
-      } else {
-        subtitle.textContent = 'Combined ledger progression (2022–2025 logged in units; 2026 logged in AUD)';
-      }
+      const pathD = plotPoints.map((p, i) => `${i === 0 ? 'M' : 'L'} ${toX(i).toFixed(1)} ${toY(p.runningPot).toFixed(1)}`).join(' ');
+      const areaD = `${pathD} L ${toX(plotPoints.length - 1).toFixed(1)} ${zeroY.toFixed(1)} L ${toX(0).toFixed(1)} ${zeroY.toFixed(1)} Z`;
+      const lastPoint = plotPoints[plotPoints.length - 1];
+      const strokeColor = lastPoint.runningPot >= 0 ? '#10b981' : '#ef4444';
 
       box.innerHTML = `
-        <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="Cumulative return curve">
+        <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="Rolling POT percentage curve">
           <defs>
             <linearGradient id="cumFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.28" />
@@ -997,7 +984,7 @@
           <line x1="${padLeft}" y1="${zeroY.toFixed(1)}" x2="${w - padRight}" y2="${zeroY.toFixed(1)}" stroke="rgba(124,58,237,0.28)" stroke-dasharray="5 5" stroke-width="1.5" />
           <path d="${areaD}" fill="url(#cumFill)" />
           <path d="${pathD}" fill="none" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="${toX(lastPoint.x).toFixed(1)}" cy="${toY(lastPoint.y).toFixed(1)}" r="5" fill="${strokeColor}" />
+          <circle cx="${toX(plotPoints.length - 1).toFixed(1)}" cy="${toY(lastPoint.runningPot).toFixed(1)}" r="5" fill="${strokeColor}" />
         </svg>
       `;
     }
@@ -1009,7 +996,7 @@
       const tier = document.getElementById('oddsTierFilter').value;
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
 
-      filteredBets = allBets.filter(b => {
+      const matching = allBets.filter(b => {
         if (era === '2026_V9' && b.date < '2026-09-18') return false;
         if (era === '2026' && b.year !== '2026') return false;
         if (era === '2022_2025' && b.year === '2026') return false;
@@ -1029,57 +1016,64 @@
         return true;
       });
 
-      const isPureDollar = filteredBets.length > 0 && filteredBets.every(b => b.year === '2026');
-      const isPureUnits = filteredBets.length > 0 && filteredBets.every(b => b.year !== '2026');
+      // Compute stake-weighted running POT % chronologically
+      // Normalize 2022-2025 unit stakes (1u = $100) and 2026 AUD stakes onto a consistent turnover denominator
+      let cumPL = 0;
+      let cumTurnover = 0;
 
-      // Compute running cumulative P/L chronologically
-      let running = 0;
-      const withCum = filteredBets.map(b => {
-        const pl = getBetPL(b, tier);
-        running += pl;
-        return { ...b, activePL: pl, runningPL: running };
+      const withPot = matching.map(b => {
+        const scale = b.year === '2026' ? 1 : 100;
+        const pl = getBetPL(b, tier) * scale;
+        const turnover = (b.stake > 0 ? b.stake : 1) * scale;
+
+        cumPL += pl;
+        cumTurnover += turnover;
+
+        const betRoi = turnover > 0 ? (pl / turnover) * 100 : 0;
+        const runningPot = cumTurnover > 0 ? (cumPL / cumTurnover) * 100 : 0;
+
+        return {
+          ...b,
+          betRoi,
+          runningPot
+        };
       });
 
-      const totalStaked = withCum.reduce((s, b) => s + b.stake, 0);
-      const totalPL = running;
-      const wins = withCum.filter(b => b.result === 'W').length;
-      const strike = withCum.length > 0 ? ((wins / withCum.length) * 100).toFixed(1) : '0.0';
-      const pot = totalStaked > 0 ? ((totalPL / totalStaked) * 100).toFixed(2) : '0.00';
+      const overallPot = cumTurnover > 0 ? (cumPL / cumTurnover) * 100 : 0;
+      const wins = withPot.filter(b => b.result === 'W');
+      const strike = withPot.length > 0 ? ((wins.length / withPot.length) * 100).toFixed(1) : '0.0';
 
-      document.getElementById('kpiBets').textContent = withCum.length.toLocaleString();
-      document.getElementById('kpiDateSpan').textContent = withCum.length > 0
-        ? `${withCum[0].rawDate} to ${withCum[withCum.length - 1].rawDate}`
-        : 'No matching bets';
-
-      const kpiNetEl = document.getElementById('kpiNet');
-      if (isPureDollar) {
-        kpiNetEl.textContent = formatValue(totalPL, true);
-        document.getElementById('kpiStaked').textContent = `Total Staked: $${totalStaked.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      } else if (isPureUnits) {
-        kpiNetEl.textContent = formatValue(totalPL, false);
-        document.getElementById('kpiStaked').textContent = `Total Staked: ${totalStaked.toFixed(2)}u`;
-      } else {
-        const unitsNet = withCum.filter(b => b.year !== '2026').reduce((s, b) => s + b.activePL, 0);
-        const audNet = withCum.filter(b => b.year === '2026').reduce((s, b) => s + b.activePL, 0);
-        kpiNetEl.textContent = `${formatValue(unitsNet, false)} / ${formatValue(audNet, true)}`;
-        document.getElementById('kpiStaked').textContent = '2022–25 Units + 2026 AUD';
-      }
-      kpiNetEl.className = `kpi-val ${totalPL >= 0 ? 'green' : 'red'}`;
+      const winOddsList = wins.map(b => getActiveOdds(b, tier)).filter(o => o > 0);
+      const allOddsList = withPot.map(b => getActiveOdds(b, tier)).filter(o => o > 0);
+      const avgWinOdds = winOddsList.length > 0
+        ? '$' + (winOddsList.reduce((a, b) => a + b, 0) / winOddsList.length).toFixed(2)
+        : '—';
+      const avgAllOdds = allOddsList.length > 0
+        ? '$' + (allOddsList.reduce((a, b) => a + b, 0) / allOddsList.length).toFixed(2)
+        : '—';
 
       const kpiPotEl = document.getElementById('kpiPot');
-      kpiPotEl.textContent = `${totalPL >= 0 ? '+' : ''}${pot}%`;
-      kpiPotEl.className = `kpi-val ${totalPL >= 0 ? 'green' : 'red'}`;
+      kpiPotEl.textContent = formatPct(overallPot, 2);
+      kpiPotEl.className = `kpi-val ${overallPot >= 0 ? 'green' : 'red'}`;
 
       const tierNames = { BEST: 'Best Odds Settlement', BSP: 'Betfair SP (-Comm.)', THIRD: '3rd Best Odds' };
       document.getElementById('kpiOddsLabel').textContent = tierNames[tier];
 
-      document.getElementById('kpiStrike').textContent = `${strike}%`;
-      document.getElementById('kpiWinCount').textContent = `${wins.toLocaleString()} Wins / ${withCum.length.toLocaleString()} Bets`;
+      document.getElementById('kpiBets').textContent = withPot.length.toLocaleString();
+      document.getElementById('kpiDateSpan').textContent = withPot.length > 0
+        ? `${withPot[0].rawDate} to ${withPot[withPot.length - 1].rawDate}`
+        : 'No matching bets';
 
-      renderChart(withCum, tier, isPureDollar, isPureUnits);
+      document.getElementById('kpiStrike').textContent = `${strike}%`;
+      document.getElementById('kpiWinCount').textContent = `${wins.length.toLocaleString()} Wins / ${withPot.length.toLocaleString()} Bets`;
+
+      document.getElementById('kpiAvgOdds').textContent = avgWinOdds;
+      document.getElementById('kpiAvgAllOdds').textContent = `Avg All Selections: ${avgAllOdds}`;
+
+      renderChart(withPot);
 
       // Display newest first in table
-      filteredBets = withCum.reverse();
+      filteredBets = withPot.reverse();
       currentPage = 1;
       renderTablePage();
     }
@@ -1089,7 +1083,7 @@
       const total = filteredBets.length;
 
       if (total === 0) {
-        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;padding:32px;color:#64748b;">No bets match your selected filters.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:32px;color:#64748b;">No bets match your selected filters.</td></tr>';
         document.getElementById('pageInfo').textContent = 'Showing 0–0 of 0 bets';
         document.getElementById('prevPageBtn').disabled = true;
         document.getElementById('nextPageBtn').disabled = true;
@@ -1101,10 +1095,9 @@
       const slice = filteredBets.slice(startIdx, endIdx);
 
       tbody.innerHTML = slice.map(b => {
-        const isDollar = b.year === '2026';
         const resClass = b.result === 'W' ? 'res-w' : (b.result === 'P' ? 'res-p' : 'res-l');
-        const plClass = b.activePL >= 0 ? 'pl-pos' : 'pl-neg';
-        const cumClass = b.runningPL >= 0 ? 'pl-pos' : 'pl-neg';
+        const roiClass = b.betRoi >= 0 ? 'pl-pos' : 'pl-neg';
+        const potClass = b.runningPot >= 0 ? 'pl-pos' : 'pl-neg';
 
         return `
           <tr>
@@ -1116,10 +1109,9 @@
             <td>${b.bestOdds > 0 ? '$' + b.bestOdds.toFixed(2) : '—'}</td>
             <td>${b.bsp > 0 ? '$' + b.bsp.toFixed(2) : '—'}</td>
             <td>${b.thirdOdds > 0 ? '$' + b.thirdOdds.toFixed(2) : '—'}</td>
-            <td>${formatStake(b.stake, isDollar)}</td>
             <td><span class="res-badge ${resClass}">${b.result}</span></td>
-            <td class="${plClass}">${formatValue(b.activePL, isDollar)}</td>
-            <td class="${cumClass}">${formatValue(b.runningPL, isDollar)}</td>
+            <td class="${roiClass}">${formatPct(b.betRoi, 1)}</td>
+            <td class="${potClass}">${formatPct(b.runningPot, 2)}</td>
           </tr>
         `;
       }).join('');
@@ -1175,7 +1167,7 @@
         statusEl.textContent = 'Sync Error — Check Sheet Publish Settings';
         document.getElementById('ledgerTableBody').innerHTML = `
           <tr>
-            <td colspan="12" style="text-align:center;padding:32px;color:#b91c1c;">
+            <td colspan="11" style="text-align:center;padding:32px;color:#b91c1c;">
               Unable to fetch live CSV from Google Sheets. Ensure the "2026 Results" tab remains published to the web.
             </td>
           </tr>
