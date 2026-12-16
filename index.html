@@ -1,3 +1,15 @@
+
+
+
+
+Andrew Daye
+Plus
+
+
+index
+
+Export
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -95,7 +107,8 @@
       color: var(--text-muted-light);
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a.active {
       color: #ffffff;
     }
 
@@ -152,12 +165,31 @@
     }
 
     .hero-logo {
-      margin: 0 auto 26px;
-      max-width: 460px;
-      width: 90%;
+      margin: 0 auto 20px;
+      max-width: 560px;
+      width: 92%;
     }
 
     .hero-logo img {
+      margin: 0 auto;
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-sub-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      padding: 12px 24px;
+      border-radius: 16px;
+      margin: 0 auto 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      max-width: 340px;
+      width: 82%;
+    }
+
+    .hero-sub-logo img {
       margin: 0 auto;
       width: 100%;
       height: auto;
@@ -441,95 +473,6 @@
       color: var(--text-muted-light);
     }
 
-    .ledger-card {
-      background: var(--bg-dark-elevated);
-      border: 1px solid var(--border-dark);
-      border-radius: 22px;
-      padding: 28px;
-      margin-bottom: 26px;
-    }
-
-    .ledger-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-dark);
-      color: #cbd5e1;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn.active {
-      background: var(--accent-purple);
-      border-color: var(--accent-violet);
-      color: #ffffff;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-
-    th {
-      text-align: left;
-      padding: 12px 14px;
-      color: #94a3b8;
-      font-weight: 700;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      border-bottom: 1px solid var(--border-dark);
-    }
-
-    td {
-      padding: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      color: #e2e8f0;
-    }
-
-    .badge-win {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .badge-loss {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.06);
-      color: #94a3b8;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
     .tracker-cta {
       display: flex;
       flex-wrap: wrap;
@@ -539,7 +482,7 @@
       background: rgba(124, 58, 237, 0.14);
       border: 1px solid rgba(168, 85, 247, 0.35);
       border-radius: 16px;
-      padding: 20px 24px;
+      padding: 22px 26px;
     }
 
     /* Insights Teaser Section */
@@ -751,24 +694,42 @@
       line-height: 1.6;
     }
 
-    /* Social Channels Bar */
-    .social-section {
-      padding: 60px 0;
+    /* Contact Section */
+    .contact-section {
+      padding: 72px 0;
       background: var(--bg-dark);
       border-top: 1px solid var(--border-dark);
       text-align: center;
     }
 
-    .social-section h2 {
-      font-size: 1.65rem;
-      font-weight: 800;
+    .contact-card {
+      max-width: 760px;
+      margin: 0 auto 36px;
+      background: linear-gradient(160deg, #211740 0%, #150e2b 100%);
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    .contact-card h2 {
+      font-size: 1.95rem;
+      font-weight: 900;
       margin-bottom: 10px;
     }
 
-    .social-section p {
+    .contact-card p {
       color: var(--text-muted-light);
-      margin-bottom: 26px;
-      font-size: 0.98rem;
+      font-size: 1rem;
+      max-width: 580px;
+      margin: 0 auto 24px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
     }
 
     .social-grid {
@@ -923,7 +884,7 @@
       }
 
       .hero-logo {
-        max-width: 340px;
+        max-width: 380px;
       }
     }
   </style>
@@ -937,11 +898,12 @@
         <img src="Invest In The Chase.png" alt="Invest In The Chase Logo" />
       </a>
       <nav class="nav-links">
-        <a href="#service">The Service</a>
-        <a href="#results">Results</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="results.html">Results</a>
         <a href="insights.html">Insights</a>
-        <a href="#membership">Membership</a>
         <a href="faq.html">FAQ</a>
+        <a href="#membership">Membership</a>
+        <a href="#contact">Contact</a>
       </nav>
       <a href="#membership" class="btn-primary">Join Membership</a>
     </div>
@@ -953,6 +915,11 @@
       <div class="hero-logo">
         <img src="Invest In The Chase.png" alt="Invest In The Chase" />
       </div>
+      <div>
+        <div class="hero-sub-logo">
+          <img src="WA Greyhound Tipping Service.png" alt="WA Greyhound Tipping Service" />
+        </div>
+      </div>
       <div class="pill-badge">Established February 2022 &bull; WA Greyhound Specialists</div>
       <h1>Years of Form &amp; Video Study Across <span>Western Australian</span> Greyhound Racing</h1>
       <p>
@@ -960,7 +927,7 @@
       </p>
       <div class="hero-actions">
         <a href="#membership" class="btn-primary">Join for $99 AUD / Month</a>
-        <a href="#results" class="btn-secondary">View History of Results</a>
+        <a href="results.html" class="btn-secondary">View History of Results</a>
       </div>
 
       <div class="hero-stats">
@@ -969,7 +936,7 @@
           <div class="stat-lbl">Overall Verified POT</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val">976+</div>
+          <div class="stat-val">1,000+</div>
           <div class="stat-lbl">Tracked Selections</div>
         </div>
         <div class="stat-box">
@@ -1036,12 +1003,12 @@
     </div>
   </section>
 
-  <!-- History of Results Section -->
+  <!-- History of Results Summary Section -->
   <section id="results" class="results-section">
     <div class="container">
       <div class="section-header">
         <h2>Verified History of Results</h2>
-        <p>Every selection is recorded transparently by Profit on Turnover (POT) across Best Odds, 3rd Best Odds, and Betfair Starting Price (BSP).</p>
+        <p>Every selection since February 2022 is recorded transparently by Profit on Turnover (POT) across Best Odds, 3rd Best Odds, and Betfair Starting Price (BSP).</p>
       </div>
 
       <div class="history-grid">
@@ -1063,83 +1030,17 @@
         <div class="year-card highlight">
           <div class="year-label">2026 Upgraded Strategy</div>
           <div class="year-profit">+56% POT (2026)</div>
-          <div class="year-detail">11% overall POT across 1,000+ tracked selections since inception.</div>
-        </div>
-      </div>
-
-      <div class="ledger-card">
-        <div class="ledger-controls">
-          <div>
-            <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 4px;">Recent Race Ledger Sample</h3>
-            <p style="font-size: 0.86rem; color: #94a3b8;">Filter sample selections by Western Australian track (displayed by POT)</p>
-          </div>
-          <div class="filter-group" id="trackFilters">
-            <button class="filter-btn active" data-track="ALL">All Tracks</button>
-            <button class="filter-btn" data-track="Cannington">Cannington</button>
-            <button class="filter-btn" data-track="Mandurah">Mandurah</button>
-            <button class="filter-btn" data-track="Northam">Northam</button>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Track</th>
-                <th>Race &amp; Box</th>
-                <th>Analysis Note</th>
-                <th>Result</th>
-                <th>POT</th>
-              </tr>
-            </thead>
-            <tbody id="ledgerBody">
-              <tr data-track="Cannington">
-                <td><strong>Cannington</strong></td>
-                <td>R6 &bull; Box 1</td>
-                <td>Strong railer with fast first split on replay review</td>
-                <td><span class="badge-win">1st</span></td>
-                <td style="color: var(--success-green); font-weight: 700;">+240% POT</td>
-              </tr>
-              <tr data-track="Mandurah">
-                <td><strong>Mandurah</strong></td>
-                <td>R4 &bull; Box 8</td>
-                <td>Clean wide runner suited to outer draw over 400m</td>
-                <td><span class="badge-win">1st</span></td>
-                <td style="color: var(--success-green); font-weight: 700;">+185% POT</td>
-              </tr>
-              <tr data-track="Northam">
-                <td><strong>Northam</strong></td>
-                <td>R7 &bull; Box 2</td>
-                <td>Forgive last start check at first turn; class drop</td>
-                <td><span class="badge-win">1st</span></td>
-                <td style="color: var(--success-green); font-weight: 700;">+210% POT</td>
-              </tr>
-              <tr data-track="Cannington">
-                <td><strong>Cannington</strong></td>
-                <td>R9 &bull; Box 4</td>
-                <td>Market overlay based on sectional times</td>
-                <td><span class="badge-loss">2nd</span></td>
-                <td style="color: #94a3b8;">-100% POT</td>
-              </tr>
-              <tr data-track="Mandurah">
-                <td><strong>Mandurah</strong></td>
-                <td>R5 &bull; Box 3</td>
-                <td>Early pace edge confirmed via video replay</td>
-                <td><span class="badge-win">1st</span></td>
-                <td style="color: var(--success-green); font-weight: 700;">+165% POT</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="year-detail">+11% overall POT across 1,000+ tracked selections since inception.</div>
         </div>
       </div>
 
       <div class="tracker-cta">
         <div>
-          <strong style="display: block; font-size: 1.05rem; margin-bottom: 2px;">Independent POT &amp; Bet Ledger Verification</strong>
-          <span style="font-size: 0.9rem; color: var(--text-muted-light);">Inspect the complete 2026 live logged history on Bet Analytix.</span>
+          <strong style="display: block; font-size: 1.05rem; margin-bottom: 2px;">Complete POT Breakdown &amp; Monthly Ledger</strong>
+          <span style="font-size: 0.9rem; color: var(--text-muted-light);">Explore the full 2022 to 2026 seasonal POT comparison, Best Odds vs 3rd Best Odds vs BSP returns, and filterable race results.</span>
         </div>
-        <a href="https://app.bet-analytix.com/bankroll/1753219" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          Open Bet Analytix Ledger &rarr;
+        <a href="results.html" class="btn-primary">
+          View Full Results Page &rarr;
         </a>
       </div>
     </div>
@@ -1161,7 +1062,7 @@
     </div>
   </section>
 
-  <!-- Membership Section -->
+  <!-- Membership / Pricing Section -->
   <section id="membership" class="membership-section">
     <div class="container">
       <div class="section-header">
@@ -1222,7 +1123,7 @@
         <details class="faq-item">
           <summary>How can I verify that your track record is 100% transparent?</summary>
           <p>
-            Every single bet since our February 2022 launch (976+ selections) is logged publicly with POT results shown at Best Odds, 3rd Best Odds, and Betfair Starting Price, alongside our live Bet Analytix ledger.
+            Every single bet since our February 2022 launch (1,000+ selections) is logged publicly on our Results page with POT figures shown across Best Odds, 3rd Best Odds, and Betfair Starting Price.
           </p>
         </details>
 
@@ -1247,11 +1148,20 @@
     </div>
   </section>
 
-  <!-- Social Channels -->
-  <section id="socials" class="social-section">
+  <!-- Contact & Social Channels -->
+  <section id="contact" class="contact-section">
     <div class="container">
-      <h2>Follow Invest In The Chase</h2>
-      <p>Track daily insights, race replays, and monthly performance updates across all platforms.</p>
+      <div class="contact-card">
+        <div class="pill-badge" style="margin-bottom: 12px;">Get In Touch</div>
+        <h2>Contact Invest In The Chase</h2>
+        <p>
+          Have a question about memberships, staking, or the Western Australian Minimum Bet Law? Reach out directly by email or connect on social media. We respond to all inquiries within 24 hours.
+        </p>
+        <div class="contact-actions">
+          <a href="mailto:info@investinthechase.com" class="btn-primary">Email info@investinthechase.com</a>
+          <a href="faq.html" class="btn-secondary">Read Full FAQ</a>
+        </div>
+      </div>
 
       <div class="social-grid">
         <a href="https://x.com/investchase" target="_blank" rel="noopener noreferrer" class="social-pill">
@@ -1315,8 +1225,10 @@
 
       <div class="footer-links">
         <a href="index.html">Home</a>
+        <a href="results.html">Results</a>
         <a href="insights.html">Insights</a>
         <a href="faq.html">FAQ</a>
+        <a href="index.html#contact">Contact</a>
         <a href="legal.html#terms">Terms &amp; Conditions</a>
         <a href="legal.html#privacy">Privacy Policy</a>
         <a href="mailto:info@investinthechase.com">info@investinthechase.com</a>
@@ -1330,25 +1242,5 @@
     </div>
   </footer>
 
-  <script>
-    const filterButtons = document.querySelectorAll('#trackFilters .filter-btn');
-    const ledgerRows = document.querySelectorAll('#ledgerBody tr');
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const selected = btn.getAttribute('data-track');
-
-        ledgerRows.forEach(row => {
-          if (selected === 'ALL' || row.getAttribute('data-track') === selected) {
-            row.style.display = '';
-          } else {
-            row.style.display = 'none';
-          }
-        });
-      });
-    });
-  </script>
 </body>
 </html>
