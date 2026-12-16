@@ -1000,15 +1000,13 @@
                 <th>Odds</th>
                 <th>BSP</th>
                 <th>Result</th>
-                <th>Pos</th>
-                <th>Return (u)</th>
                 <th>Net P/L (u)</th>
                 <th>Running P/L (u)</th>
               </tr>
             </thead>
             <tbody id="ledgerBody">
               <tr>
-                <td colspan="13" style="text-align: center; padding: 28px; color: var(--text-muted-dark);">
+                <td colspan="11" style="text-align: center; padding: 28px; color: var(--text-muted-dark);">
                   Loading full 2022–present results ledger...
                 </td>
               </tr>
@@ -1094,8 +1092,8 @@
   <script>
     const SHEET_ID = '1Lq02aV3zycpuuzmTv1nqwW6tbfib8XAQoOR-pn52enw';
     const TAB_NAME = '2026 Results';
-    // Explicitly pass headers=1 so GViz does not treat multi-year rows as extra header rows
-    const GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(TAB_NAME)}`;
+    // Pass tq=select * and headers=2 (row 1 is summary banner, row 2 is column headers) so GViz returns all 2022–2026 rows
+    const GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=2&tq=${encodeURIComponent('select *')}&sheet=${encodeURIComponent(TAB_NAME)}`;
 
     let allRows = [];
     let filteredRows = [];
@@ -1124,7 +1122,6 @@
 
     function parseGvizDate(cell) {
       if (!cell) return '';
-      if (cell.f && /^\d{4}-\d{2}-\d{2}$/.test(cell.f.trim())) return cell.f.trim();
       if (typeof cell.v === 'string' && cell.v.startsWith('Date(')) {
         const parts = cell.v.slice(5, -1).split(',').map(Number);
         const yyyy = parts[0];
@@ -1132,8 +1129,16 @@
         const dd = String(parts[2]).padStart(2, '0');
         return `${yyyy}-${mm}-${dd}`;
       }
-      if (cell.f) return cell.f.trim();
-      return String(cell.v ?? '').trim();
+      const raw = String(cell.f ?? cell.v ?? '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+      const parsed = new Date(raw);
+      if (!Number.isNaN(parsed.getTime()) && /20\d{2}/.test(raw)) {
+        const yyyy = parsed.getFullYear();
+        const mm = String(parsed.getMonth() + 1).padStart(2, '0');
+        const dd = String(parsed.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+      return raw;
     }
 
     function normalizeUnitMetrics(rawReturn, rawPl, stake, result) {
@@ -1375,7 +1380,7 @@
 
       const tbody = document.getElementById('ledgerBody');
       tbody.innerHTML = slice.map((r) => {
-        const { odds, ret, pl } = getBenchmarkFields(r);
+        const { odds, pl } = getBenchmarkFields(r);
         const rugClass = [1,2,3,4,5,6,7,8].includes(Number(r.dog)) ? `rug-${r.dog}` : 'rug-2';
         const pillClass = r.result === 'W' ? 'badge-win' : r.result === 'L' ? 'badge-loss' : 'badge-pending';
         const plClass = pl > 0 ? 'pot-positive' : pl < 0 ? 'pot-negative' : '';
@@ -1392,8 +1397,6 @@
             <td>${fmtOdds(odds)}</td>
             <td>${fmtOdds(r.bsp)}</td>
             <td><span class="${pillClass}">${r.result || '—'}</span></td>
-            <td>${r.position || '—'}</td>
-            <td>${fmtUnits(ret)}</td>
             <td class="${plClass}">${fmtUnits(pl, true)}</td>
             <td class="${runClass}">${fmtUnits(r._runningPl, true)}</td>
           </tr>
@@ -1423,14 +1426,14 @@
     document.getElementById('nextPage').addEventListener('click', () => { currentPage++; renderTable(); });
 
     document.getElementById('exportCsvBtn').addEventListener('click', () => {
-      const headers = ['Date','Track','Race','Box','Selection','BetType','Odds','BSP','Result','Position','ReturnUnits','NetPLUnits','RunningPLUnits'];
+      const headers = ['Date','Track','Race','Box','Selection','BetType','Odds','BSP','Result','NetPLUnits','RunningPLUnits'];
       const lines = [headers.join(',')];
       filteredRows.forEach((r) => {
-        const { odds, ret, pl } = getBenchmarkFields(r);
+        const { odds, pl } = getBenchmarkFields(r);
         lines.push([
           r.date, r.track, r.race, r.dog, `"${r.selection.replace(/"/g, '""')}"`,
-          r.betType, odds ?? '', r.bsp ?? '', r.result, r.position,
-          ret !== null ? ret.toFixed(4) : '', pl !== null ? pl.toFixed(4) : '', r._runningPl.toFixed(4)
+          r.betType, odds ?? '', r.bsp ?? '', r.result,
+          pl !== null ? pl.toFixed(4) : '', r._runningPl.toFixed(4)
         ].join(','));
       });
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
