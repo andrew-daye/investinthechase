@@ -238,14 +238,14 @@
     details.faq-card {
       background: var(--bg-white);
       border: 1px solid var(--border-light);
-      border-radius: 18px;
-      padding: 22px 26px;
+      border-radius: 16px;
+      padding: 20px 24px;
       transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     details.faq-card[open] {
       border-color: rgba(124, 58, 237, 0.42);
-      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.08);
+      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.08);
     }
 
     details.faq-card summary {
@@ -255,6 +255,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
     }
 
     details.faq-card summary::-webkit-details-marker {
@@ -263,55 +266,41 @@
 
     .faq-q-left {
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
+      align-items: baseline;
+      gap: 12px;
     }
 
     .faq-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 34px;
-      height: 30px;
-      padding: 0 8px;
-      border-radius: 9px;
-      background: #ede9fe;
+      font-size: 0.8rem;
+      font-weight: 800;
       color: var(--accent-purple);
-      font-size: 0.82rem;
-      font-weight: 800;
+      background: #ede9fe;
+      padding: 2px 9px;
+      border-radius: 999px;
       flex-shrink: 0;
-      margin-top: 2px;
     }
 
-    .faq-q-text {
-      font-size: 1.06rem;
-      font-weight: 800;
-      color: var(--text-dark);
-      line-height: 1.4;
-    }
-
-    .faq-plus {
-      font-size: 1.4rem;
+    .faq-toggle-icon {
+      font-size: 1.35rem;
       font-weight: 700;
       color: var(--accent-purple);
-      flex-shrink: 0;
       line-height: 1;
+      flex-shrink: 0;
     }
 
-    details.faq-card[open] .faq-plus {
+    details.faq-card[open] .faq-toggle-icon {
       transform: rotate(45deg);
     }
 
     .faq-answer {
-      margin-top: 16px;
-      padding-top: 16px;
-      padding-left: 48px;
-      border-top: 1px solid rgba(124, 58, 237, 0.12);
-      display: grid;
-      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(124, 58, 237, 0.14);
       font-size: 0.96rem;
       color: var(--text-muted-dark);
-      line-height: 1.68;
+      line-height: 1.65;
+      display: grid;
+      gap: 10px;
     }
 
     .faq-answer strong {
@@ -322,56 +311,6 @@
       padding-left: 20px;
       display: grid;
       gap: 6px;
-    }
-
-    .faq-answer a {
-      color: var(--accent-purple);
-      font-weight: 600;
-      text-decoration: underline;
-      word-break: break-word;
-    }
-
-    .faq-quote {
-      background: #faf8ff;
-      border-left: 4px solid var(--accent-purple);
-      padding: 12px 16px;
-      border-radius: 0 10px 10px 0;
-      color: #3b0764;
-      font-style: italic;
-    }
-
-    .faq-code-box {
-      background: #f8fafc;
-      border: 1px solid rgba(124, 58, 237, 0.18);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-      color: var(--text-dark);
-    }
-
-    .faq-cta-banner {
-      margin-top: 40px;
-      background: linear-gradient(135deg, #17102e 0%, #241944 100%);
-      border: 1px solid rgba(168, 85, 247, 0.4);
-      border-radius: 22px;
-      padding: 32px 36px;
-      color: var(--text-light);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .faq-cta-banner h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .faq-cta-banner p {
-      color: var(--text-muted-light);
-      font-size: 0.95rem;
     }
 
     /* Footer */
@@ -468,17 +407,9 @@
       color: #94a3b8;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
       .nav-links {
         display: none;
-      }
-
-      .faq-answer {
-        padding-left: 0;
-      }
-
-      details.faq-card {
-        padding: 18px 20px;
       }
     }
   </style>
@@ -492,11 +423,12 @@
         <img src="Invest In The Chase.png" alt="Invest In The Chase Logo" />
       </a>
       <nav class="nav-links">
-        <a href="index.html#service">The Service</a>
-        <a href="index.html#results">Results</a>
+        <a href="index.html">Home</a>
+        <a href="results.html">Results</a>
         <a href="insights.html">Insights</a>
-        <a href="index.html#membership">Membership</a>
         <a href="faq.html" class="active">FAQ</a>
+        <a href="index.html#membership">Membership</a>
+        <a href="index.html#contact">Contact</a>
       </nav>
       <a href="index.html#membership" class="btn-primary">Join Membership</a>
     </div>
@@ -505,10 +437,10 @@
   <!-- Page Hero -->
   <section class="page-hero">
     <div class="container">
-      <div class="pill-badge">Tipping Service &bull; Complete Knowledge Base</div>
+      <div class="pill-badge">Complete Service &amp; Wagering Guide</div>
       <h1>Frequently Asked <span>Questions</span></h1>
       <p>
-        Please read through the FAQ below for detailed information regarding the service, WA Minimum Bet Law, staking, Betfair Starting Price, and Profit on Turnover (POT).
+        Everything you need to know about our Western Australian greyhound selections, Minimum Bet Law rights, staking approach, and Profit on Turnover (POT%) tracking.
       </p>
     </div>
   </section>
@@ -516,223 +448,153 @@
   <!-- FAQ Content -->
   <section class="faq-page-section">
     <div class="container">
-
       <div class="faq-toolbar">
-        <input type="search" id="faqSearchInput" class="faq-search" placeholder="Search questions or keywords (e.g. Minimum Bet Law, BSP, POT, staking)..." aria-label="Search FAQs" />
+        <input type="search" id="faqSearch" class="faq-search" placeholder="Search questions (e.g. Minimum Bet Law, Betfair, staking, POT, refund)..." aria-label="Search FAQs" />
         <div class="toolbar-right">
-          <span class="faq-count-badge" id="faqCountBadge">19 Questions</span>
+          <span class="faq-count-badge" id="faqCount">19 Questions</span>
           <button type="button" class="expand-all-btn" id="toggleAllFaqs">Expand All</button>
         </div>
       </div>
 
       <div class="faq-full-list" id="faqList">
-
-        <!-- 01 -->
+        <!-- 1 -->
         <details class="faq-card" open>
           <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">01</span>
-              <span class="faq-q-text">If you claim to be a consistent winning bettor why do you need to have a tipping service?</span>
-            </div>
-            <span class="faq-plus">+</span>
+            <span class="faq-q-left"><span class="faq-num">01</span><span>How are Invest In The Chase selections chosen?</span></span>
+            <span class="faq-toggle-icon">+</span>
           </summary>
           <div class="faq-answer">
             <p>
-              I have been a consistent winning bettor on the greyhounds for the past 10 years and yes in the past it has been difficult for me to get on with bet size restrictions and needing to have multiple accounts with various bookmakers.
-            </p>
-            <p>
-              However, now with the introduction of the minimum bet law for West Australian greyhound markets, I am able to get set for my desired stakes over my various accounts, and I have found there is still meat on the bone to say, for others to bet as well. As I find there is still value in the market at the current odds, why not offer my selections which I deem to be profitable in the long run to other individuals and help them make money betting on the greyhounds and in the process teach them that with correct discipline and staking, betting on the greyhounds is an extremely profitable long term investment if done correctly.
+              Every selection is built on over 10 years of studying Western Australian greyhound racing across Cannington, Mandurah, and Northam. We combine detailed race replay video analysis with a proprietary sectional timing database to identify genuine market overlays where a greyhound's true winning probability exceeds the available odds.
             </p>
           </div>
         </details>
 
-        <!-- 02 -->
+        <!-- 2 -->
         <details class="faq-card">
           <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">02</span>
-              <span class="faq-q-text">I have been scammed by other tipping services in the past. How can I trust that this service is legitimate?</span>
-            </div>
-            <span class="faq-plus">+</span>
+            <span class="faq-q-left"><span class="faq-num">02</span><span>Which tracks and race types do you cover?</span></span>
+            <span class="faq-toggle-icon">+</span>
           </summary>
           <div class="faq-answer">
             <p>
-              I would say the vast majority of tipping services out there are scams, especially all the ones on X and Instagram, just posting their winning betting slips and showing no transparency and history of bets and results. So how are we different?
+              We specialise exclusively in Western Australian greyhound racing at <strong>Cannington</strong>, <strong>Mandurah</strong>, and <strong>Northam</strong>. Following our 2025 full sample audit, selections focus predominantly on straight Win markets in established graded races (Races 5 to 12) where runners have reliable form and video replay history.
+            </p>
+          </div>
+        </details>
+
+        <!-- 3 -->
+        <details class="faq-card">
+          <summary>
+            <span class="faq-q-left"><span class="faq-num">03</span><span>What is the Western Australian Minimum Bet Law?</span></span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Introduced on 19 November 2021 by Racing and Wagering Western Australia (RWWA), the WA Minimum Bet Law requires all licensed Australian bookmakers to accept fixed odds Win bets on WA greyhound races up to a minimum bookmaker liability:
             </p>
             <ul>
-              <li><strong>Transparency:</strong> This service is 100% transparent with history of all bets and results shown on our website.</li>
-              <li><strong>Sample Size of Bets:</strong> I have been profitable betting on the W.A greyhounds for close to 10 years now, and have started this service in February 2022. You are able to see the history and results of all the bets since inception of this service, which is currently close to 1000 bets.</li>
-              <li><strong>Positive Return Or Your Next Month is Free for your first 3 months:</strong> I trust my analysis and my results and therefore offer a guarantee on your subscription for your first 3 months. So for your first 3 months, if any month isn't profitable, your next month is free. This is our commitment to providing a legitimate and transparent service.</li>
+              <li><strong>Metropolitan meetings (Cannington):</strong> Bookmakers must lay you to win at least <strong>$750</strong>.</li>
+              <li><strong>Non Metropolitan meetings (Mandurah &amp; Northam):</strong> Bookmakers must lay you to win at least <strong>$500</strong>.</li>
             </ul>
+            <p>
+              These protections apply from <strong>9:00am WST</strong> on race day for day meetings, and from <strong>2:00pm WST</strong> on race day for twilight and night meetings.
+            </p>
           </div>
         </details>
 
-        <!-- 03 -->
+        <!-- 4 -->
         <details class="faq-card">
           <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">03</span>
-              <span class="faq-q-text">What is the minimum bet law?</span>
-            </div>
-            <span class="faq-plus">+</span>
+            <span class="faq-q-left"><span class="faq-num">04</span><span>Can I still get bets on if my bookmaker accounts are restricted or promo banned?</span></span>
+            <span class="faq-toggle-icon">+</span>
           </summary>
           <div class="faq-answer">
             <p>
-              All Australian bookmakers must abide by the minimum bet law for W.A Greyhound Markets. Therefore, even if your account is promo banned or stake limited on sports or other markets, they must accept your WIN bets on the W.A greyhound markets up to the following amounts.
+              Yes. Under the WA Minimum Bet Law, bookmakers cannot refuse your Win bet below the $750 Metro or $500 Non Metro liability thresholds simply because your account is restricted, promo banned, or flagged as a winning punter. If a corporate bookmaker fails to honour the minimum bet limit, you can lodge a formal breach complaint directly with RWWA.
             </p>
+          </div>
+        </details>
+
+        <!-- 5 -->
+        <details class="faq-card">
+          <summary>
+            <span class="faq-q-left"><span class="faq-num">05</span><span>When are selections sent out to members?</span></span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="faq-answer">
             <p>
-              The minimum bet law for West Australian Greyhounds kicked in from 19th of November 2021. For Western Australian Greyhound events, the following minimum bet level will be applicable, after 9.00am WST on race day for day meetings or after 2.00pm WST on race day where the first race of the meeting is 4.00pm WST or later:
+              Selections are sent ahead of race jump, timed alongside market liquidity and Minimum Bet Law windows (after 9:00am WST for day meetings and after 2:00pm WST for twilight/night meetings) so members can place bets smoothly across corporate bookmakers and Betfair.
+            </p>
+          </div>
+        </details>
+
+        <!-- 6 -->
+        <details class="faq-card">
+          <summary>
+            <span class="faq-q-left"><span class="faq-num">06</span><span>How are selections delivered?</span></span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Members receive instant notifications with the track, race number, box number, greyhound name, and rated minimum price so you know the exact price threshold required to maintain a positive edge.
+            </p>
+          </div>
+        </details>
+
+        <!-- 7 -->
+        <details class="faq-card">
+          <summary>
+            <span class="faq-q-left"><span class="faq-num">07</span><span>How many tips can I expect each week?</span></span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Quality always comes before volume. Over 1,000 selections have been issued since launching in February 2022, averaging roughly 4 to 6 high conviction selections per week across WA race meetings. We never force bets on weak cards.
+            </p>
+          </div>
+        </details>
+
+        <!-- 8 -->
+        <details class="faq-card">
+          <summary>
+            <span class="faq-q-left"><span class="faq-num">08</span><span>Why do you report results strictly in Profit on Turnover (POT%)?</span></span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Profit on Turnover (POT%) is the purest measure of wagering edge: <strong>(Net Profit &divide; Total Outlay) &times; 100</strong>. Unlike arbitrary unit claims or dollar totals, POT% allows any punter—regardless of bankroll size—to evaluate performance accurately and objectively.
+            </p>
+          </div>
+        </details>
+
+        <!-- 9 -->
+        <details class="faq-card">
+          <summary>
+            <span class="faq-q-left"><span class="faq-num">09</span><span>What is the difference between Best Odds, 3rd Best Odds, and Betfair SP (BSP)?</span></span>
+            <span class="faq-toggle-icon">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              To keep reporting completely transparent and realistic, we publish POT% across three execution benchmarks on our <a href="results.html" style="color: var(--accent-purple); text-decoration: underline;">Results page</a>:
             </p>
             <ul>
-              <li><strong>Metropolitan Greyhound Races:</strong> In any one Win bet: to lose $750</li>
-              <li><strong>Non Metropolitan Greyhound Races:</strong> In any one Win bet: to lose $500</li>
+              <li><strong>Best Odds:</strong> The top fixed odds price available among major Australian corporate bookmakers at the time of release.</li>
+              <li><strong>3rd Best Odds:</strong> A conservative benchmark reflecting members who hold fewer bookmaker accounts.</li>
+              <li><strong>Betfair Starting Price (BSP):</strong> Exchange starting price results calculated net of the 7% Betfair WA greyhound commission.</li>
             </ul>
-            <p>
-              If for any reason you are unable to get set for these amounts on your account, just contact your bookmaker and tell them to <em>"please ensure my account complies with the minimum bet law for greyhound markets in Western Australia."</em>
-            </p>
-          </div>
-        </details>
-
-        <!-- 04 -->
-        <details class="faq-card">
-          <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">04</span>
-              <span class="faq-q-text">What Staking Plan do you use?</span>
-            </div>
-            <span class="faq-plus">+</span>
-          </summary>
-          <div class="faq-answer">
-            <p>
-              Previously we used a unit staking plan, but there was too much confusion over time with members so to make it easier going forward for staking and for displaying results from the start of 2026 the service implemented a <strong>"Bet to Profit"</strong> staking plan with a max stake of half the target profit figure.
-            </p>
-            <p>
-              Your target bet to profit figure is whatever you are comfortable with for your bankroll, and the maximum stake on any runner is always half of that figure so we are not over staking on short odds selections (which analysis on my previous betting results shows produces a greater long term POT). If I provide multiple selections in the same race I will state whether to back both equally or the main selection plus a smaller saver.
-            </p>
-            <div class="faq-code-box">
-              <strong>Simple Stake Formula:</strong> Target Profit Figure &divide; (Odds &minus; 1)<br />
-              &bull; <strong>Example 1 (Greyhound priced at $4.40):</strong> 1 &divide; (4.4 &minus; 1) = 0.294 of your target profit figure (full target profit if it wins).<br />
-              &bull; <strong>Example 2 (Greyhound priced at $2.80):</strong> 1 &divide; (2.8 &minus; 1) = 0.556, which exceeds the 0.50 maximum cap, so your stake is capped at half your target profit figure.
-            </div>
-          </div>
-        </details>
-
-        <!-- 05 -->
-        <details class="faq-card">
-          <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">05</span>
-              <span class="faq-q-text">What time are the selections sent out and what are your usual bet types?</span>
-            </div>
-            <span class="faq-plus">+</span>
-          </summary>
-          <div class="faq-answer">
-            <p>
-              As the minimum bet law kicks in at 2pm normally, we will aim to send out tips between 2pm WST to 1 hour before the start of Race 1. Selections will either be Win, Place, Same Race Multi (SRM) or Lay bets. This could also include multiple Win bets on different runners in the same race.
-            </p>
-            <p>
-              For selections that I believe will drift in the market and there is no value in taking the current early prices at bookmakers, I will advise members to back it at BSP or Mid Tote (ideally half at BSP and half at Mid Tote to get the best average in the long term). This will allow everyone to be able to get on and not have to wait for closer to the start of the race, as the W.A races can run very late. Thus I will be assuming all members also have a Betfair account and know how to place bets at BSP. Any issues just send me a message.
-            </p>
-          </div>
-        </details>
-
-        <!-- 06 -->
-        <details class="faq-card">
-          <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">06</span>
-              <span class="faq-q-text">How will the selections be sent out?</span>
-            </div>
-            <span class="faq-plus">+</span>
-          </summary>
-          <div class="faq-answer">
-            <p>
-              You will be notified on a private Telegram chat and via email that a selection is released on the website. You can then view the tips by logging into your members portal on the website and clicking "Selections".
-            </p>
-            <div class="faq-code-box">
-              <strong>Selection Format:</strong><br />
-              Date<br />
-              Track Name &bull; Race Number # X &bull; Selection Name<br />
-              Bet Type &bull; Bet to Profit at a minimum price of $X.X<br />
-              Currently $X.X at the following bookmakers
-            </div>
-          </div>
-        </details>
-
-        <!-- 07 -->
-        <details class="faq-card">
-          <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">07</span>
-              <span class="faq-q-text">How many tips can I expect to receive on a given day?</span>
-            </div>
-            <span class="faq-plus">+</span>
-          </summary>
-          <div class="faq-answer">
-            <p>
-              As I only bet on one meeting for the day either Cannington, Mandurah or Northam, I usually only provide 1 to 3 selections which I believe are of value (+EV) under my analysis.
-            </p>
-          </div>
-        </details>
-
-        <!-- 08 -->
-        <details class="faq-card">
-          <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">08</span>
-              <span class="faq-q-text">How many days a week will selections be sent?</span>
-            </div>
-            <span class="faq-plus">+</span>
-          </summary>
-          <div class="faq-answer">
-            <p>
-              On average, selections will be sent out 3 to 4 days a week. There will be no strict minimum amount of days selections will be sent out, as I would prefer to only send out selections that I am strongly confident in that are +EV bets at the given odds. If there is nothing I like for the day no selections will be sent.
-            </p>
-          </div>
-        </details>
-
-        <!-- 09 -->
-        <details class="faq-card">
-          <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">09</span>
-              <span class="faq-q-text">How quick on average does the best odds shorten after your selection is sent out to members?</span>
-            </div>
-            <span class="faq-plus">+</span>
-          </summary>
-          <div class="faq-answer">
-            <p>
-              This is a common question asked by people interested in joining the service and it pretty much varies every time. Sometimes the odds can shorten within like 5 min after odds are sent out and at other times the odds don't move for hours and may even drift out. This is a factor I am unable to control, as it all depends on how much members are betting, what time they are betting, what bookmakers they are betting with and if their accounts are flagged or not which would alert traders.
-            </p>
-            <p>
-              I am aware that of course the odds will generally shorten on my selections hence I display the results of this service by POT at Best Odds, 3rd Best Odds and at Betfair Starting Price. Previously I sent out tips directly through Telegram, however I soon noticed that the chat was connected to automated betting software by some members, which allowed them to bet instantly once selections were sent out. Therefore, now tips are only viewable through the secure members portal after a CAPTCHA is completed to stop automated bots and give all members a fair chance to secure the best odds.
-            </p>
-            <p>
-              With all selections I advise the minimum price you should bet the selection at, so even if you miss the best price I would advise you still place the bet if it is over the minimum price I stated in the email. If you miss the price totally and the selection firms under the minimum price I recommend you wait later closer to the jump, as usually when a bookmaker heavily firms the price early, the market percentage on the race is up in the 140% range which is not sustainable as they are hoping people continue to bet into that market and the selection at the reduced odds. When the race gets closer the bookmakers market will return to the average 120% range and the odds on the selection should drift out again. Don't panic and back "Unders" thinking you missed the price. Also, pay close attention to the Betfair Starting Price (BSP) as this is also a viable betting option and as you can see from the results page backing the selections via BSP is profitable as well. The price I provide with my selection is the minimum price I recommend you stake it at. So if you miss the price and the selection no longer drifts out I recommend you don't bet at the reduced odds as the selection is no longer value.
-            </p>
           </div>
         </details>
 
         <!-- 10 -->
         <details class="faq-card">
           <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">10</span>
-              <span class="faq-q-text">Can you explain how you display your results?</span>
-            </div>
-            <span class="faq-plus">+</span>
+            <span class="faq-q-left"><span class="faq-num">10</span><span>What is the historical strike rate and average odds of selections?</span></span>
+            <span class="faq-toggle-icon">+</span>
           </summary>
           <div class="faq-answer">
             <p>
-              Results are updated in the results section of the website and displayed strictly as <strong>Profit on Turnover (POT%)</strong> across 3 categories:
-            </p>
-            <ul>
-              <li><strong>Best Odds (Blue columns):</strong> POT% results from the best price offered by Australian wagering operators at the time the tips are sent out.</li>
-              <li><strong>Betfair Starting Price (Green column):</strong> POT% results from the Betfair starting price (adjusted to take into account the 7% commission applied; W.A greyhounds commission increased from 6% to 7% as of March 1st 2022).</li>
-              <li><strong>3rd Best Odds (Red column):</strong> POT% results from the 3rd best price offered by Australian wagering operators at the time the tips are sent out.</li>
-            </ul>
-            <p>
-              Displaying the corresponding POT% for each category lets you clearly see the importance of getting the best price and how it affects your long term returns. On the results sheet we also demonstrate proportional bank management (increasing your stake size by 10% as your bank increases by 10%, and decreasing by 10% if your bank decreases by 10%) to show the power of compounding while protecting against variance.
+              Across more than 1,000 tracked selections since February 2022, the historical strike rate sits at approximately <strong>33%</strong> (around 1 in 3 winners), generating <strong>+11% overall POT</strong> (and <strong>+56% POT</strong> under the upgraded 2026 strategy).
             </p>
           </div>
         </details>
@@ -740,18 +602,12 @@
         <!-- 11 -->
         <details class="faq-card">
           <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">11</span>
-              <span class="faq-q-text">Why do you bet only on W.A tracks?</span>
-            </div>
-            <span class="faq-plus">+</span>
+            <span class="faq-q-left"><span class="faq-num">11</span><span>What staking method do you recommend?</span></span>
+            <span class="faq-toggle-icon">+</span>
           </summary>
           <div class="faq-answer">
             <p>
-              Born and raised in Perth W.A I have frequently visited the Cannington and Mandurah tracks and as I took betting more seriously I have created a database on all runners in W.A, focusing not only time specific data but also the greyhounds running styles and intricacies noticed in replays or whilst on track.
-            </p>
-            <p>
-              Understanding and processing all this data I am able to map the race and in turn identify value runners in the market. It all comes down to time as it can be a full day's work going over a meeting thoroughly, analysing the data, assessing track variations, watching video replays, etc. I have honed my skills at the W.A meetings and it has proven to be successful over the many years hence why I continue to stick to the W.A tracks. If I had more time in the day, yes I would expand to other tracks as well, but for now the W.A tracks have been treating me well.
+              We recommend flat or proportional staking based on <strong>1% of a dedicated betting bank</strong> per selection. If your dedicated bank grows by 10%, adjust your stake size upward to 1% of the new balance; if your bank dips by 10% during normal variance, scale stakes down proportionally.
             </p>
           </div>
         </details>
@@ -759,23 +615,12 @@
         <!-- 12 -->
         <details class="faq-card">
           <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">12</span>
-              <span class="faq-q-text">How do you deal with losing streaks?</span>
-            </div>
-            <span class="faq-plus">+</span>
+            <span class="faq-q-left"><span class="faq-num">12</span><span>How should I handle losing runs and variance?</span></span>
+            <span class="faq-toggle-icon">+</span>
           </summary>
           <div class="faq-answer">
             <p>
-              Please remember to gamble responsibly and bet within your limits. You need to ensure you bet with money you can afford to risk as although I am confident in my selections everyone will have losing periods over time. Variance is a factor in gambling and it is how you manage this variance and losing periods which determines your success.
-            </p>
-            <p>
-              The main thing is stick with the staking plan. Set a dedicated betting bank which you manage, keep track of your bets, and scale your stakes proportionally to your bank (increasing by 10% when your bank grows by 10%, and reducing by 10% if your bank decreases by 10%). By keeping your stake size in proportion to your bank, it allows you to stay in the game and ride out any periods of variance and losing streaks which may occur. I am confident in my selections and know that over time we will ride out these periods and from there recover losses and grow our banks to new highs.
-            </p>
-            <p>
-              Recommended reading on winning and losing cycles and winning expectations:<br />
-              &bull; <a href="https://www.betfair.com.au/hub/education/racing-strategy/winning-and-losing-cycles/" target="_blank" rel="noopener noreferrer">Betfair Hub: Winning and Losing Cycles</a><br />
-              &bull; <a href="https://www.betfair.com.au/hub/education/racing-strategy/winning-expectations/" target="_blank" rel="noopener noreferrer">Betfair Hub: Winning Expectations</a>
+              At a ~33% strike rate, losing streaks of 6 to 10 bets are a normal statistical part of greyhound racing. Maintaining a dedicated betting bank, never chasing losses, and taking at least our rated minimum price ensures you remain positioned for profitable upswings.
             </p>
           </div>
         </details>
@@ -783,15 +628,12 @@
         <!-- 13 -->
         <details class="faq-card">
           <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">13</span>
-              <span class="faq-q-text">If I live outside of Australia am I still able to bet and be a part of the service?</span>
-            </div>
-            <span class="faq-plus">+</span>
+            <span class="faq-q-left"><span class="faq-num">13</span><span>Can I use Betfair instead of corporate bookmakers?</span></span>
+            <span class="faq-toggle-icon">+</span>
           </summary>
           <div class="faq-answer">
             <p>
-              Yes, anyone can invest on the selections provided given that your bookmaker (betting service provider) allows you to bet on the Australian greyhound markets. The tracks we bet in are Cannington, Mandurah and Northam based in Western Australia. Having a Betfair account will also allow you to get involved, as you can see from our results that betting the selections at the Betfair Starting Price (BSP) also provides great long term POT results.
+              Yes. Many members use a combination of corporate bookmakers (taking advantage of Best Tote / Top Fluctuation or fixed odds under the Minimum Bet Law) and Betfair Exchange (taking Best Tote / SP or matching liquidity ahead of jump). Our Results page tracks BSP performance after commission so you can see exchange returns clearly.
             </p>
           </div>
         </details>
@@ -799,15 +641,12 @@
         <!-- 14 -->
         <details class="faq-card">
           <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">14</span>
-              <span class="faq-q-text">Can I cancel my subscription at any time?</span>
-            </div>
-            <span class="faq-plus">+</span>
+            <span class="faq-q-left"><span class="faq-num">14</span><span>What happens if a selection is scratched or there are late deductions?</span></span>
+            <span class="faq-toggle-icon">+</span>
           </summary>
           <div class="faq-answer">
             <p>
-              Yes, you can cancel your subscription at any time. Your payment auto renews every month up until you cancel your subscription. If you choose to cancel your subscription you will still continue to receive tips up until the date you have paid for. It is the customer's responsibility to cancel their subscription if they choose no longer to be a member, which you can do anytime via your Stripe billing portal or by emailing <a href="mailto:info@investinthechase.com">info@investinthechase.com</a>.
+              If a selected greyhound is scratched, the bet is voided and removed from POT calculations. If another runner in the race is scratched after release, official bookmaker/Betfair scratching deductions apply to the recorded dividend so our POT figures stay 100% accurate.
             </p>
           </div>
         </details>
@@ -815,43 +654,25 @@
         <!-- 15 -->
         <details class="faq-card">
           <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">15</span>
-              <span class="faq-q-text">What "Winning Expectations" can I expect from this service?</span>
-            </div>
-            <span class="faq-plus">+</span>
+            <span class="faq-q-left"><span class="faq-num">15</span><span>How much does membership cost?</span></span>
+            <span class="faq-toggle-icon">+</span>
           </summary>
           <div class="faq-answer">
             <p>
-              Before joining this service make sure you understand and are aware of winning expectations in being a profitable punter. Don't expect I have the magic 8 ball and every bet I send out will be a winner. I have had past members cancel their subscription after a couple days of non profitable tips and send me messages calling us a scam and "How can you even charge for these tips" and even as absurd as "I can win money more easily going to the casino." Or even after a couple of non profitable months, messaging me asking what happened and if I have changed anything in my analysis.
+              Full membership is <strong>$99 AUD per month</strong>, giving you access to every WA greyhound selection across Cannington, Mandurah, and Northam.
             </p>
-            <p>
-              The fact is, not every bet is a winner and I know not every month will be profitable. But I still offer the "Positive Return Or Next Month Free Guarantee" to illustrate the legitimacy of this service. I trust my analysis and my results which are there for everyone to see and I know I will be profitable in the long term. Being profitable in this space of greyhound betting is a long term investment. Yes, you have periods of downturn due to negative variance, and we don't hide any of those bad runs by displaying all our results. But in the long term, I know I have a proven edge over the market and you need to trust the process, and the profit will be there in the long term.
-            </p>
-            <p>
-              My "Win Strike Rate" on selections is usually in the 30% to 35% range and given the average odds on selections is in the $4.20 range a healthy POT is made in the long term.
-            </p>
-            <div class="faq-quote">
-              "Do I really want to be a punter (and join this service)? In my opinion there's no more challenging or satisfying intellectual and psychological pursuit. But answering 'yes' to that question means accepting the nature of the game. You need to have persistence and determination to work through inevitable losing runs and the wisdom to put big winning runs in perspective. If you can do that, then any goal you set for yourself as a punter is achievable." &mdash; Daniel O'Sullivan
-            </div>
           </div>
         </details>
 
         <!-- 16 -->
         <details class="faq-card">
           <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">16</span>
-              <span class="faq-q-text">What is value (+EV or overs) bets?</span>
-            </div>
-            <span class="faq-plus">+</span>
+            <span class="faq-q-left"><span class="faq-num">16</span><span>How does the "Profit Or The Next Month Is Free" guarantee work?</span></span>
+            <span class="faq-toggle-icon">+</span>
           </summary>
           <div class="faq-answer">
             <p>
-              The odds in a greyhound race is just the probability assessed by the bookmaker of the dog's chances in winning the race. A greyhound at $3.00 is assessed by the bookmaker as a 1/3 (33%) chance of winning the race. Under my analysis if I assess the dog to be a 50% chance (true odds of $2.00), this is a value (+EV) bet.
-            </p>
-            <p>
-              The Betfair starting price (BSP) gives a good representation of the winning chance of each dog in the race, as all punters have had their chance to bet with all factors taken into account. However, this should not be the sole factor in determining if you have a value bet, as I believe in certain situations there are aspects which are over bet by the general public creating value in other areas of the market. In general though if the odds you backed your selection at is greater than the BSP, you have a value (+EV) bet and in the long term you have a winning selection method.
+              New subscribers are covered across their first <strong>3 months</strong> of membership. If our official recorded selections finish with a negative POT% for a given billing month, your following month of membership is credited completely free of charge.
             </p>
           </div>
         </details>
@@ -859,17 +680,12 @@
         <!-- 17 -->
         <details class="faq-card">
           <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">17</span>
-              <span class="faq-q-text">Should I keep a history of my bets?</span>
-            </div>
-            <span class="faq-plus">+</span>
+            <span class="faq-q-left"><span class="faq-num">17</span><span>How do I cancel or manage my subscription?</span></span>
+            <span class="faq-toggle-icon">+</span>
           </summary>
           <div class="faq-answer">
             <p>
-              I recommend all members keep a track of all their bets in a spreadsheet so you can monitor your own actual POT% and closing line value against BSP. I highly recommend using the free betting tracker templates available here:<br />
-              &bull; <a href="https://www.aussportsbetting.com/tools/betting-tracker-excel-worksheet/" target="_blank" rel="noopener noreferrer">AusSportsBetting Excel Betting Tracker Worksheet</a><br />
-              &bull; <a href="https://www.aussportsbetting.com/tools/google-sheets-betting-tracker/" target="_blank" rel="noopener noreferrer">AusSportsBetting Google Sheets Betting Tracker</a>
+              There are no lock in contracts. All payments are processed securely via Stripe, and you can cancel or update your subscription anytime with a single click prior to your next monthly renewal date, or email <a href="mailto:info@investinthechase.com" style="color: var(--accent-purple); text-decoration: underline;">info@investinthechase.com</a> for immediate assistance.
             </p>
           </div>
         </details>
@@ -877,21 +693,12 @@
         <!-- 18 -->
         <details class="faq-card">
           <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">18</span>
-              <span class="faq-q-text">Can a winning bet be a bad bet?</span>
-            </div>
-            <span class="faq-plus">+</span>
+            <span class="faq-q-left"><span class="faq-num">18</span><span>Do you offer a free trial or sample insights?</span></span>
+            <span class="faq-toggle-icon">+</span>
           </summary>
           <div class="faq-answer">
             <p>
-              Yes, a winning bet can be a bad bet and a losing bet can be a good bet. Say you like a dog that opens at $4.00 with the bookies and you see it get backed into $2.20. You notice this market movement and also like the dog to win the race, so you then back it at $2.20. Before the jump as the bookmakers' market percentages come down the odds move out to $2.80 and it Betfair SPs at $3.00. The dog easily wins the race and you pocket the return. In the long run backing selections in this manner will lead to overall negative POT. You backed the dog at unders, at $2.20 when its true value was at $3.00 (the Betfair SP). If you had noticed the value early when the dog was at $4.00 and backed it, that would have been a good bet, as you achieved a +EV value bet since its true odds were $3.00.
-            </p>
-            <p>
-              The same can be said the other way around. If you notice a dog to be of value at $2.50 with the bookies, you back it at $2.50 and before jump it gets smashed across the board into around $1.80 with the bookies and Betfair SPs at $1.85. It then loses and gets pipped on the line. Even though you lost the bet, this was a good bet, as you achieved an overs (+EV) bet, and if you continue to make these bets in the long term you will generate a positive POT.
-            </p>
-            <p>
-              Note that the Betfair SP price is Betfair's market close to 100%, and when taking BSP you also factor in the 7% commission for W.A greyhounds, so beating or matching the commission adjusted BSP is a reliable benchmark that you are making long term profitable bets.
+              You can review our full <a href="results.html" style="color: var(--accent-purple); text-decoration: underline;">Results history</a> and read all 10 seasonal audits and strategy articles on our <a href="insights.html" style="color: var(--accent-purple); text-decoration: underline;">Insights page</a> before joining, with new members protected by our 3 month Profit Or The Next Month Is Free guarantee.
             </p>
           </div>
         </details>
@@ -899,40 +706,16 @@
         <!-- 19 -->
         <details class="faq-card">
           <summary>
-            <div class="faq-q-left">
-              <span class="faq-num">19</span>
-              <span class="faq-q-text">What is Profit on Turnover (POT)?</span>
-            </div>
-            <span class="faq-plus">+</span>
+            <span class="faq-q-left"><span class="faq-num">19</span><span>How can I contact Invest In The Chase with other questions?</span></span>
+            <span class="faq-toggle-icon">+</span>
           </summary>
           <div class="faq-answer">
             <p>
-              <strong>POT (Profit on Turnover)</strong> is your net profit divided by the total amount staked (turned over), expressed as a percentage:
-            </p>
-            <div class="faq-code-box">
-              <strong>POT Formula:</strong> (Net Profit &divide; Total Outlay / Turnover) &times; 100 = POT%<br />
-              <em>Example:</em> If your total turnover across a season is 100 units of outlay and your net profit is +10 units, your POT is (10 &divide; 100) &times; 100 = <strong>+10% POT</strong>.
-            </div>
-            <p>
-              For a more detailed breakdown of why POT is the clearest measure of long term wagering performance, read this guide:<br />
-              &bull; <a href="https://insights.footballadvisor.net/2020/03/04/betting-strategy/is-profit-on-turnover-pot-key-to-successful-betting/" target="_blank" rel="noopener noreferrer">Is Profit on Turnover (POT) Key to Successful Betting?</a>
+              Email us anytime at <a href="mailto:info@investinthechase.com" style="color: var(--accent-purple); text-decoration: underline;">info@investinthechase.com</a> or message us via X (<a href="https://x.com/investchase" target="_blank" rel="noopener noreferrer" style="color: var(--accent-purple); text-decoration: underline;">@investchase</a>), Instagram, or Facebook. We reply to all messages within 24 hours.
             </p>
           </div>
         </details>
-
       </div>
-
-      <div class="faq-cta-banner">
-        <div>
-          <h2>Still Have a Question?</h2>
-          <p>Reach out anytime and we respond to all enquiries within 24 hours.</p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-          <a href="mailto:info@investinthechase.com" class="btn-primary">Email info@investinthechase.com</a>
-          <a href="index.html#membership" class="btn-primary" style="background: rgba(255,255,255,0.12); box-shadow: none;">View Membership</a>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -969,8 +752,10 @@
 
       <div class="footer-links">
         <a href="index.html">Home</a>
+        <a href="results.html">Results</a>
         <a href="insights.html">Insights</a>
         <a href="faq.html">FAQ</a>
+        <a href="index.html#contact">Contact</a>
         <a href="legal.html#terms">Terms &amp; Conditions</a>
         <a href="legal.html#privacy">Privacy Policy</a>
         <a href="mailto:info@investinthechase.com">info@investinthechase.com</a>
@@ -985,40 +770,38 @@
   </footer>
 
   <script>
-    const toggleAllBtn = document.getElementById('toggleAllFaqs');
+    const faqSearch = document.getElementById('faqSearch');
     const faqCards = document.querySelectorAll('#faqList details.faq-card');
-    const searchInput = document.getElementById('faqSearchInput');
-    const countBadge = document.getElementById('faqCountBadge');
-    let allExpanded = false;
+    const faqCount = document.getElementById('faqCount');
+    const toggleAllFaqs = document.getElementById('toggleAllFaqs');
+    let faqsExpanded = false;
 
-    toggleAllBtn.addEventListener('click', () => {
-      allExpanded = !allExpanded;
-      faqCards.forEach(card => {
-        if (card.style.display !== 'none') {
-          card.open = allExpanded;
-        }
-      });
-      toggleAllBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
-    });
-
-    searchInput.addEventListener('input', () => {
-      const term = searchInput.value.trim().toLowerCase();
-      let visibleCount = 0;
+    faqSearch.addEventListener('input', () => {
+      const term = faqSearch.value.trim().toLowerCase();
+      let visible = 0;
 
       faqCards.forEach(card => {
         const text = card.textContent.toLowerCase();
         if (!term || text.includes(term)) {
           card.style.display = '';
-          visibleCount++;
-          if (term) card.open = true;
+          visible++;
         } else {
           card.style.display = 'none';
         }
       });
 
-      countBadge.textContent = visibleCount === 1 ? '1 Question' : `${visibleCount} Questions`;
+      faqCount.textContent = `${visible} Question${visible === 1 ? '' : 's'}`;
+    });
+
+    toggleAllFaqs.addEventListener('click', () => {
+      faqsExpanded = !faqsExpanded;
+      faqCards.forEach(card => {
+        if (card.style.display !== 'none') {
+          card.open = faqsExpanded;
+        }
+      });
+      toggleAllFaqs.textContent = faqsExpanded ? 'Collapse All' : 'Expand All';
     });
   </script>
 </body>
 </html>
-
