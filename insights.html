@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Model Insights &amp; Track Analytics | Invest In The Chase</title>
-  <meta name="description" content="Track-by-track Profit on Turnover (POT) breakdown, box draw analytics, and quantitative greyhound modeling notes for Cannington, Mandurah, and Northam." />
+  <title>Insights &amp; Service Updates | Invest In The Chase</title>
+  <meta name="description" content="Seasonal audits, variance and bankroll management guides, and WA greyhound racing strategy updates from Invest In The Chase." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -25,7 +25,6 @@
       --border-dark: rgba(255, 255, 255, 0.12);
       --border-light: rgba(124, 58, 237, 0.18);
       --success-green: #10b981;
-      --danger-red: #ef4444;
     }
 
     * {
@@ -58,7 +57,7 @@
 
     .container {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -123,9 +122,9 @@
       box-shadow: 0 12px 30px rgba(168, 85, 247, 0.5);
     }
 
-    /* Hero */
+    /* Page Hero */
     .page-hero {
-      padding: 60px 0 54px;
+      padding: 64px 0 60px;
       background:
         radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.28), transparent 45%),
         radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.2), transparent 40%),
@@ -155,7 +154,7 @@
       font-weight: 900;
       line-height: 1.15;
       letter-spacing: -0.02em;
-      max-width: 820px;
+      max-width: 800px;
       margin: 0 auto 14px;
     }
 
@@ -166,127 +165,203 @@
     }
 
     .page-hero p {
-      font-size: 1.04rem;
+      font-size: 1.05rem;
       color: var(--text-muted-light);
-      max-width: 680px;
+      max-width: 660px;
       margin: 0 auto;
     }
 
-    /* Main Content */
-    .insights-body {
+    /* Insights Content Section */
+    .insights-section {
       background: var(--bg-light);
       color: var(--text-dark);
-      padding: 56px 0 80px;
+      padding: 72px 0 84px;
     }
 
-    .section-title {
-      font-size: 1.55rem;
-      font-weight: 900;
-      margin-bottom: 8px;
-    }
-
-    .section-sub {
-      font-size: 0.96rem;
-      color: var(--text-muted-dark);
-      margin-bottom: 24px;
-    }
-
-    /* Live Track Performance Cards */
-    .track-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-bottom: 44px;
-    }
-
-    .track-card {
+    .insights-featured {
       background: var(--bg-white);
       border: 1px solid var(--border-light);
-      border-radius: 22px;
-      padding: 26px;
-      box-shadow: 0 12px 32px rgba(15, 10, 30, 0.05);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 18px 44px rgba(15, 10, 30, 0.06);
+      margin-bottom: 36px;
     }
 
-    .track-name {
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-purple);
-      margin-bottom: 6px;
-    }
-
-    .track-pot {
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--success-green);
-      margin-bottom: 12px;
-    }
-
-    .track-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(124, 58, 237, 0.12);
-      font-size: 0.86rem;
-      color: var(--text-muted-dark);
-    }
-
-    .track-stats strong {
-      display: block;
-      color: var(--text-dark);
-      font-size: 0.98rem;
-    }
-
-    /* Articles / Research Notes */
-    .articles-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
-    .article-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: 0 12px 32px rgba(15, 10, 30, 0.05);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .article-tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #4c1d95;
+    .insights-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: #ede9fe;
-      padding: 4px 12px;
+      color: var(--accent-purple);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 13px;
       border-radius: 999px;
       margin-bottom: 14px;
     }
 
-    .article-card h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      line-height: 1.3;
+    .insights-featured h2 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 12px;
     }
 
-    .article-card p {
-      font-size: 0.95rem;
+    .insights-featured > p {
       color: var(--text-muted-dark);
-      margin-bottom: 16px;
+      font-size: 1.02rem;
+      max-width: 860px;
+      margin-bottom: 26px;
     }
 
-    .article-meta {
-      font-size: 0.8rem;
+    .insights-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .insight-pill-card {
+      background: #faf8ff;
+      border: 1px solid rgba(124, 58, 237, 0.16);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .insight-pill-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #4c1d95;
+      margin-bottom: 8px;
+    }
+
+    .insight-pill-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted-dark);
+      line-height: 1.55;
+    }
+
+    .archive-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .archive-header h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .archive-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .archive-badge {
+      font-size: 0.84rem;
       font-weight: 700;
-      color: #64748b;
+      color: var(--accent-purple);
+      background: #ede9fe;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .expand-all-btn {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent-purple);
+      border: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .insights-archive-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    details.article-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px 24px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    details.article-item[open] {
+      border-color: rgba(124, 58, 237, 0.4);
+      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.08);
+    }
+
+    details.article-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    details.article-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .article-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .article-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .article-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .article-toggle {
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #f3e8ff;
+      color: #4c1d95;
+      padding: 6px 14px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    details.article-item[open] .article-toggle {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .insight-body {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(124, 58, 237, 0.14);
+      display: grid;
+      gap: 12px;
+      font-size: 0.96rem;
+      color: var(--text-muted-dark);
+      line-height: 1.65;
+    }
+
+    .insight-body strong {
+      color: var(--text-dark);
     }
 
     /* Footer */
@@ -384,13 +459,23 @@
     }
 
     @media (max-width: 900px) {
-      .track-grid,
-      .articles-grid {
-        grid-template-columns: 1fr;
+      .insights-cards {
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .nav-links {
         display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .insights-cards {
+        grid-template-columns: 1fr;
+      }
+
+      details.article-item summary {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
   </style>
@@ -405,106 +490,247 @@
       </a>
       <nav class="nav-links">
         <a href="index.html#service">The Service</a>
-        <a href="results.html">Results</a>
+        <a href="index.html#results">Results</a>
         <a href="insights.html" class="active">Insights</a>
         <a href="index.html#membership">Membership</a>
-        <a href="index.html#faq">FAQ</a>
+        <a href="faq.html">FAQ</a>
       </nav>
       <a href="index.html#membership" class="btn-primary">Join Membership</a>
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- Page Hero -->
   <section class="page-hero">
     <div class="container">
-      <div class="pill-badge">Quantitative Research &amp; Track Analytics</div>
-      <h1>WA Greyhound <span>Model Insights</span></h1>
+      <div class="pill-badge">WA Greyhound Racing Analysis &amp; Updates</div>
+      <h1>Insights &amp; <span>Service Updates</span></h1>
       <p>
-        Live venue-by-venue Profit on Turnover (POT %) telemetry and analytical notes across Cannington, Mandurah, and Northam.
+        Every seasonal performance audit, bankroll and variance guide, and strategy update published since launching in February 2022.
       </p>
     </div>
   </section>
 
   <!-- Insights Content -->
-  <section class="insights-body">
+  <section class="insights-section">
     <div class="container">
-      <h2 class="section-title">Live Venue POT Breakdown</h2>
-      <p class="section-sub">Stake-weighted Profit on Turnover synced directly from our verified 2022–2026 ledger</p>
+      <div class="insights-featured">
+        <div class="insights-meta">Featured Report &bull; Published 27/01/26</div>
+        <h2>2025 Performance Review and Strategic Upgrades for 2026</h2>
+        <p>
+          Following four consecutive profitable years and 976 tracked selections (33% strike rate) through the end of 2025, we audited every bet by market type, race number, and box draw to isolate where our strongest edge lies for 2026.
+        </p>
 
-      <div class="track-grid" id="trackBreakdownGrid">
-        <div class="track-card">
-          <div class="track-name">Cannington</div>
-          <div class="track-pot">Loading...</div>
-          <div class="track-stats">
-            <div>Selections<strong>—</strong></div>
-            <div>Strike Rate<strong>—</strong></div>
+        <div class="insights-cards">
+          <div class="insight-pill-card">
+            <h3>1. Straight Win Focus</h3>
+            <p>
+              Focusing predominantly on straight Win markets where runner ratings and replay edges create clear price overlays and qualify under WA Minimum Bet Law protections.
+            </p>
           </div>
-        </div>
-        <div class="track-card">
-          <div class="track-name">Mandurah</div>
-          <div class="track-pot">Loading...</div>
-          <div class="track-stats">
-            <div>Selections<strong>—</strong></div>
-            <div>Strike Rate<strong>—</strong></div>
+          <div class="insight-pill-card">
+            <h3>2. Graded Races (Races 5 to 12)</h3>
+            <p>
+              Concentrating selections on established graded races (Races 5 to 12) where dogs have deep replay history, eliminating volatile early novice and maiden events.
+            </p>
           </div>
-        </div>
-        <div class="track-card">
-          <div class="track-name">Northam</div>
-          <div class="track-pot">Loading...</div>
-          <div class="track-stats">
-            <div>Selections<strong>—</strong></div>
-            <div>Strike Rate<strong>—</strong></div>
+          <div class="insight-pill-card">
+            <h3>3. Box Draw &amp; Track Tendencies</h3>
+            <p>
+              Capitalizing on high performing draws (such as Boxes 1 and 6) while applying stricter replay filters to runners drawn in tricky squeeze or wide boxes (Boxes 2, 7, and 8).
+            </p>
           </div>
         </div>
       </div>
 
-      <h2 class="section-title">Analytical Research Notes</h2>
-      <p class="section-sub">Core principles behind our Western Australian greyhound pricing engine</p>
+      <div class="archive-header">
+        <h2>Complete Insights Archive (2022 to 2026)</h2>
+        <div class="archive-actions">
+          <span class="archive-badge">10 Published Articles</span>
+          <button type="button" class="expand-all-btn" id="toggleAllArticles">Expand All</button>
+        </div>
+      </div>
 
-      <div class="articles-grid">
-        <article class="article-card">
-          <div>
-            <span class="article-tag">Track Geometry</span>
-            <h3>First-Turn Split Variance at Cannington vs. Mandurah</h3>
+      <div class="insights-archive-list" id="articlesList">
+        <!-- Article 1 -->
+        <details class="article-item" open>
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">27/01/26 &bull; Seasonal Audit</span>
+              <span class="article-title">2025 Performance Review and Strategic Upgrades for 2026</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
             <p>
-              Cannington's 520m start rewards clean early pace from inside draws when wide crashers line up in Boxes 4 through 6, whereas Mandurah's sweeping bend creates stronger mid-race momentum opportunities for swoopers.
+              <strong>Four Consecutive Profitable Years:</strong> Closing out 2025 brought our verified sample since February 2022 to 976 selections at a 33% strike rate, delivering +10.13% Best Odds POT across Cannington, Mandurah, and Northam.
+            </p>
+            <p>
+              <strong>Three Structural Upgrades for 2026:</strong> By segmenting historical POT, we identified three clear refinements for 2026: focusing exclusively on Win markets rather than low yield Place bets, targeting Races 5 through 12 where runners have established video replay profiles, and leaning into stronger box draw angles (particularly Boxes 1 and 6) while tightening filters on Boxes 2, 7, and 8.
             </p>
           </div>
-          <div class="article-meta">Model Calibration &bull; WA Circuits</div>
-        </article>
+        </details>
 
-        <article class="article-card">
-          <div>
-            <span class="article-tag">Staking &amp; Evaluation</span>
-            <h3>Why Profit on Turnover (POT %) Is the Gold Standard</h3>
+        <!-- Article 2 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">05/04/25 &bull; Bankroll &amp; Variance</span>
+              <span class="article-title">March 2025 results and information on variance and bank management</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
             <p>
-              Evaluating a tipping service in raw units or dollars distorts comparisons whenever staking scales evolve. Stake-weighted POT divides net profit by total outlay, preserving exact proportionality across confidence tiers and flat liability models.
+              <strong>Navigating Short Term Variance:</strong> Variance is an unavoidable part of greyhound wagering, even with a proven long term POT edge. How you manage losing cycles and protect your betting bank determines long term profitability.
+            </p>
+            <p>
+              <strong>Proportional 1% Bank Staking:</strong> Keep your base stake set at 1% of your dedicated betting bank. If your bank increases by 10%, adjust your stake size up to reflect 1% of the new total; if your bank decreases by 10% during a downswing, scale your stake size down proportionally so you stay in the game and ride out variance comfortably.
             </p>
           </div>
-          <div class="article-meta">Portfolio Analytics &bull; Risk Management</div>
-        </article>
+        </details>
 
-        <article class="article-card">
-          <div>
-            <span class="article-tag">Market Efficiency</span>
-            <h3>Model v9.0 &amp; Exchange Liquidity Dynamics</h3>
+        <!-- Article 3 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">21/01/25 &bull; Performance Update</span>
+              <span class="article-title">Great Start to 2025</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
             <p>
-              Introduced in September 2026, Model v9.0 sharpens short-priced market filtering and Betfair Exchange execution, focusing on selections where implied market probability diverges sharply from sectional speed distributions.
+              <strong>Strong Opening Month Across WA Tracks:</strong> Following three consecutive profitable years from 2022 through 2024, the 2025 season opened with immediate positive POT momentum across Cannington and Mandurah meetings.
+            </p>
+            <p>
+              <strong>Disciplined Price Selection:</strong> Continuing to pass on under priced favourites and wait for genuine overlays confirmed by race replay video study allowed members to capture strong early year POT across both corporate bookmakers and Betfair Starting Price.
             </p>
           </div>
-          <div class="article-meta">Model Architecture &bull; Version 9.0</div>
-        </article>
+        </details>
 
-        <article class="article-card">
-          <div>
-            <span class="article-tag">Sectional Normalization</span>
-            <h3>Adjusting Raw Times for Track Going &amp; Weather</h3>
+        <!-- Article 4 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">11/09/23 &bull; Market Strategy</span>
+              <span class="article-title">Update on Lay Bets</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
             <p>
-              Evening dew, coastal winds at Mandurah, and seasonal track maintenance shifts can alter overall race times by over three lengths. Every sectional split is normalized against the meeting's daily speed variant before rating runners.
+              <strong>Evaluating Betfair Lay Markets vs Back Markets:</strong> While laying over bet runners on Betfair offers unique opportunities when video analysis spots a vulnerable favourite, liquidity constraints and liability exposure require strict selection criteria.
+            </p>
+            <p>
+              <strong>Accessibility for All Members:</strong> Focusing primarily on straight Win back bets ensures every subscriber can get set easily under the Western Australian Minimum Bet Law ($750 metro / $500 non metro) without needing large exchange balances.
             </p>
           </div>
-          <div class="article-meta">Data Engineering &bull; Speed Figures</div>
-        </article>
+        </details>
+
+        <!-- Article 5 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">20/07/23 &bull; Mid Year Review</span>
+              <span class="article-title">Mid July Service Update</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>2023 Mid Year Progress:</strong> Halfway through the 2023 season, the service maintained positive Profit on Turnover across Best Odds (+7.41% full year POT), 3rd Best Odds (+3.55% POT), and Betfair Starting Price (+2.46% POT).
+            </p>
+            <p>
+              <strong>Winter Track Conditions in WA:</strong> Seasonal weather shifts across Perth and regional WA impact early speed advantages and rail bias, making ongoing replay observation essential to adjusting runner ratings week to week.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 6 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">Educational Guide &bull; Mindset &amp; Cycles</span>
+              <span class="article-title">Winning Expectations</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Accepting Winning and Losing Cycles:</strong> Successful wagering requires the persistence to work through inevitable losing runs and the discipline to keep big winning streaks in perspective.
+            </p>
+            <p>
+              <strong>Understanding Profit on Turnover (POT):</strong> Rather than chasing overnight windfalls, treat greyhound wagering like an investment portfolio. Turning over a disciplined bank across hundreds of positive expected value selections compounds steady POT over the course of a full year.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 7 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">04/01/23 &bull; Annual Review</span>
+              <span class="article-title">2022 Summary and Service Update</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>First Full Year in Profit:</strong> Launched in February 2022 following the introduction of the Western Australian Minimum Bet Law in November 2021, Invest In The Chase completed its inaugural year with +16.72% Best Odds POT.
+            </p>
+            <p>
+              <strong>Full Transparency Commitment:</strong> Every single selection was logged publicly with Best Odds (+16.72% POT), 3rd Best Odds (+11.96% POT), and Betfair Starting Price (+14.65% POT) results so prospective members could verify the genuine edge behind our WA form and video analysis.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 8 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">01/09/22 &bull; Monthly Update</span>
+              <span class="article-title">August Service Update</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Building Sample Size Across WA Tracks:</strong> Through August 2022 (+14.66% monthly POT), consistent application of sectional timing metrics and video replay checks across Cannington, Mandurah, and Northam continued to deliver strong returns following July's (+13.64% POT) performance.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 9 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">12/07/22 &bull; Wagering Education</span>
+              <span class="article-title">Service Update on Variance in Betting</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Why Variance Happens at ~33% Strike Rate:</strong> At an average strike rate around 33%, losing runs of 6 to 10 consecutive bets are mathematically normal over a large sample. Sticking to proportional staking and trusting the underlying price overlay ensures you capture the rebound when winners land.
+            </p>
+          </div>
+        </details>
+
+        <!-- Article 10 -->
+        <details class="article-item">
+          <summary>
+            <div class="article-title-wrap">
+              <span class="article-date">01/06/22 &bull; Early Season Update</span>
+              <span class="article-title">May Service Update</span>
+            </div>
+            <span class="article-toggle">Read Article</span>
+          </summary>
+          <div class="insight-body">
+            <p>
+              <strong>Early Momentum Since February 2022 Launch:</strong> Our first four months of official member selections demonstrated how combining nearly a decade of personal WA greyhound experience with Minimum Bet Law execution creates repeatable positive POT for everyday punters.
+            </p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -526,159 +752,4 @@
             <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
           <a href="https://www.instagram.com/investinthechase/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          </a>
-          <a href="https://www.facebook.com/investinthechase" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
-          </a>
-          <a href="https://www.tiktok.com/@investinthechase" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-          </a>
-          <a href="https://www.youtube.com/@InvestInTheChase" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="results.html">Results</a>
-        <a href="insights.html">Insights</a>
-        <a href="legal.html#terms">Terms &amp; Conditions</a>
-        <a href="legal.html#privacy">Privacy Policy</a>
-        <a href="mailto:info@investinthechase.com">info@investinthechase.com</a>
-      </div>
-
-      <p class="disclaimer">
-        <strong>18+ Only &amp; Responsible Wagering:</strong> Invest In The Chase Pty Ltd (ABN: 47 657 347 852) provides statistical racing information and analytical opinions only and is not a bookmaking or wagering site. Past performance is not a reliable indicator of future results. Never wager more than you can afford to lose. For free and confidential support in Australia, call 1800 858 858 or visit gamblinghelponline.org.au.
-        <br /><br />
-        &copy; 2026 Invest In The Chase Pty Ltd. All rights reserved.
-      </p>
-    </div>
-  </footer>
-
-  <script>
-    const PUBLISHED_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ0rwIGj5dumAJ1JfslNZta5ozV8M76Mtby0L7dAok4Zb2QIQhw6czXxXvwe2Mt9_ii9cmAAHLuBHVq/pub?gid=1191362670&single=true&output=csv";
-
-    const MONTHS = {
-      jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
-      jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
-    };
-
-    function parseSheetDate(raw) {
-      if (!raw) return null;
-      const clean = raw.trim();
-      const dmy = clean.match(/^(\d{1,2})[-/\s]([A-Za-z]{3})[-/\s](\d{4})$/);
-      if (dmy) {
-        const mon = MONTHS[dmy[2].toLowerCase()];
-        if (mon) return `${dmy[3]}-${mon}-${dmy[1].padStart(2, '0')}`;
-      }
-      const dmyNum = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-      if (dmyNum) {
-        return `${dmyNum[3]}-${dmyNum[2].padStart(2, '0')}-${dmyNum[1].padStart(2, '0')}`;
-      }
-      const iso = clean.match(/^(\d{4})-(\d{2})-(\d{2})/);
-      return iso ? `${iso[1]}-${iso[2]}-${iso[3]}` : null;
-    }
-
-    function parseNum(raw) {
-      if (!raw) return 0;
-      const cleaned = raw.replace(/[$,%\s]/g, '');
-      const val = parseFloat(cleaned);
-      return isNaN(val) ? 0 : val;
-    }
-
-    function splitCSVLine(line) {
-      const out = [];
-      let cur = '';
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            cur += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (ch === ',' && !inQuotes) {
-          out.push(cur.trim());
-          cur = '';
-        } else {
-          cur += ch;
-        }
-      }
-      out.push(cur.trim());
-      return out;
-    }
-
-    function formatPct(val, decimals = 2) {
-      const sign = val >= 0 ? '+' : '-';
-      return `${sign}${Math.abs(val).toFixed(decimals)}%`;
-    }
-
-    async function loadTrackInsights() {
-      try {
-        const res = await fetch(PUBLISHED_CSV_URL, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const csvText = await res.text();
-        const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
-        const bets = [];
-
-        for (let i = 0; i < lines.length; i++) {
-          const cols = splitCSVLine(lines[i]);
-          const isoDate = parseSheetDate(cols[0]);
-          const selection = cols[4] || '';
-          const result = (cols[10] || '').trim().toUpperCase();
-
-          if (!isoDate || !selection || !['W', 'L', 'P'].includes(result)) continue;
-
-          bets.push({
-            year: isoDate.slice(0, 4),
-            track: (cols[1] || '').trim(),
-            bestOdds: parseNum(cols[7]),
-            stake: parseNum(cols[9]),
-            result: result,
-            plBest: parseNum(cols[13])
-          });
-        }
-
-        const venues = ['Cannington', 'Mandurah', 'Northam'];
-        const grid = document.getElementById('trackBreakdownGrid');
-
-        grid.innerHTML = venues.map(venue => {
-          const subset = bets.filter(b => b.track.toLowerCase() === venue.toLowerCase());
-          let cumPL = 0;
-          let cumTurnover = 0;
-          subset.forEach(b => {
-            const scale = b.year === '2026' ? 1 : 100;
-            const turnover = (b.stake > 0 ? b.stake : 1) * scale;
-            cumPL += b.plBest * scale;
-            cumTurnover += turnover;
-          });
-
-          const pot = cumTurnover > 0 ? (cumPL / cumTurnover) * 100 : 0;
-          const wins = subset.filter(b => b.result === 'W').length;
-          const sr = subset.length > 0 ? ((wins / subset.length) * 100).toFixed(1) : '0.0';
-          const potColor = pot >= 0 ? 'var(--success-green)' : 'var(--danger-red)';
-
-          return `
-            <div class="track-card">
-              <div class="track-name">${venue}</div>
-              <div class="track-pot" style="color: ${potColor};">${formatPct(pot, 2)} POT</div>
-              <div class="track-stats">
-                <div>Selections<strong>${subset.length.toLocaleString()}</strong></div>
-                <div>Strike Rate<strong>${sr}%</strong></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      } catch (err) {
-        console.error('Error loading track insights:', err);
-      }
-    }
-
-    loadTrackInsights();
-  </script>
-</body>
-</html>
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.75
