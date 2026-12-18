@@ -411,6 +411,64 @@
       color: var(--text-muted-dark);
     }
 
+    /* What Sets Us Apart Section */
+    .apart-header {
+      text-align: center;
+      margin: 12px 0 32px;
+    }
+
+    .apart-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      font-weight: 900;
+      color: var(--text-dark);
+      letter-spacing: -0.015em;
+    }
+
+    .apart-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .apart-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(15, 10, 30, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .apart-icon {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .apart-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .apart-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted-dark);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .apart-card p:last-child {
+      margin-bottom: 0;
+    }
+
     /* About Section */
     .about-section {
       padding: 80px 0;
@@ -950,6 +1008,7 @@
       }
 
       .features-grid,
+      .apart-grid,
       .about-grid,
       .hero-stats,
       .history-grid {
@@ -963,6 +1022,7 @@
 
     @media (max-width: 560px) {
       .features-grid,
+      .apart-grid,
       .about-grid,
       .hero-stats,
       .history-grid {
@@ -1075,26 +1135,58 @@
         </div>
       </div>
 
-      <div id="approach" class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">01</div>
-          <h3>Race Replay Video Analysis</h3>
+      <div id="approach" class="apart-header">
+        <h2>What Sets Us Apart From Other Tipping Services</h2>
+      </div>
+      <div class="apart-grid">
+        <div class="apart-card">
+          <div class="apart-icon" aria-hidden="true">
+            <svg viewBox="0 0 80 80" width="64" height="64">
+              <circle cx="31" cy="30" r="16" fill="#9333ea" />
+              <circle cx="44" cy="43" r="18" fill="#c084fc" fill-opacity="0.72" />
+              <circle cx="24" cy="56" r="2.8" fill="#1e1b4b" />
+            </svg>
+          </div>
+          <h3>Transparency &amp; Sample Size Of Bets</h3>
           <p>
-            Every runner is assessed through detailed video review of past starts, identifying trouble in running, early box speed, rail vs wide preferences, and hidden runs that raw form guides overlook.
+            100% transparent with all tips and results shown on our website. Results shown at best odds, Betfair starting price and 3rd best odds.
+          </p>
+          <p>
+            I have been profitable betting on the W.A greyhounds for close to 10 years now, and have started this service in February 2022. You are able to see the history and results of all the bets since inception of this service, which is currently over 1,100 bets.
           </p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">02</div>
-          <h3>Form &amp; Data Integration</h3>
+
+        <div class="apart-card">
+          <div class="apart-icon" aria-hidden="true">
+            <svg viewBox="0 0 80 80" width="64" height="64">
+              <path d="M22 44 L34 56 L58 28" fill="none" stroke="#9333ea" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M22 44 L34 56" fill="none" stroke="#c084fc" stroke-width="6.5" stroke-linecap="round" />
+              <circle cx="28" cy="24" r="2.6" fill="#1e1b4b" />
+            </svg>
+          </div>
+          <h3>Bets Covered By The Minimum Bet Law</h3>
           <p>
-            Years of WA sectional timing records, kennel placement patterns, and track condition trends are combined with hands on form reading to spot genuine overlays before the market adjusts.
+            Unlike other services we predominately focus on the WIN market, meaning everyone can get their bets on, as all Australian bookmakers must abide by the minimum bet law for W.A Greyhound markets.
+          </p>
+          <p>
+            Therefore, even if your account is promo banned or restricted, you are still able to bet on the provided selections.
           </p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">03</div>
-          <h3>Minimum Bet Law Protection</h3>
+
+        <div class="apart-card">
+          <div class="apart-icon" aria-hidden="true">
+            <svg viewBox="0 0 80 80" width="64" height="64">
+              <rect x="20" y="20" width="22" height="22" rx="3" fill="#9333ea" />
+              <rect x="33" y="33" width="26" height="26" rx="3" fill="#c084fc" fill-opacity="0.72" />
+              <circle cx="62" cy="56" r="2.8" fill="#1e1b4b" />
+            </svg>
+          </div>
+          <h3>Positive Return Or Its Free Guarantee</h3>
           <p>
-            Because we focus predominantly on WA Win markets, Australian bookmakers must accept your bets to lose $750 (Metro) and $500 (Non Metro) even on promo banned or restricted accounts.
+            We trust our edge, so for your first 3 months, if any month isn&rsquo;t profitable, your next month is free.
+          </p>
+          <p>
+            This is our commitment to providing a legitimate and transparent service.
           </p>
         </div>
       </div>
